@@ -4,8 +4,27 @@ import {geometryFrame,sub3,dot3} from './spatialGeometry';
 
 export interface ImageView {
   elementId:string; kind:'screen'|'sensor'|'eye'; width:number;height:number;
-  paths:number[][][]; hits:{x:number;y:number}[]; focused:boolean;
+  paths:number[][][]; hits:{x:number;y:number;point?:number}[]; focused:boolean;
   caption?:string;
+}
+export interface DefocusSpot {x:number;y:number;r:number}
+/** Group traced pupil rays by object sample point into circles of confusion. */
+export function defocusSpots(hits:ImageView['hits']):DefocusSpot[]{
+  const groups=new Map<number,{x:number;y:number}[]>();
+  hits.forEach((h,i)=>{
+    const key=h.point??-(i+1);
+    const list=groups.get(key);
+    if(list)list.push(h);else groups.set(key,[h]);
+  });
+  const spots:DefocusSpot[]=[];
+  for(const list of groups.values()){
+    const cx=list.reduce((s,h)=>s+h.x,0)/list.length;
+    const cy=list.reduce((s,h)=>s+h.y,0)/list.length;
+    let r=0;
+    for(const h of list)r=Math.max(r,Math.hypot(h.x-cx,h.y-cy));
+    spots.push({x:cx,y:cy,r});
+  }
+  return spots;
 }
 /** Coordinates are physical sensor mm, including the ideal relay scale. */
 export function imageView(experiment:SpatialExperiment,result:ObjectImageResult,elementId?:string,apparentEye=false):ImageView|null{
@@ -42,8 +61,13 @@ export function imageCanvas(view:ImageView){
   if(view.paths.length){
     for(const path of view.paths){c.beginPath();path.forEach(([x,y],i)=>i?c.lineTo(x*sx,-y*sy):c.moveTo(x*sx,-y*sy));c.stroke();}
   }else{
-    c.fillStyle='#f1cf8a';c.globalAlpha=.3;
-    for(const h of view.hits){c.beginPath();c.arc(h.x*sx,-h.y*sy,2,0,Math.PI*2);c.fill();}
+    const spots=defocusSpots(view.hits);
+    c.fillStyle='#f1cf8a';
+    for(const s of spots){
+      const px=Math.max(2,s.r*Math.min(sx,sy));
+      c.globalAlpha=Math.max(.03,Math.min(.32,.32/Math.max(1,(px/2)*.65)));
+      c.beginPath();c.arc(s.x*sx,-s.y*sy,px,0,Math.PI*2);c.fill();
+    }
   }
   return canvas;
 }
