@@ -1,8 +1,8 @@
-import { Fragment, useEffect, useId, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Bookmark, BookOpen, Calculator, ChevronRight, Search, X } from 'lucide-react';
+import { Fragment, useId, useMemo, useState } from 'react';
+import { ArrowLeft, ArrowRight, Bookmark, BookOpen, Calculator, ChevronRight, Search } from 'lucide-react';
 import { renderToString } from 'katex';
 import 'katex/dist/katex.min.css';
-import { DEFAULT_FORMULA_VALUES, FORMULA_TOPICS, formulaInCategory, type FormulaId, type FormulaTopic, type FormulaValues } from './formulaCatalog';
+import { DEFAULT_FORMULA_VALUES, FORMULA_TOPICS, type FormulaId, type FormulaTopic, type FormulaValues } from './formulaCatalog';
 import './formula-knowledge.css';
 import { routeHash, type PageRoute } from './navigation';
 import { OpticsDirectory } from './OpticsDirectory';
@@ -13,6 +13,9 @@ import { FORMULA_FAVORITES_CATEGORY, useFormulaFavorites } from './formulaFavori
 import FormulaNumberInput from './FormulaNumberInput';
 import { formatFormulaNumber } from './formulaNumbers';
 import type { FormulaPresetRequest } from './researchFormulaLinks';
+import SceneFormulaDock, { type LiveFormulaQuantity, type LiveFormulaTopic } from './SceneFormulaDock';
+import { useOpenFormulaPalette } from './SceneFormulaContext';
+import { buildGaussianLiveSubstitution, formatChipNumber } from './sceneLiveFormula';
 
 function FavoriteButton({ title, saved, onToggle }: { title: string; saved: boolean; onToggle: () => void }) {
   const label = `${saved ? '取消收藏' : '收藏'}${title}`;
@@ -32,6 +35,8 @@ export function FormulaPreview({ id, latex }: { id: string; latex: string }) {
     ? String.raw`\begin{aligned}\eta&=\left(\frac{2ww_f}{S}\right)^2\\&\cdot\exp\!\left(-\frac{2d^2}{S}-\frac{k^2w^2w_f^2\sin^2\theta}{2S}\right)\end{aligned}`
     : id === 'wave-average-intensity' ? String.raw`I_{\rm rel}=A^2`
     : id === 'newton-thickness' ? String.raw`t=t_0+R-\sqrt{R^2-r^2}`
+    : id === 'radius' ? String.raw`w(z)=\sqrt{w_0^2+\left(\frac{\lambda d}{\pi w_0}\right)^2}`
+    : id === 'divergence' ? String.raw`\theta=\arctan\!\left(\frac{\lambda}{\pi w_0}\right)\approx\frac{\lambda}{\pi w_0}`
     : relations[mainRelation[id] ?? 0] ?? latex;
   return <div className="fk-formula-preview"><span className="fk-typeset" dangerouslySetInnerHTML={{ __html: renderToString(preview, { displayMode: true, throwOnError: true, output: 'htmlAndMathml', trust: false }) }} /></div>;
 }
@@ -42,8 +47,8 @@ function SymbolText({ text, svg = false }: { text: string; svg?: boolean }) {
 
 function FormulaExpression({ id }: { id: FormulaId }) {
   const topic = FORMULA_TOPICS.find(item => item.id === id)!;
-  const html = renderToString(topic.latex, { displayMode: true, throwOnError: true, output: 'htmlAndMathml', trust: false });
-  return <span className="fk-typeset" dangerouslySetInnerHTML={{ __html: html }} />;
+  const relations = topic.latex.split(/,\s*\\quad\s*/).filter(Boolean);
+  return <span className="os-formula-expression">{relations.map((latex, index) => <span key={index} className="fk-typeset os-formula-term" dangerouslySetInnerHTML={{ __html: renderToString(latex, { displayMode: true, throwOnError: true, output: 'htmlAndMathml', trust: false }) }} />)}</span>;
 }
 
 function FormulaDiagram({ topic }: { topic: FormulaTopic }) {
@@ -125,19 +130,129 @@ export function FormulaKnowledgeCard({ id, values = DEFAULT_FORMULA_VALUES, from
   </article>;
 }
 
-export function FormulaSheet({ initialId, values, onClose, onSelect }: { initialId: FormulaId; values: FormulaValues; onClose: () => void; onSelect: (id: FormulaId) => void }) {
-  const selected = initialId;
-  const dialog = useRef<HTMLDialogElement>(null);
-  const panel = useRef<HTMLDivElement>(null);
-  useEffect(() => { const el = dialog.current!; if (!el.open) el.showModal(); }, []);
-  useEffect(() => { panel.current?.scrollTo({ top: 0 }); }, [selected]);
-  return <dialog className="fk-sheet" ref={dialog} aria-label="高斯光束相关公式" onClose={onClose} onClick={event => {
-    if (event.target !== event.currentTarget) return;
-    const rect = event.currentTarget.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) event.currentTarget.close();
-  }}><div className="fk-sheet-grip" /><header className="fk-sheet-heading"><h2><BookOpen size={18} />相关公式</h2><button className="icon-button" aria-label="关闭相关公式" onClick={() => dialog.current?.close()} autoFocus><X size={20} /></button></header>
-    <div className="fk-sheet-body"><nav className="fk-topic-nav" aria-label="选择知识点">{FORMULA_TOPICS.map(topic => <button key={topic.id} className={selected === topic.id ? 'active' : ''} aria-pressed={selected === topic.id} onClick={() => onSelect(topic.id)}><span>{topic.title}</span><small><SymbolText text={topic.symbol} /></small></button>)}</nav><div className="fk-sheet-content" ref={panel} data-navigation-scroll="formula-sheet"><FormulaKnowledgeCard id={selected} values={values} fromScene /></div></div>
-  </dialog>;
+export type GaussianAnnotationKey = 'waist' | 'waistPos' | 'screenPos' | 'rayleigh' | 'divergence' | 'screen-radius' | 'distance';
+
+export function FormulaSheet({
+  initialId,
+  values,
+  onClose,
+  onSelect,
+  shownAnnotations,
+  onToggleAnnotation,
+}: {
+  initialId: FormulaId;
+  values: FormulaValues;
+  onClose: () => void;
+  onSelect: (id: FormulaId) => void;
+  shownAnnotations?: ReadonlySet<GaussianAnnotationKey>;
+  onToggleAnnotation?: (key: GaussianAnnotationKey) => void;
+}) {
+  const openPalette = useOpenFormulaPalette();
+  const lambdaMm = values.wavelengthNm * 1e-6;
+  const zR = (Math.PI * values.waistMm * values.waistMm) / lambdaMm;
+  const w = values.waistMm * Math.sqrt(1 + (values.distanceMm / zR) ** 2);
+  const thetaMrad = (lambdaMm / (Math.PI * values.waistMm)) * 1000;
+  const curvature = Math.abs(values.distanceMm) < 1e-9 ? Infinity : values.distanceMm + (zR * zR) / values.distanceMm;
+  const relIntensityPct = Math.exp((-2 * values.offsetMm * values.offsetMm) / (values.radiusMm * values.radiusMm)) * 100;
+
+  const topics: LiveFormulaTopic[] = useMemo(() => {
+    const makeChip = (
+      key: string,
+      symbolLatex: string,
+      symbolText: string,
+      label: string,
+      valueText: string,
+      unit: string,
+      meaning: string,
+      color: string,
+      isOutput = false,
+      diagramKey?: GaussianAnnotationKey,
+    ): LiveFormulaQuantity => ({
+      key,
+      symbolLatex,
+      symbolText,
+      label,
+      valueText,
+      unit,
+      meaning,
+      color,
+      isOutput,
+      diagramLinked: !!(onToggleAnnotation && diagramKey),
+      diagramActive: !!(diagramKey && shownAnnotations?.has(diagramKey)),
+      onToggleDiagram: onToggleAnnotation && diagramKey ? () => onToggleAnnotation(diagramKey) : undefined,
+    });
+
+    const quantitiesFor = (id: FormulaId): LiveFormulaQuantity[] => {
+      switch (id) {
+        case 'radius':
+          return [
+            makeChip('w', 'w(z)', 'w(z)', '光斑半径', formatChipNumber(w), 'mm', '观察平面处光强降至中心 1/e²（约 13.5%）时的半径。', '#26836a', true, 'screen-radius'),
+            makeChip('w0', 'w_0', 'w₀', '束腰半径', formatChipNumber(values.waistMm), 'mm', '在展开式中同时出现在分子 w₀² 与分母 (λd/πw₀)² 中：近处越小光斑越细，远处越小反而展开越快。', '#c16b37', false, 'waist'),
+            makeChip('d', 'd', 'd', '距束腰距离', formatChipNumber(values.distanceMm), 'mm', '观察面 z 到束腰中心 z₀ 的轴向传播距离 d = z − z₀。', '#62748a', false, 'distance'),
+            makeChip('lambda', String.raw`\lambda`, 'λ', '波长', formatChipNumber(values.wavelengthNm), 'nm', '激光波长；波长越长，衍射展开项 λd/(πw₀) 越大。', '#357fc6', false),
+            makeChip('zR', 'z_R', 'zᵣ', '瑞利长度', formatChipNumber(zR), 'mm', 'z_R = πw₀²/λ，是近场与远场的分界尺度。', '#357fc6', false, 'rayleigh'),
+          ];
+        case 'rayleigh':
+          return [
+            makeChip('zR', 'z_R', 'zᵣ', '瑞利长度', formatChipNumber(zR), 'mm', '衡量光束在束腰附近保持准直的轴向长度，z = z₀ + z_R 处面积翻倍。', '#357fc6', true, 'rayleigh'),
+            makeChip('w0', 'w_0', 'w₀', '束腰半径', formatChipNumber(values.waistMm), 'mm', 'z_R 与 w₀² 成正比，束腰加倍会使瑞利长度变为 4 倍。', '#c16b37', false, 'waist'),
+            makeChip('lambda', String.raw`\lambda`, 'λ', '波长', formatChipNumber(values.wavelengthNm), 'nm', '空气中激光波长，计算时换算为 mm；波长越短，瑞利长度越长。', '#357fc6', false),
+          ];
+        case 'divergence':
+          return [
+            makeChip('theta', String.raw`\theta`, 'θ', '远场发散半角', formatChipNumber(thetaMrad), 'mrad', '远场光束边界渐近线与光轴的夹角（总发散全角为 2θ）。', '#8a5eac', true, 'divergence'),
+            makeChip('lambda', String.raw`\lambda`, 'λ', '波长', formatChipNumber(values.wavelengthNm), 'nm', '波长越长，衍射效应越明显，发散半角越大。', '#357fc6', false),
+            makeChip('w0', 'w_0', 'w₀', '束腰半径', formatChipNumber(values.waistMm), 'mm', '束腰越细，远场反而展开得越快（θ 与 w₀ 成反比）。', '#c16b37', false, 'waist'),
+          ];
+        case 'curvature':
+          return [
+            makeChip('R', 'R(z)', 'R(z)', '波前曲率半径', formatChipNumber(curvature), 'mm', '描述等相面弯曲程度：束腰处为 ∞（平面波前），在 d = z_R 处最小（2z_R）。', '#596e89', true),
+            makeChip('d', 'd', 'd', '距束腰距离', formatChipNumber(values.distanceMm), 'mm', '观察面相对束腰中心的轴向距离 d = z − z₀。', '#62748a', false, 'distance'),
+            makeChip('zR', 'z_R', 'zᵣ', '瑞利长度', formatChipNumber(zR), 'mm', '决定波前最弯处的位置（d = z_R 时 R 达到极小值 2z_R）。', '#357fc6', false, 'rayleigh'),
+          ];
+        case 'intensity':
+          return [
+            makeChip('I', 'I(r)/I(0)', 'I/I₀', '相对中心光强', formatChipNumber(relIntensityPct), '%', '横向偏离中心 r 处的光强与光轴中心峰值光强之比。', '#26836a', true),
+            makeChip('r', 'r', 'r', '横向偏移', formatChipNumber(values.offsetMm), 'mm', '采样点到光斑中心的径向距离；r = w 时光强降为 13.5%。', '#c16b37', false),
+            makeChip('w', 'w(z)', 'w(z)', '当前光斑半径', formatChipNumber(values.radiusMm), 'mm', '当前观察平面上的 1/e² 光斑半径。', '#26836a', false, 'screen-radius'),
+          ];
+      }
+    };
+
+    return FORMULA_TOPICS.map(topic => {
+      const sub = buildGaussianLiveSubstitution(topic.id, values);
+      return {
+        id: topic.id,
+        title: topic.title,
+        shortSymbol: topic.symbol.replace('z_R', 'zᵣ'),
+        question: topic.question,
+        meaning: topic.meaning,
+        relationsLatex: topic.latex.split(/,\s*\\quad\s*/).filter(Boolean),
+        liveLatex: sub.latex,
+        liveNote: sub.note,
+        quantities: quantitiesFor(topic.id),
+      };
+    });
+  }, [values, w, zR, thetaMrad, curvature, relIntensityPct, shownAnnotations, onToggleAnnotation]);
+
+  return (
+    <SceneFormulaDock
+      ariaLabel="高斯光束实时公式"
+      topics={topics}
+      selectedId={initialId}
+      onSelect={id => onSelect(id as FormulaId)}
+      onClose={onClose}
+      onOpenQuickPalette={
+        openPalette
+          ? () =>
+              openPalette({
+                formulaId: initialId,
+                values,
+              })
+          : undefined
+      }
+    />
+  );
 }
 
 export default function FormulaLibrary({ onOpenGaussian, route, onNavigate, onBack, preset }: { onOpenGaussian: () => void; route: PageRoute; onNavigate: (route: PageRoute, replace?: boolean) => void; onBack: (route: PageRoute) => void; preset?: FormulaPresetRequest | null }) {

@@ -1,6 +1,6 @@
 import SceneAssistantToggle from './SceneAssistantToggle';
 import { useCallback, useEffect, useId, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
-import { BookOpen, ChevronLeft, Maximize, PanelLeftClose, PanelLeftOpen, Redo2, RotateCcw, ScanLine, Settings2, Undo2, X } from 'lucide-react';
+import { Sigma, ChevronLeft, Maximize, PanelLeftClose, PanelLeftOpen, Redo2, RotateCcw, ScanLine, Settings2, Undo2, X } from 'lucide-react';
 import { renderToString } from 'katex';
 import AssistantPanel from './AssistantPanel';
 import SceneFormulaSheet from './SceneFormulaSheet';
@@ -122,7 +122,7 @@ export default function IlluminationScene({ onDirectory, assistantOpen, onCloseA
   const marker = (key: Annotation, content: React.ReactNode) => marked(key) ? <g className="illumination-annotation" data-testid={'illumination-annotation-' + key}>{content}</g> : null;
 
   return <section ref={root} className={`gaussian-scene gaussian-focus-scene illumination-scene ${layout.resizing ? 'gs-panel-resizing' : ''}`} aria-label="照度分布与光源方向场景">
-    <div className="gs-heading"><div className="gs-title"><button className="icon-button" aria-label="返回仿真场景库" onClick={onDirectory}><ChevronLeft size={20}/></button><h1>照度分布与光源方向</h1></div><div className="gs-heading-actions"><SceneAssistantToggle/><button className="outline-button" aria-haspopup="dialog" aria-expanded={formulaOpen} onClick={() => { finish(); setFormulaOpen(true); }}><BookOpen size={15}/>相关公式</button><button className="icon-button" aria-label="全屏查看场景" onClick={() => void (document.fullscreenElement ? document.exitFullscreen() : root.current?.requestFullscreen())?.catch(() => setNotice('浏览器未开启全屏。'))}><Maximize size={18}/></button></div></div>
+    <div className="gs-heading"><div className="gs-title"><button className="icon-button" aria-label="返回仿真场景库" onClick={onDirectory}><ChevronLeft size={20}/></button><h1>照度分布与光源方向</h1></div><div className="gs-heading-actions"><SceneAssistantToggle/><button className={`outline-button${formulaOpen ? " is-formula-open" : ""}`} aria-expanded={formulaOpen} onClick={() => { finish(); setFormulaOpen(open => !open); }}><Sigma size={15}/>实时公式</button><button className="icon-button" aria-label="全屏查看场景" onClick={() => void (document.fullscreenElement ? document.exitFullscreen() : root.current?.requestFullscreen())?.catch(() => setNotice('浏览器未开启全屏。'))}><Maximize size={18}/></button></div></div>
     <div ref={workspace} className="gs-workspace">
       {panelOpen && <><aside className="gs-sidebar" style={{ width: layout.width }} aria-label="照明参数"><div className="gs-sidebar-title"><h2><Settings2 size={16}/>参数调节</h2><button className="icon-button" aria-label="收起左侧参数" onClick={() => setPanelOpen(false)}><PanelLeftClose size={17}/></button></div><div className="gs-sidebar-scroll">
         <div className="illumination-equation" dangerouslySetInnerHTML={{ __html: equation }}/>

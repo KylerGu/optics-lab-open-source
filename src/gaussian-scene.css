@@ -70,6 +70,37 @@
 .gs-readouts dt button{width:17px;height:17px;font-size:11px;color:#6283a5}
 .gs-readouts dd{font-size:16px;font-weight:500;line-height:1.6;margin-left:auto;white-space:nowrap}
 .gs-readouts dd span{font-size:12px;color:#73879b;font-weight:400}
-.gs-spot-caption{align-items:flex-start;font-size:12px;line-height:1.7;color:#647c92}
+.gs-spot-caption{align-items:flex-start;font-size:12px;line-height:1.7;color:#334155}
 .gs-spot-caption i{flex-shrink:0;margin-top:5px}
 @media(max-width:850px){.gs-heading-actions{gap:7px}.gs-copy-button{padding:8px 10px;font-size:12px}}
+
+/* Crisp high-contrast visuals and on-demand quantity toggles for GaussianScene */
+.gs-plot{background:#ffffff}
+.gs-plot text{fill:#334155;font-size:12px}
+.gs-plot .gs-axis-label{fill:#1e293b;font-size:12px;font-weight:500}
+.gs-grid{stroke:#e6edf5}
+.gs-axis{stroke:#64748b;stroke-dasharray:5 5}
+.gs-plot .gs-annotation-symbol{font-size:17px;font-weight:600;stroke:#ffffff;stroke-width:2.5px;paint-order:stroke fill;stroke-linejoin:round}
+.gs-plot .gs-waist-symbol{fill:#b45309}
+.gs-plot .gs-screen-symbol{fill:#157358}
+.gs-annotations .gs-dimension{stroke-width:1.7}
+.gs-asymptote{stroke:#7c3aed;opacity:.82}
+.gs-angle-arc{stroke:#7c3aed;stroke-width:1.8}
+.gs-spot-heading p{color:#475569}
+.gs-profile>div{color:#1e293b;font-weight:600;font-size:14px}
+.gs-profile>div>span:first-child{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:#1e293b}
+.gs-profile>div>span:last-child{color:#475569;font-weight:400;font-size:12px}
+.gs-profile svg text{fill:#334155;font-size:11px}
+.gs-model-strip{color:#475569;font-size:11px}
+.gs-range-caption,.gs-sidebar-footer{color:#475569}
+.gs-sidebar-footer .text-button{color:#334155}
+.gs-readouts .gs-primary-reading small{display:inline-flex;align-items:center;gap:5px;color:#1e293b}
+.gs-readouts dl>div{align-items:center;flex-wrap:nowrap;gap:6px}
+.gs-readouts dt{color:#1e293b}
+.gs-readouts dd span{color:#475569}
+.gs-quantity-toggle,
+.gs-readouts dt .gs-quantity-toggle,
+.gs-readouts .gs-primary-reading .gs-quantity-toggle{appearance:none;width:auto;height:auto;border:0;background:transparent;color:inherit;font:inherit;font-size:inherit;text-align:left;padding:2px 5px;margin:-2px -5px;cursor:pointer;border-radius:4px;white-space:nowrap;display:inline-flex;align-items:center;transition:background .14s ease,box-shadow .14s ease}
+.gs-quantity-toggle:hover{background:#edf4fc}
+.gs-quantity-toggle[aria-pressed=true]{background:#e6f2fc;box-shadow:inset 0 -2px 0 var(--quantity-color,#2563eb);font-weight:600}
+.gs-quantity-toggle:focus-visible{outline:2px solid #2563eb;outline-offset:2px}
