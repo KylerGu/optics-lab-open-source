@@ -159,9 +159,9 @@ export default function ResonatorScene({ onDirectory, assistantOpen, onCloseAssi
     return applyAssistant(before);
   };
   const focusAt = (z: number) => setView(v => ({ ...v, startMm: z - v.spanMm / 2, centerRadiusMm: 0 }));
-  const readout = (key: Annotation, label: string, value: number | null, symbol: string, canMark = true) => {
+  const readoutRow = (key: Annotation, label: string, value: number | null, symbol: string, tone: string, canMark = true) => {
     const shown = value === null ? null : formatSmartUnit(value, 'mm');
-    return <div className="gs-primary-reading gs-tone-output"><small>{canMark && value !== null ? quantityLabel(key, label, symbol) : <>{label}<i className="gs-quantity-symbol">{symbol}</i></>}<button type="button" className="sf-why-btn" title={`查看${label}的计算公式与实时代入`} aria-label={`查看${label}的计算公式`} onClick={() => openFormulaTopic('mode')}><Sigma size={12}/></button></small><strong data-testid={`resonator-reading-${key}`}>{shown === null ? '—' : shown.valueText}{shown?.unit && <span>{shown.unit}</span>}</strong></div>;
+    return <div className={tone}><dt>{canMark && value !== null ? quantityLabel(key, label, symbol) : <span>{label}<i className="gs-quantity-symbol">{symbol}</i></span>}</dt><dd data-testid={`resonator-reading-${key}`}>{shown === null ? '—' : shown.valueText}{shown?.unit && <span>{shown.unit}</span>}</dd><button type="button" className="sf-why-btn" title={`查看${label}的计算公式与实时代入`} aria-label={`查看${label}的计算公式`} onClick={() => openFormulaTopic(key)}><Sigma size={12}/></button></div>;
   };
   const mirrorType = (field: 'firstKind' | 'secondKind', label: string) => <div className="resonator-type"><label>{label}<select aria-label={label} value={p[field]} onChange={e => { finish(); dispatch({ type: 'commit', parameters: { ...latest.current, [field]: Number(e.target.value) } }); }}><option value={1}>凹面镜</option><option value={0}>平面镜</option><option value={-1}>凸面镜</option></select></label></div>;
   return <section ref={root} className={`gaussian-scene gaussian-focus-scene resonator-scene ${layout.resizing ? 'gs-panel-resizing' : ''}`} aria-label="两镜谐振腔稳定性场景">
@@ -199,9 +199,33 @@ export default function ResonatorScene({ onDirectory, assistantOpen, onCloseAssi
           </svg>
         </div><div className="gs-visual-footer"><div className="gs-plot-controls"><button className="icon-button" aria-label="缩小传播图" disabled={zoom <= .25} onClick={() => adjustZoom(1 / 1.35)}><Minus size={16}/></button><span>{fmt(zoom, 2)}×</span><button className="icon-button" aria-label="放大传播图" disabled={zoom >= 16} onClick={() => adjustZoom(1.35)}><Plus size={16}/></button></div></div>
       </main>
-      {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-sidebar gfocus-results" style={{ width: layout.results.width }} aria-label="谐振腔结果"><div className="gs-sidebar-title"><h2>谐振腔结果</h2><button className="icon-button" aria-label="收起谐振腔结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-sidebar-scroll">
-        <section className="resonator-status"><p data-testid="resonator-status" className={`resonator-state ${beam.stable || beam.confocal ? 'is-stable' : 'is-unstable'}`}>{beam.status}</p><div className="gs-primary-reading"><small>稳定乘积 g₁g₂<button type="button" className="sf-why-btn" title="查看两镜腔稳定条件的计算公式与实时代入" aria-label="查看稳定乘积的计算公式" onClick={() => openFormulaTopic('stability')}><Sigma size={12}/></button></small><strong data-testid="resonator-product">{fmt(beam.product)}</strong></div><div className="resonator-pair"><span>g₁ = {fmt(beam.g1)}</span><span>g₂ = {fmt(beam.g2)}</span></div><ResonatorStabilityDiagram g1={beam.g1} g2={beam.g2}/></section>
-        <section className="gs-readouts gfocus-main-readouts">{readout('waistRadius', '束腰半径', beam.mode?.waistMm ?? null, 'w₀', beam.mode?.waistInside)}{readout('waistPosition', '束腰位置', beam.mode?.waistPositionMm ?? null, 'z₀', beam.mode?.waistInside)}{beam.confocal && <p className="gfocus-result-note">对称高斯解</p>}{beam.mode && !beam.mode.waistInside && <p className="gfocus-result-note">束腰在腔外延拓位置</p>}<div className="resonator-pair resonator-mirror-readings">{readout('firstSpot', '第一镜处半径', beam.mode?.firstSpotMm ?? null, 'w₁')}{readout('secondSpot', '第二镜处半径', beam.mode?.secondSpotMm ?? null, 'w₂')}</div>{readout('observationRadius', '观察光斑半径', beam.observationRadiusMm, 'w(z)')}{beam.observationRadiusMm === null && <p className="gfocus-result-note">{!beam.observationInside ? '观察面在腔外' : '当前无稳定光斑'}</p>}{!beam.paraxial && <p className="gs-error">超出小角度范围</p>}</section>
+      {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-clean-results" style={{ width: layout.results.width }} aria-label="谐振腔结果"><div className="gs-sidebar-title"><h2>实时结果</h2><button className="icon-button" aria-label="收起谐振腔结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-clean-results-body">
+        <div className={`gs-hero-result-card ${beam.stable || beam.confocal ? '' : 'is-warn'}`}>
+          <span data-testid="resonator-status" className="gs-hero-badge">{beam.status}</span>
+          <div className="gs-hero-result-head"><span>稳定乘积 <i className="gs-quantity-symbol">g₁g₂</i></span><button type="button" className="sf-why-btn" title="查看两镜腔稳定条件的计算公式与实时代入" aria-label="查看稳定乘积的计算公式" onClick={() => openFormulaTopic('stability')}><Sigma size={12}/></button></div>
+          <strong className="gs-hero-result-value" data-testid="resonator-product">{fmt(beam.product)}</strong>
+          <div className="gs-hero-sub"><span>g₁ = {fmt(beam.g1)}</span><span>g₂ = {fmt(beam.g2)}</span></div>
+        </div>
+        <section className="gs-metrics-card" aria-label="腔模特征量">
+          <h3>腔模特征量</h3>
+          <dl className="gs-metrics-list">
+            {readoutRow('waistRadius', '束腰半径', beam.mode?.waistMm ?? null, 'w₀', 'gs-tone-output', beam.mode?.waistInside)}
+            {readoutRow('waistPosition', '束腰位置', beam.mode?.waistPositionMm ?? null, 'z₀', 'gs-tone-output', beam.mode?.waistInside)}
+            {readoutRow('firstSpot', '第一镜处半径', beam.mode?.firstSpotMm ?? null, 'w₁', 'gs-tone-lens')}
+            {readoutRow('secondSpot', '第二镜处半径', beam.mode?.secondSpotMm ?? null, 'w₂', 'gs-tone-output')}
+            {readoutRow('observationRadius', '观察光斑半径', beam.observationRadiusMm, 'w(z)', 'gs-tone-screen')}
+          </dl>
+        </section>
+        <section className="gs-metrics-card" aria-label="腔稳定性图">
+          <h3>稳定性图</h3>
+          <ResonatorStabilityDiagram g1={beam.g1} g2={beam.g2}/>
+        </section>
+        {(beam.confocal || (beam.mode && !beam.mode.waistInside) || beam.observationRadiusMm === null || !beam.paraxial) && <div className="gs-status-row">
+          {beam.confocal && <span className="gs-status-pill is-accent">对称高斯解</span>}
+          {beam.mode && !beam.mode.waistInside && <span className="gs-status-pill">束腰在腔外延拓位置</span>}
+          {beam.observationRadiusMm === null && <span className="gs-status-pill">{!beam.observationInside ? '观察面在腔外' : '当前无稳定光斑'}</span>}
+          {!beam.paraxial && <span className="gs-status-pill is-error">超出小角度范围</span>}
+        </div>}
       </div></aside></>}
     </div><div className="gs-model-strip"><span>横纵比例不同</span></div>
     {formulaOpen && <ResonatorFormulaSheet parameters={p} selectedTopicId={formulaTopic} onSelectTopicId={setFormulaTopic} onClose={() => setFormulaOpen(false)}/>}

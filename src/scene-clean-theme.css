@@ -380,7 +380,8 @@
 .gaussian-scene.gaussian-scene .gs-readouts .sf-why-btn,
 .gaussian-scene.gaussian-scene .fiber-readings .sf-why-btn,
 .gaussian-scene.gaussian-scene .os-result .sf-why-btn,
-.gaussian-scene.gaussian-scene .gs-primary-reading .sf-why-btn {
+.gaussian-scene.gaussian-scene .gs-primary-reading .sf-why-btn,
+.gaussian-scene.gaussian-scene .gs-clean-results .sf-why-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -399,10 +400,232 @@
 .gaussian-scene.gaussian-scene .gs-readouts .sf-why-btn:hover,
 .gaussian-scene.gaussian-scene .fiber-readings .sf-why-btn:hover,
 .gaussian-scene.gaussian-scene .os-result .sf-why-btn:hover,
-.gaussian-scene.gaussian-scene .gs-primary-reading .sf-why-btn:hover {
+.gaussian-scene.gaussian-scene .gs-primary-reading .sf-why-btn:hover,
+.gaussian-scene.gaussian-scene .gs-clean-results .sf-why-btn:hover {
   background: #e8f1ff;
   border-color: #bfd6f8;
   color: #1d4ed8;
+}
+
+/* Unified clean right results panel (1 Hero card + compact metrics list, shared across laser scenes) */
+.gaussian-scene.gaussian-scene .gs-clean-results {
+  width: 278px;
+  flex-shrink: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e2e9f2;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(24, 49, 76, 0.04);
+  overflow: hidden;
+}
+
+.gaussian-scene.gaussian-scene .gs-clean-results-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d7e0ec transparent;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gaussian-scene.gaussian-scene .gs-hero-result-card {
+  --quantity-color: #1f7a61;
+  padding: 15px 14px 14px;
+  border-radius: 12px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--quantity-color) 9.5%, #ffffff) 0%,
+    color-mix(in srgb, var(--quantity-color) 4.5%, #ffffff) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--quantity-color) 28%, #dce5f0);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.gaussian-scene.gaussian-scene .gs-hero-result-card.gs-tone-output {
+  --quantity-color: #7c4da3;
+}
+
+.gaussian-scene.gaussian-scene .gs-hero-result-card.is-warn {
+  --quantity-color: #b46e38;
+}
+
+.gaussian-scene.gaussian-scene .gs-hero-result-head {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--quantity-color) 86%, #1e293b);
+}
+
+.gaussian-scene.gaussian-scene .gs-hero-result-value {
+  font-size: 31px;
+  font-weight: 650;
+  line-height: 1.1;
+  color: color-mix(in srgb, var(--quantity-color) 92%, #0f172a);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.3px;
+}
+
+.gaussian-scene.gaussian-scene .gs-hero-result-value span {
+  font-size: 14px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--quantity-color) 62%, #64748b);
+  margin-left: 4px;
+}
+
+.gaussian-scene.gaussian-scene .gs-hero-sub {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #556981;
+  font-variant-numeric: tabular-nums;
+}
+
+.gaussian-scene.gaussian-scene .gs-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: color-mix(in srgb, var(--quantity-color) 14%, #ffffff);
+  color: color-mix(in srgb, var(--quantity-color) 92%, #1e293b);
+}
+
+.gaussian-scene.gaussian-scene .gs-metrics-card {
+  padding: 13px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #e6edf5;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gaussian-scene.gaussian-scene .gs-metrics-card > h3 {
+  font-size: 12.5px;
+  font-weight: 650;
+  color: #334155;
+  margin: 0 0 6px;
+}
+
+.gaussian-scene.gaussian-scene .gs-metrics-list {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.gaussian-scene.gaussian-scene .gs-metrics-list > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 9px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.gaussian-scene.gaussian-scene .gs-metrics-list > div:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+
+.gaussian-scene.gaussian-scene .gs-metrics-list dt {
+  font-size: 13px;
+  font-weight: 500;
+  color: #334155;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.gaussian-scene.gaussian-scene .gs-metrics-list dd {
+  margin: 0 0 0 auto;
+  font-size: 15px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  color: var(--quantity-color, #1e293b);
+  white-space: nowrap;
+}
+
+.gaussian-scene.gaussian-scene .gs-metrics-list dd span {
+  font-size: 11.5px;
+  font-weight: 450;
+  color: #64748b;
+  margin-left: 2px;
+}
+
+.gaussian-scene.gaussian-scene .gs-clean-results .gain-quantity-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px 5px;
+  margin: -2px -5px;
+  border-radius: 5px;
+  text-decoration: none;
+  transition: background 0.14s ease, box-shadow 0.14s ease;
+}
+
+.gaussian-scene.gaussian-scene .gs-clean-results .gain-quantity-label:hover {
+  text-decoration: none;
+  background: color-mix(in srgb, var(--quantity-color, #2563eb) 10%, #ffffff);
+}
+
+.gaussian-scene.gaussian-scene .gs-clean-results .gain-quantity-label[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--quantity-color, #2563eb) 13%, #ffffff);
+  box-shadow: inset 0 -2px 0 var(--quantity-color, #2563eb);
+  font-weight: 650;
+}
+
+.gaussian-scene.gaussian-scene .gs-status-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gaussian-scene.gaussian-scene .gs-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 550;
+  line-height: 1.4;
+  background: #f4f7fb;
+  border: 1px solid #e2e9f2;
+  color: #475569;
+}
+
+.gaussian-scene.gaussian-scene .gs-status-pill.is-accent {
+  background: #f3effb;
+  border-color: #dfd3f2;
+  color: #6c3f99;
+}
+
+.gaussian-scene.gaussian-scene .gs-status-pill.is-error {
+  background: #fef3f2;
+  border-color: #f6c9c5;
+  color: #b42318;
+}
+
+@media (max-width: 1150px) {
+  .gaussian-scene.gaussian-scene .gs-clean-results {
+    width: 236px;
+  }
 }
 
 @media (max-height: 800px) {
