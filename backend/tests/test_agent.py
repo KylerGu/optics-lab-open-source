@@ -196,7 +196,7 @@ class AgentConfigurationTests(unittest.TestCase):
 
     def test_status_and_missing_configuration_endpoint(self):
         client = TestClient(app)
-        with patch("backend.app.get_settings", return_value=Settings("private-test-key", "deepseek-flash")):
+        with patch("backend.settings._file_values", return_value={}), patch.dict(os.environ, {"AI_ALLOW_SERVER_KEY": ""}), patch("backend.app.get_settings", return_value=Settings("private-test-key", "deepseek-flash")):
             self.assertFalse(client.get("/api/agent/status").json()["configured"])
             response = client.post("/api/agent/chat", json=request().model_dump())
             self.assertEqual(response.status_code, 503)
