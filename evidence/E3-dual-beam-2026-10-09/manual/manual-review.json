@@ -1,0 +1,54 @@
+{
+  "arm": "manual",
+  "task": "12mW双路分光，20/35/50/65/80%扫描及双阈值判断",
+  "source_video": "manual-workflow.mp4",
+  "source_workbook": "submitted-data.xlsx",
+  "source_apparatus": "submitted-apparatus.json",
+  "video_duration_seconds": 559.871979,
+  "start_observation": "00:11空白装置，00:12已有第一个光源",
+  "end_observation": "09:04已保存装置，09:07最终装置下载完成；Excel已提前保存",
+  "elapsed_estimate_seconds": 535,
+  "elapsed_precision_note": "抽帧核对所得约值（约8分55秒），非逐帧精确计时；原始录像完整保留。不计开始前查看任务、切换窗口及最终完成后的停留。",
+  "power_readings_correct": 10,
+  "power_readings_total": 10,
+  "threshold_judgments_correct": 5,
+  "apparatus_model_recheck_all_screens_capture_201_rays": true,
+  "core_requirements_passed": true,
+  "conclusion_present": "两光路功率相加之和为光源功率12mW",
+  "missing_text": "没有明确写出透过率增大时透射路功率增大、反射路功率减小；数据表本身完整支持该趋势。",
+  "completion_scope": "计时对应当前已提交成果，未把后续补写结论时间计入。尚未进行正式Agent组，不计算效率提升。",
+  "click_count": null,
+  "click_count_note": "未对录像逐次统计，不推测点击数。",
+  "rows": [
+    {
+      "transmission": 0.2,
+      "transmitted_mw": 2.4,
+      "reflected_mw": 9.6,
+      "judgment": "否"
+    },
+    {
+      "transmission": 0.35,
+      "transmitted_mw": 4.2,
+      "reflected_mw": 7.8,
+      "judgment": "否"
+    },
+    {
+      "transmission": 0.5,
+      "transmitted_mw": 6,
+      "reflected_mw": 6,
+      "judgment": "否"
+    },
+    {
+      "transmission": 0.65,
+      "transmitted_mw": 7.8,
+      "reflected_mw": 4.2,
+      "judgment": "是"
+    },
+    {
+      "transmission": 0.8,
+      "transmitted_mw": 9.6,
+      "reflected_mw": 2.4,
+      "judgment": "否"
+    }
+  ]
+}

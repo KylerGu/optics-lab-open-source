@@ -1,0 +1,24 @@
+{
+  "date": "2026-10-19",
+  "source": "current submitted source snapshot",
+  "frontend": {
+    "passed": 314,
+    "failed": 0
+  },
+  "backend": {
+    "passed": 447,
+    "failed": 0
+  },
+  "build": "passed",
+  "numeric_cases": 20,
+  "numeric_checks": 220,
+  "numeric_checks_passed": 220,
+  "runtime": {
+    "home": 200,
+    "health": 200,
+    "microscope_api": 200,
+    "camera_magnification": -10,
+    "python": "3.13.5"
+  },
+  "ai_live_requests": 0
+}

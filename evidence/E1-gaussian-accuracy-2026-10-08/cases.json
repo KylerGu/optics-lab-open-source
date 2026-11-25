@@ -1,0 +1,382 @@
+[
+  {
+    "id": "G01",
+    "kind": "free",
+    "experiment": {
+      "schemaVersion": 1,
+      "name": "自由传播核对1",
+      "railLengthMm": 600,
+      "elements": [
+        {
+          "id": "source",
+          "kind": "laser",
+          "name": "光源",
+          "positionMm": 30,
+          "wavelengthNm": 532,
+          "waistMm": 0.2
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "name": "观察屏",
+          "positionMm": 350,
+          "sizeMm": 40
+        }
+      ]
+    }
+  },
+  {
+    "id": "G02",
+    "kind": "free",
+    "experiment": {
+      "schemaVersion": 1,
+      "name": "自由传播核对2",
+      "railLengthMm": 600,
+      "elements": [
+        {
+          "id": "source",
+          "kind": "laser",
+          "name": "光源",
+          "positionMm": 0,
+          "wavelengthNm": 380,
+          "waistMm": 0.01
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "name": "观察屏",
+          "positionMm": 600,
+          "sizeMm": 40
+        }
+      ]
+    }
+  },
+  {
+    "id": "G03",
+    "kind": "free",
+    "experiment": {
+      "schemaVersion": 1,
+      "name": "自由传播核对3",
+      "railLengthMm": 600,
+      "elements": [
+        {
+          "id": "source",
+          "kind": "laser",
+          "name": "光源",
+          "positionMm": 0,
+          "wavelengthNm": 1100,
+          "waistMm": 0.01
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "name": "观察屏",
+          "positionMm": 600,
+          "sizeMm": 40
+        }
+      ]
+    }
+  },
+  {
+    "id": "G04",
+    "kind": "free",
+    "experiment": {
+      "schemaVersion": 1,
+      "name": "自由传播核对4",
+      "railLengthMm": 600,
+      "elements": [
+        {
+          "id": "source",
+          "kind": "laser",
+          "name": "光源",
+          "positionMm": 0,
+          "wavelengthNm": 532,
+          "waistMm": 20
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "name": "观察屏",
+          "positionMm": 600,
+          "sizeMm": 40
+        }
+      ]
+    }
+  },
+  {
+    "id": "G05",
+    "kind": "free",
+    "experiment": {
+      "schemaVersion": 1,
+      "name": "自由传播核对5",
+      "railLengthMm": 600,
+      "elements": [
+        {
+          "id": "source",
+          "kind": "laser",
+          "name": "光源",
+          "positionMm": 30,
+          "wavelengthNm": 633,
+          "waistMm": 0.1
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "name": "观察屏",
+          "positionMm": 31,
+          "sizeMm": 40
+        }
+      ]
+    }
+  },
+  {
+    "id": "G06",
+    "kind": "free",
+    "experiment": {
+      "schemaVersion": 1,
+      "name": "自由传播核对6",
+      "railLengthMm": 600,
+      "elements": [
+        {
+          "id": "source",
+          "kind": "laser",
+          "name": "光源",
+          "positionMm": 0,
+          "wavelengthNm": 405,
+          "waistMm": 0.05
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "name": "观察屏",
+          "positionMm": 10,
+          "sizeMm": 40
+        }
+      ]
+    }
+  },
+  {
+    "id": "G07",
+    "kind": "free",
+    "experiment": {
+      "schemaVersion": 1,
+      "name": "自由传播核对7",
+      "railLengthMm": 600,
+      "elements": [
+        {
+          "id": "source",
+          "kind": "laser",
+          "name": "光源",
+          "positionMm": 100,
+          "wavelengthNm": 1064,
+          "waistMm": 0.5
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "name": "观察屏",
+          "positionMm": 500,
+          "sizeMm": 40
+        }
+      ]
+    }
+  },
+  {
+    "id": "G08",
+    "kind": "free",
+    "experiment": {
+      "schemaVersion": 1,
+      "name": "自由传播核对8",
+      "railLengthMm": 600,
+      "elements": [
+        {
+          "id": "source",
+          "kind": "laser",
+          "name": "光源",
+          "positionMm": 0,
+          "wavelengthNm": 532,
+          "waistMm": 0.2
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "name": "观察屏",
+          "positionMm": 1,
+          "sizeMm": 40
+        }
+      ]
+    }
+  },
+  {
+    "id": "G09",
+    "kind": "free",
+    "experiment": {
+      "schemaVersion": 1,
+      "name": "自由传播核对9",
+      "railLengthMm": 600,
+      "elements": [
+        {
+          "id": "source",
+          "kind": "laser",
+          "name": "光源",
+          "positionMm": 0,
+          "wavelengthNm": 532,
+          "waistMm": 0.2
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "name": "观察屏",
+          "positionMm": 600,
+          "sizeMm": 40
+        }
+      ]
+    }
+  },
+  {
+    "id": "G10",
+    "kind": "free",
+    "experiment": {
+      "schemaVersion": 1,
+      "name": "自由传播核对10",
+      "railLengthMm": 600,
+      "elements": [
+        {
+          "id": "source",
+          "kind": "laser",
+          "name": "光源",
+          "positionMm": 500,
+          "wavelengthNm": 500,
+          "waistMm": 0.1
+        },
+        {
+          "id": "screen",
+          "kind": "screen",
+          "name": "观察屏",
+          "positionMm": 600,
+          "sizeMm": 40
+        }
+      ]
+    }
+  },
+  {
+    "id": "F01",
+    "kind": "focus",
+    "parameters": {
+      "wavelengthNm": 532,
+      "waistMm": 0.5,
+      "waistPositionMm": 0,
+      "focalLengthMm": 100,
+      "lensPositionMm": 200,
+      "observationMm": 320
+    }
+  },
+  {
+    "id": "F02",
+    "kind": "focus",
+    "parameters": {
+      "wavelengthNm": 500,
+      "waistMm": 1,
+      "waistPositionMm": 0,
+      "focalLengthMm": 100,
+      "lensPositionMm": 100,
+      "observationMm": 200
+    }
+  },
+  {
+    "id": "F03",
+    "kind": "focus",
+    "parameters": {
+      "wavelengthNm": 380,
+      "waistMm": 0.02,
+      "waistPositionMm": 0,
+      "focalLengthMm": 50,
+      "lensPositionMm": 100,
+      "observationMm": 150
+    }
+  },
+  {
+    "id": "F04",
+    "kind": "focus",
+    "parameters": {
+      "wavelengthNm": 1100,
+      "waistMm": 0.2,
+      "waistPositionMm": 0,
+      "focalLengthMm": 200,
+      "lensPositionMm": 100,
+      "observationMm": 500
+    }
+  },
+  {
+    "id": "F05",
+    "kind": "focus",
+    "parameters": {
+      "wavelengthNm": 532,
+      "waistMm": 0.01,
+      "waistPositionMm": 0,
+      "focalLengthMm": 200,
+      "lensPositionMm": 20,
+      "observationMm": 100
+    }
+  },
+  {
+    "id": "F06",
+    "kind": "focus",
+    "parameters": {
+      "wavelengthNm": 633,
+      "waistMm": 0.1,
+      "waistPositionMm": 0,
+      "focalLengthMm": 100,
+      "lensPositionMm": 200,
+      "observationMm": 50
+    }
+  },
+  {
+    "id": "F07",
+    "kind": "focus",
+    "parameters": {
+      "wavelengthNm": 532,
+      "waistMm": 0.5,
+      "waistPositionMm": 300,
+      "focalLengthMm": 100,
+      "lensPositionMm": 200,
+      "observationMm": 400
+    }
+  },
+  {
+    "id": "F08",
+    "kind": "focus",
+    "parameters": {
+      "wavelengthNm": 1064,
+      "waistMm": 0.2,
+      "waistPositionMm": -100,
+      "focalLengthMm": 5000,
+      "lensPositionMm": 600,
+      "observationMm": 2000
+    }
+  },
+  {
+    "id": "F09",
+    "kind": "focus",
+    "parameters": {
+      "wavelengthNm": 532,
+      "waistMm": 0.3,
+      "waistPositionMm": 0,
+      "focalLengthMm": 100,
+      "lensPositionMm": 200,
+      "observationMm": 200
+    }
+  },
+  {
+    "id": "F10",
+    "kind": "focus",
+    "parameters": {
+      "wavelengthNm": 532,
+      "waistMm": 5,
+      "waistPositionMm": 0,
+      "focalLengthMm": 10,
+      "lensPositionMm": 100,
+      "observationMm": 110
+    }
+  }
+]

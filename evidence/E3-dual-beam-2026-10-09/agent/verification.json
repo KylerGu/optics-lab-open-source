@@ -1,0 +1,115 @@
+{
+  "task_pass": true,
+  "source_revision": "1cb8341",
+  "model": "deepseek-flash",
+  "reasoning_effort": "high",
+  "prompt_submissions": 1,
+  "human_corrections": 0,
+  "numeric_correct": 10,
+  "threshold_judgments_correct": 5,
+  "manual_seconds_approx": 535,
+  "agent_total_seconds": 164.325,
+  "agent_generation_seconds": 61.381,
+  "agent_view_export_seconds": 102.94399999999999,
+  "observed_reduction_fraction": 0.6928504672897197,
+  "timing_scope": "同一任务下，人工完成与助手自动化操作Agent流程的单次观察比较；含工具调度、查看与导出间隔，不能宣称真人平均提效。提示词预先整理后粘贴。",
+  "rows": [
+    {
+      "transmission": 0.2,
+      "transmitted_mw": 2.4,
+      "reflected_mw": 9.6,
+      "meets_requirements": false,
+      "hits_per_screen": 201
+    },
+    {
+      "transmission": 0.35,
+      "transmitted_mw": 4.199999999999999,
+      "reflected_mw": 7.800000000000001,
+      "meets_requirements": false,
+      "hits_per_screen": 201
+    },
+    {
+      "transmission": 0.5,
+      "transmitted_mw": 6.0,
+      "reflected_mw": 6.0,
+      "meets_requirements": false,
+      "hits_per_screen": 201
+    },
+    {
+      "transmission": 0.65,
+      "transmitted_mw": 7.800000000000001,
+      "reflected_mw": 4.199999999999999,
+      "meets_requirements": true,
+      "hits_per_screen": 201
+    },
+    {
+      "transmission": 0.8,
+      "transmitted_mw": 9.6,
+      "reflected_mw": 2.3999999999999995,
+      "meets_requirements": false,
+      "hits_per_screen": 201
+    }
+  ],
+  "geometry": [
+    {
+      "kind": "laser",
+      "name": "激光器",
+      "position": [
+        0,
+        60,
+        0
+      ],
+      "yawDeg": 0,
+      "pitchDeg": 0
+    },
+    {
+      "kind": "splitter",
+      "name": "分光镜",
+      "position": [
+        150,
+        60,
+        0
+      ],
+      "yawDeg": -45,
+      "pitchDeg": 0
+    },
+    {
+      "kind": "mirror",
+      "name": "平面反射镜",
+      "position": [
+        150,
+        60,
+        150
+      ],
+      "yawDeg": 45,
+      "pitchDeg": 0
+    },
+    {
+      "kind": "screen",
+      "name": "透射路",
+      "position": [
+        300,
+        60,
+        0
+      ],
+      "yawDeg": 180,
+      "pitchDeg": 0
+    },
+    {
+      "kind": "screen",
+      "name": "反射路",
+      "position": [
+        0,
+        60,
+        150
+      ],
+      "yawDeg": 0,
+      "pitchDeg": 0
+    }
+  ],
+  "research_tool_errors_self_recovered": 2,
+  "research_tool_successes": 9,
+  "tool_error_note": "两次研究步骤更新被拒绝，Agent自行重试成功，无人工干预；已包含在生成时间。另有一次浏览器快照选择器失败，修正后读取成功，时间已包含在总流程。",
+  "building_tool_errors_self_recovered": 0,
+  "building_tool_successes": 9
+}

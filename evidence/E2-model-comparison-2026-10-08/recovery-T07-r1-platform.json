@@ -1,0 +1,157 @@
+{
+  "task_id": "T07",
+  "repeat": 1,
+  "arm": "platform",
+  "recovery": true,
+  "started_at": "2026-10-08T07:25:18.913722-07:00",
+  "requestId": "evaluation-T07-1",
+  "inputSnapshot": {
+    "version": 1,
+    "sceneId": "fiber-modes-1",
+    "parameters": {
+      "wavelengthNm": 1550.0,
+      "beamRadiusUm": 4.0,
+      "modeRadiusUm": 5.2,
+      "offsetUm": 1.5,
+      "tiltDeg": 1.0,
+      "powerMw": 2.4
+    }
+  },
+  "state": {
+    "version": 1,
+    "sceneId": "fiber-modes-1",
+    "parameters": {
+      "wavelengthNm": 1550.0,
+      "beamRadiusUm": 4.0,
+      "modeRadiusUm": 5.2,
+      "offsetUm": 1.5,
+      "tiltDeg": 1.0,
+      "powerMw": 2.4
+    }
+  },
+  "changed": false,
+  "answer": "当前参数（λ=1550 nm，w=4.0 μm，w_f=5.2 μm，d=1.5 μm，θ=1°，P_in=2.4 mW）下：\n\n- 尺寸因子 93.4205%，位置因子 90.0726%，角度因子 97.5158%，三者相乘得总效率 **η = 82.055954%**（含尺寸失配与偏移、倾角，均为理想高斯重叠，不含端面反射）。\n- 耦合功率 P_out = η·P_in = **1.96934289 mW**，对应耦合损耗约 0.858899 dB。\n\n```json\n{\"efficiency_pct\": 82.0559536482555, \"power_mw\": 1.9693428875581318}\n```",
+  "evidence": {
+    "input": {
+      "version": 1,
+      "sceneId": "fiber-modes-1",
+      "parameters": {
+        "wavelengthNm": 1550.0,
+        "beamRadiusUm": 4.0,
+        "modeRadiusUm": 5.2,
+        "offsetUm": 1.5,
+        "tiltDeg": 1.0,
+        "powerMw": 2.4
+      }
+    },
+    "modelVersion": "fiber-coupling-1",
+    "scope": "空气入射，理想单模光纤模场和入射光采用圆对称高斯光场近似；两半径均为光强降至中心1/e²处的半径，模场半径不是纤芯半径。束腰位于端面，波前曲率匹配，同偏振，小倾角；横向偏移与倾角均在图示平面内。η=4w²wf²/(w²+wf²)²·exp[-2d²/(w²+wf²)−k²w²wf²sin²θ/(2(w²+wf²))]，k=2π/λ，倾角在空气中量起。不包括端面反射、离焦、偏振失配、材料色散、非高斯模场或多模耦合；模式半径作为当前波长下的独立输入，不计算是否单模。",
+    "status": "光场未完全匹配",
+    "metrics": [
+      {
+        "key": "efficiencyPct",
+        "label": "耦合效率",
+        "value": 82.0559536482555,
+        "unit": "%",
+        "note": "理想高斯光场重叠，不含端面反射"
+      },
+      {
+        "key": "coupledPowerMw",
+        "label": "耦合功率",
+        "value": 1.9693428875581318,
+        "unit": "mW",
+        "note": "入射功率乘以耦合效率"
+      },
+      {
+        "key": "lossDb",
+        "label": "耦合损耗",
+        "value": 0.858899028158774,
+        "unit": "dB",
+        "note": "仅包含光场不匹配的损耗"
+      },
+      {
+        "key": "sizePct",
+        "label": "尺寸匹配",
+        "value": 93.42048893741102,
+        "unit": "%",
+        "note": "三项匹配因子的乘积为总效率"
+      },
+      {
+        "key": "positionPct",
+        "label": "位置对准",
+        "value": 90.07262439401671,
+        "unit": "%",
+        "note": "端面光斑中心的横向偏移"
+      },
+      {
+        "key": "anglePct",
+        "label": "角度对准",
+        "value": 97.51583515317776,
+        "unit": "%",
+        "note": "入射光与模场的相位斜率差"
+      }
+    ],
+    "warnings": []
+  },
+  "scans": [],
+  "trace": [
+    {
+      "name": "calculate_scene",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "seconds": 3.938390100000106,
+  "model_calls": [
+    {
+      "seconds": 1.1484227000000828,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 2529,
+        "completion_tokens": 23,
+        "total_tokens": 2552,
+        "prompt_tokens_details": {
+          "cached_tokens": 2304
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 2304,
+        "prompt_cache_miss_tokens": 225
+      }
+    },
+    {
+      "seconds": 1.8781020999995235,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 3135,
+        "completion_tokens": 181,
+        "total_tokens": 3316,
+        "prompt_tokens_details": {
+          "cached_tokens": 2432
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5
+        },
+        "prompt_cache_hit_tokens": 2432,
+        "prompt_cache_miss_tokens": 703
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "efficiency_pct": {
+        "expected": 82.0559536482555,
+        "actual": 82.0559536482555,
+        "passed": true
+      },
+      "power_mw": {
+        "expected": 1.9693428875581318,
+        "actual": 1.9693428875581318,
+        "passed": true
+      }
+    }
+  }
+}

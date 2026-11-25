@@ -1,0 +1,30 @@
+{
+  "task_id": "T08",
+  "repeat": 1,
+  "arm": "ordinary",
+  "started_at": "2026-10-08T07:18:05.086713-07:00",
+  "error": "暂时无法连接AI服务，请检查接口地址与网络。",
+  "seconds": 5.953567599997768,
+  "model_calls": [
+    {
+      "seconds": 5.00152579999849,
+      "error": "ConnectError"
+    }
+  ],
+  "score": {
+    "format_complete": false,
+    "correct": false,
+    "items": {
+      "illuminance_lx": {
+        "expected": 10.007304601899195,
+        "actual": null,
+        "passed": false
+      },
+      "target_distance_m": {
+        "expected": 1.3086252328302401,
+        "actual": null,
+        "passed": false
+      }
+    }
+  }
+}

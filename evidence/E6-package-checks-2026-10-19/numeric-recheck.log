@@ -1,0 +1,12 @@
+{
+  "date": "2026-10-19T07:28:04.304089-07:00",
+  "total_cases": 20,
+  "passed_cases": 20,
+  "numeric_checks": 220,
+  "passed_numeric_checks": 220,
+  "max_relative_error": 5.121987338476022e-15,
+  "max_absolute_error": 1.9073486328125e-06,
+  "absolute_tolerance": 1e-09,
+  "relative_tolerance": 1e-09,
+  "scope": "理想高斯光束自由传播与单薄透镜聚焦；验证网页计算函数与后台请求校验及计算入口，不验证HTTP网络传输，不调用大模型，不操作浏览器，不验证真实实验或教学效果。"
+}

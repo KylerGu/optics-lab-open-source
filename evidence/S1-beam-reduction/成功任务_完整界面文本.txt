@@ -1,0 +1,115 @@
+Browser tab: 773047130, Title: "光学智研 · 可视化实验室", URL: "http://127.0.0.1:5173/#/research".
+0 AXWebArea 光学智研 · 可视化实验室, URL: 127.0.0.1:5173/#/research
+	1 container root
+		2 container
+			3 link Description: 光学智研首页, Value: 127.0.0.1:5173/#
+			4 container 工作区域
+				5 checkbox 仿真场景库, Value: 0
+					6 image
+					7 text 仿真场景库
+				8 checkbox 公式库, Value: 0
+					9 image
+					10 text 公式库
+				11 checkbox 光路搭建, Value: 0
+					12 image
+					13 text 光路搭建
+				14 checkbox 实验探究工作区, Value: 1
+					15 image
+					16 text 实验探究工作区
+		17 container 实验探究工作区
+			112 container research-projects
+				113 image
+				114 text 我的探究
+				115 button 新建探究
+					116 image
+					117 text 新建探究
+				118 container 探究记录
+					119 button 未命名探究 1 个装置
+						120 image
+						121 text 未命名探究
+						122 text 1 个装置
+					123 button 未命名探究 1 轮探究
+						124 image
+						125 text 未命名探究
+						126 text 1 轮探究
+					127 button 显微镜成像 · 器件副本 1 个装置
+						128 image
+						129 text 显微镜成像 · 器件副本
+						130 text 1 个装置
+					131 button 未命名探究 1 个装置
+						132 image
+						133 text 未命名探究
+						134 text 1 个装置
+					135 button 分光镜透过率对双路到屏功率的影响 1 个装置
+						136 image
+						137 text 分光镜透过率对双路到屏功率的影响
+						138 text 1 个装置
+					139 button 两束光干涉相消的能量去向与完全抵消 1 个装置
+						140 image
+						141 text 两束光干涉相消的能量去向与完全抵消
+						142 text 1 个装置
+					143 button 光干涉相消的能量去向与完全抵消可行性 2 轮探究
+						144 image
+						145 text 光干涉相消的能量去向与完全抵消可行性
+						146 text 2 轮探究
+					147 button 干涉相消的能量去向与完全抵消条件 1 个装置
+						148 image
+						149 text 干涉相消的能量去向与完全抵消条件
+						150 text 1 个装置
+					151 button 分光镜透过率对双路光功率的影响 1 个装置
+						152 image
+						153 text 分光镜透过率对双路光功率的影响
+						154 text 1 个装置
+					155 button 光束束腰半径对屏上光斑的影响 1 个装置
+						156 image
+						157 text 光束束腰半径对屏上光斑的影响
+						158 text 1 个装置
+					159 button 束腰半径对观察屏光斑半径的影响 1 个装置
+						160 image
+						161 text 束腰半径对观察屏光斑半径的影响
+						162 text 1 个装置
+					163 button 输入束腰半径对屏上光斑的影响 1 个装置
+						164 image
+						165 text 输入束腰半径对屏上光斑的影响
+						166 text 1 个装置
+			18 splitter Description: 调整探究记录栏宽度, Help: 拖动调宽，拖窄可收起；方向键微调，双击恢复默认宽度, Value: 323
+			19 container
+				20 button (expanded) Description: 收起探究记录栏, Secondary Actions: Collapse
+					21 image
+				22 text field (settable) Description: 探究名称, Value: 未命名探究
+				23 text 自动保存
+				24 button (expanded) Description: 收起装置与结果栏, Secondary Actions: Collapse
+					25 image
+				26 container
+					27 button (collapsed) Description: 探究操作, Secondary Actions: Expand
+						28 image
+				29 container 探究对话
+					167 container
+						168 text 你 我想把一束平行光的光束直径缩小到原来的一半，同时保持出射光近似平行。请帮我设计光路、搭建装置，并检查是否达到要求。
+						169 image
+						170 text 光学实验探究助手 装置搭建或修改未完成：搭建助手响应超时，已有草稿尚未通过核验，未载入方案。 没有新增探究对象，原装置保留；已完成的候选计算可在实验记录中查看。
+				79 text 探究问题
+				80 text entry area (settable) 探究问题, ID: research-prompt
+				81 button 选择装置
+					82 image
+					83 text 选择装置
+				84 text Ctrl + Enter 发送
+				85 button (disabled) 发送
+					86 text 发送
+					87 image
+			88 splitter Description: 调整探究材料栏宽度, Help: 拖动调宽，拖窄可收起；方向键微调，双击恢复默认宽度, Value: 240
+			89 container Description: 装置与结果, ID: research-inspector
+				90 image
+				91 heading 装置与结果, Value: 2
+					92 text 装置与结果
+				93 container
+					94 heading 实验装置, Value: 3
+						95 text 实验装置
+					96 button 添加探究对象
+						97 image
+					171 text 直接提问即可，助手会按需选择模型或搭建装置。也可以选入你已有的装置。
+					109 button 选择装置
+						110 image
+						111 text 选择装置
+
+The focused UI element is 123 button 未命名探究 1 轮探究

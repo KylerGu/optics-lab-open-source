@@ -1,0 +1,166 @@
+{
+  "task_id": "T10",
+  "repeat": 1,
+  "arm": "platform",
+  "recovery": true,
+  "started_at": "2026-10-08T07:25:46.250500-07:00",
+  "requestId": "evaluation-T10-1",
+  "inputSnapshot": {
+    "version": 1,
+    "sceneId": "gaussian-focus",
+    "parameters": {
+      "wavelengthNm": 532.0,
+      "waistMm": 5.0,
+      "waistPositionMm": 0.0,
+      "focalLengthMm": 10.0,
+      "lensPositionMm": 100.0,
+      "observationMm": 110.0
+    }
+  },
+  "state": {
+    "version": 1,
+    "sceneId": "gaussian-focus",
+    "parameters": {
+      "wavelengthNm": 532.0,
+      "waistMm": 5.0,
+      "waistPositionMm": 0.0,
+      "focalLengthMm": 10.0,
+      "lensPositionMm": 100.0,
+      "observationMm": 110.0
+    }
+  },
+  "changed": false,
+  "answer": "**计算说明**\n\n模型用 q 参数做薄透镜变换：$z_R=\\pi w_0^2/\\lambda$，$q_-=z^L-z_0+iz_R$，$q_+=1/(1/q_- - 1/f)$，观察面半径 $w(z)=w'_0\\sqrt{1+((z-z'_0)/z'_R)^2}$。\n\n当前参数下：$z_R=\\pi(5)^2/532\\times10^{-6}\\approx1.476\\times10^{5}\\ \\text{mm}$，透镜位于 $z^L=100\\ \\text{mm}$，远在瑞利长度以内，入射到透镜时几乎仍是准直宽光束（透镜处半径 ≈ 5.00000 mm）。被 $f=10\\ \\text{mm}$ 强聚焦后：\n\n- 出射束腰 $w'_0 \\approx 3.38682\\times10^{-4}\\ \\text{mm}$，位置 $z'_0 \\approx 110.0000\\ \\text{mm}$；\n- 观察面 $z=110\\ \\text{mm}$ 恰好落在焦点上，故 $w(110)\\approx 3.38682\\times10^{-4}\\ \\text{mm}$（与 $w'_0$ 仅差约 $10^{-10}$ 量级）。\n\n**小角度判据**\n\n- 入射发散半角 $\\theta\\approx\\lambda/(\\pi w_0)\\approx3.39\\times10^{-5}\\ \\text{rad}<0.1$ → 入射侧没问题。\n- 出射发散半角 $\\theta'\\approx\\lambda/(\\pi w'_0)\\approx0.500\\ \\text{rad}>0.1$ → 出射侧严重超出小角度近似范围。\n\n程序中确实给出了半径数值，但这只是因为公式在此参数下仍是解析可算的；物理上焦点尺寸已被压缩到约 $0.34\\ \\mu\\text{m}$（接近波长量级），傍轴高斯公式（标量、小角度、薄透镜无像差）在此不可靠——真实情况需要计入矢量聚焦、像差和衍射极限的实际展宽。故判为不可靠。\n\n```json\n{\"radius_mm\": 0.0003386817188995516, \"paraxial_valid\": false}\n```",
+  "evidence": {
+    "input": {
+      "version": 1,
+      "sceneId": "gaussian-focus",
+      "parameters": {
+        "wavelengthNm": 532.0,
+        "waistMm": 5.0,
+        "waistPositionMm": 0.0,
+        "focalLengthMm": 10.0,
+        "lensPositionMm": 100.0,
+        "observationMm": 110.0
+      }
+    },
+    "modelVersion": "gaussian-focus-q-1",
+    "scope": "空气、理想基模高斯光束 M²=1、小角度、无像差薄透镜。半径按中心光强1/e²定义。λ从nm换为mm；zR=πw₀²/λ，q₋=zᴸ−z₀+i zR，q₊=1/(1/q₋−1/f)，z′₀=zᴸ−Re(q₊)，w′₀=√(λ Im(q₊)/π)。透镜前方出射束腰仅为反向延拓；透镜后实际最小半径在透镜处。观察面在透镜前时取入射光束。计算忽略截断、损耗和非线性。",
+    "status": "透镜后方束腰",
+    "metrics": [
+      {
+        "key": "outputWaistPositionMm",
+        "label": "出射束腰位置 z′₀",
+        "value": 110.00000041293895,
+        "unit": "mm",
+        "note": "透镜后方"
+      },
+      {
+        "key": "outputWaistMm",
+        "label": "最小光斑半径 w′₀",
+        "value": 0.0003386816559648543,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "observationRadiusMm",
+        "label": "观察光斑半径 w(z)",
+        "value": 0.0003386817188995516,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "minimumForwardMm",
+        "label": "透镜后实际最小半径",
+        "value": 0.0003386816559648543,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "waistDistanceMm",
+        "label": "出射束腰距透镜的有向距离",
+        "value": 10.000000412938949,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "lensRadiusMm",
+        "label": "透镜处光斑半径",
+        "value": 5.000001147052935,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "outputRayleighMm",
+        "label": "出射瑞利长度",
+        "value": 0.000677363186060334,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "warnings": [
+      "传播角度较大，超出小角度近似的可靠范围。"
+    ]
+  },
+  "scans": [],
+  "trace": [
+    {
+      "name": "calculate_scene",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "seconds": 7.68654510000124,
+  "model_calls": [
+    {
+      "seconds": 3.306084200001351,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1258,
+        "completion_tokens": 446,
+        "total_tokens": 1704,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 423
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 234
+      }
+    },
+    {
+      "seconds": 3.4785351999998966,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 2318,
+        "completion_tokens": 647,
+        "total_tokens": 2965,
+        "prompt_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 152
+        },
+        "prompt_cache_hit_tokens": 1664,
+        "prompt_cache_miss_tokens": 654
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "radius_mm": {
+        "expected": 0.0003386817188995533,
+        "actual": 0.0003386817188995516,
+        "passed": true
+      },
+      "paraxial_valid": {
+        "expected": false,
+        "actual": false,
+        "passed": true
+      }
+    }
+  }
+}

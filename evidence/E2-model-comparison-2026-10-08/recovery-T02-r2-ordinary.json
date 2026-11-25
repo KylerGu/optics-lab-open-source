@@ -1,0 +1,46 @@
+{
+  "task_id": "T02",
+  "repeat": 2,
+  "arm": "ordinary",
+  "recovery": true,
+  "started_at": "2026-10-08T07:27:05.377639-07:00",
+  "answer": "按给定公式计算：\n\n- 波长：\\(\\lambda=532\\text{ nm}=0.000532\\text{ mm}\\)\n- 入射束腰：\\(w_0=0.01\\text{ mm}\\)，\\(z_0=0\\text{ mm}\\)\n- 瑞利长度：\n  \\[\n  z_R=\\frac{\\pi w_0^2}{\\lambda}\n  =\\frac{\\pi(0.01)^2}{0.000532}\n  \\approx 0.590524934885\\text{ mm}\n  \\]\n- 透镜处：\n  \\[\n  q_- = z_L-z_0+i z_R=20+i0.590524934885\n  \\]\n- 透镜后：\n  \\[\n  q_+=\\frac{1}{1/q_- - 1/f}\n  \\]\n  计算得：\n  \\[\n  \\operatorname{Re}(q_+)\\approx 22.2198304805\\text{ mm}\n  \\]\n- 延拓束腰绝对位置：\n  \\[\n  z'_0=z_L-\\operatorname{Re}(q_+)\n  =20-22.2198304805\n  \\approx -2.21983048048\\text{ mm}\n  \\]\n\n该延拓束腰位于 \\(z\\approx -2.21983\\text{ mm}\\)，而透镜位于 \\(z_L=20\\text{ mm}\\)，因此它不在透镜后方，而是在透镜前方/反向延拓区域。\n\n```json\n{\"waist_position_mm\": -2.21983048048, \"real_forward_waist\": false}\n```",
+  "trace": [],
+  "error": null,
+  "seconds": 61.89149090000137,
+  "model_calls": [
+    {
+      "seconds": 60.9110428999993,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 802,
+        "completion_tokens": 15715,
+        "total_tokens": 16517,
+        "prompt_tokens_details": {
+          "cached_tokens": 640
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 15374
+        },
+        "prompt_cache_hit_tokens": 640,
+        "prompt_cache_miss_tokens": 162
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "waist_position_mm": {
+        "expected": -2.219830480483484,
+        "actual": -2.21983048048,
+        "passed": true
+      },
+      "real_forward_waist": {
+        "expected": false,
+        "actual": false,
+        "passed": true
+      }
+    }
+  }
+}

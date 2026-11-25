@@ -1,0 +1,1550 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>光学智研第二类验证报告</title>
+<style>body{font:16px/1.75 system-ui;max-width:1050px;margin:40px auto;padding:0 24px;color:#193248}h1{font-size:28px}h2{font-size:21px;margin-top:32px}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:9px;border-bottom:1px solid #dce5ed;text-align:left}.result{background:#edf6f4;padding:18px;border-radius:10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f4f7fa;padding:16px;font-size:13px}details{margin:14px 0}a{color:#1666a0}</style>
+<h1>光学智研：普通 AI 与光学智研同题对比</h1><p>模型：deepseek-flash；思考设置：high。10题，每种方式每题2次，原计划40次。当前原始记录40次，网络恢复补测18次。开发者自测，非第三方评测。</p>
+<div class="result"><strong>补齐受网络影响的成对测试后，两边在这10道题、各2次运行中均为20/20通过。没有观察到正确率提升。</strong><p>成功响应耗时中位数：普通 AI 23.6秒，光学智研 5.0秒。这里只测服务响应时间，不能推算学生学习效率；不同网络时段和模型随机性也会影响耗时。</p></div>
+<h2>网络恢复后的成对对比</h2><table><tr><th>方式</th><th>正确任务</th><th>成功返回</th><th>服务错误</th><th>成功响应中位数/秒</th><th>模型请求数</th></tr><tr><td>普通 AI 问答</td><td>20/20</td><td>20/20</td><td>0</td><td>23.6</td><td>20</td></tr><tr><td>光学智研</td><td>20/20</td><td>20/20</td><td>0</td><td>5.0</td><td>41</td></tr></table>
+<p>选择规则在补测前固定：原始尝试中一方出现连接或协议故障，就把该题该轮的两种方式都补测一次。此表对受影响的整对使用补测记录，其余使用原始记录；不根据答案是否正确挑选结果。补测选择带来的局限：这是网络恢复后的补充比较，不是完整无中断的一轮试验。</p>
+<h2>原始40次尝试（保留失败）</h2><table><tr><th>方式</th><th>正确任务</th><th>成功返回</th><th>服务错误</th><th>成功响应中位数/秒</th><th>模型请求数</th></tr><tr><td>普通 AI 问答</td><td>12/20</td><td>12/20</td><td>8</td><td>23.6</td><td>20</td></tr><tr><td>光学智研</td><td>11/20</td><td>11/20</td><td>9</td><td>5.2</td><td>32</td></tr></table><p>原始服务失败不能当作物理答错，也不能从记录中删除。此表反映本次运行环境下的完成情况，不能凭一次集中网络中断判断产品长期可靠性。</p>
+<h2>单列补测结果</h2><table><tr><th>方式</th><th>正确任务</th><th>成功返回</th><th>服务错误</th><th>成功响应中位数/秒</th><th>模型请求数</th></tr><tr><td>普通 AI 问答</td><td>9/9</td><td>9/9</td><td>0</td><td>22.7</td><td>9</td></tr><tr><td>光学智研</td><td>9/9</td><td>9/9</td><td>0</td><td>4.7</td><td>18</td></tr></table>
+<h2>题目覆盖</h2><table><tr><th>题号</th><th>内容</th><th>普通AI正确数</th><th>光学智研正确数</th></tr><tr><td>T01</td><td>单透镜常规聚焦</td><td>2/2</td><td>2/2</td></tr><tr><td>T02</td><td>虚束腰与实际传播</td><td>2/2</td><td>2/2</td></tr><tr><td>T03</td><td>观察面位于透镜之前</td><td>2/2</td><td>2/2</td></tr><tr><td>T04</td><td>单缝远场衍射</td><td>2/2</td><td>2/2</td></tr><tr><td>T05</td><td>偏振轴角度等价</td><td>2/2</td><td>2/2</td></tr><tr><td>T06</td><td>不可达目标</td><td>2/2</td><td>2/2</td></tr><tr><td>T07</td><td>光纤尺寸偏移倾角耦合</td><td>2/2</td><td>2/2</td></tr><tr><td>T08</td><td>点光源正算与反算</td><td>2/2</td><td>2/2</td></tr><tr><td>T09</td><td>不等振幅相干叠加</td><td>2/2</td><td>2/2</td></tr><tr><td>T10</td><td>小角度模型适用边界</td><td>2/2</td><td>2/2</td></tr></table>
+<h2>方法与判据</h2><p>两边使用同一模型与思考设置、相同场景定义、参数、共同公式资料和用户问题。普通问答单次作答且没有工具；光学智研运行现有场景助手与物理计算工具。直接调用产品助手并真实访问模型服务，不操作浏览器、不测试网站HTTP路由；不修改产品代码。</p>
+<p>测试脚本用独立公式生成参考值，不把平台输出当参考答案。固定评分阈值为绝对偏差≤10⁻⁶+0.5%×|参考值|；判断题必须完全一致。最终JSON中所有要求字段都正确且没有擅自修改场景才算通过。格式不完整与服务失败单独保留；额外解释文字没有进行全面自动评分。20次重复只来自10道题，不是20名用户或20种独立场景。</p>
+<p>两边系统提示和可用工具不同，测的是产品整体流程。平台可进行多轮模型调用，普通问答为一轮，不能声称严格等算力。请求按题目与轮次交替顺序，最多并行2个任务；用量和耗时保存在原始记录中。AI生成、网络等待和计算都计入响应耗时，没有测人工操作时间。</p>
+<h2>能够支持的结论</h2><p>本轮可用于说明所测计算和边界判断任务的正确性、回答耗时及计算记录可查性。不能据此宣称全站AI正确率100%、教学成绩提升、复杂科研能力已验证或长期稳定性已证明。本轮若两边均正确，材料必须写“未观察到正确率差异”，不能写“准确率提升”。</p>
+<p>正式测试前还有两次受限环境连接失败，未收到服务方HTTP响应，已单列保留为预检记录，不纳入40次。<a href="preflight-notes.json">预检说明</a> · <a href="recovery-plan.json">补测计划</a>。</p>
+<h2>可复查文件</h2><p><a href="完整对比记录.csv">全部原始与补测汇总</a> · <a href="最终汇总.json">最终统计</a> · <a href="manifest.json">固定题目与参考答案</a>。运行脚本位于项目scripts目录：validate_ai_effect.py、summarize_ai_comparison.py。原始尝试不会被补测覆盖。</p>
+<h2>全部原始回答与评分</h2><details><summary>原始 · T01 单透镜常规聚焦 · 第1次 · 普通AI · 通过</summary><pre>按薄透镜高斯光束变换计算：
+
+- 波长：\( \lambda = 532\,\text{nm}=0.000532\,\text{mm}\)
+- 入射瑞利长度：\(z_R=\pi w_0^2/\lambda=1476.312337\,\text{mm}\)
+- 透镜处入射 \(q_-\)：
+  \[
+  q_- = z_L-z_0+i z_R = 200+i1476.312337
+  \]
+- 薄透镜变换：
+  \[
+  q_+=\frac{1}{1/q_- - 1/f}
+       = -100.456726+i6.74269745\,\text{mm}
+  \]
+- 出射束腰半径：
+  \[
+  w&#x27;_0=\sqrt{\frac{\lambda\,\mathrm{Im}(q_+)}{\pi}}
+      =0.0337907411\,\text{mm}
+  \]
+- 观察面 \(z=320\,\text{mm}\) 在透镜后 \(120\,\text{mm}\)：
+  \[
+  q_{\text{obs}}=q_+ + (320-200)
+             =19.5432743+i6.74269745
+  \]
+  光斑半径：
+  \[
+  w_{\text{obs}}=\sqrt{\frac{\lambda}{\pi}\frac{\mathrm{Re}(q_{\text{obs}})^2+\mathrm{Im}(q_{\text{obs}})^2}{\mathrm{Im}(q_{\text{obs}})}}
+  =0.103605569\,\text{mm}
+  \]
+
+{&quot;radius_mm&quot;: 0.103605569, &quot;waist_mm&quot;: 0.0337907411}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.10360556916974702,
+      &quot;actual&quot;: 0.103605569,
+      &quot;passed&quot;: true
+    },
+    &quot;waist_mm&quot;: {
+      &quot;expected&quot;: 0.03379074105923441,
+      &quot;actual&quot;: 0.0337907411,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T01-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T01 单透镜常规聚焦 · 第1次 · 光学智研 · 通过</summary><pre>**计算说明（当前参数，未改动）**
+
+入射：λ=532 nm=5.32×10⁻⁴ mm，w₀=0.5 mm，z₀=0，f=100 mm，zᴸ=200 mm，z=320 mm。
+
+- 入射瑞利长度 z_R=πw₀²/λ≈1476.3 mm，故 q₋=200+i·1476.3 mm。
+- 用薄透镜变换 q₊=1/(1/q₋−1/f)，得 Im(q₊)=z_R′≈6.74270 mm，所以出射束腰半径 w₀′=√(λ·Im q₊/π)≈0.0337907 mm。
+- 出射束腰位置 z₀′=zᴸ−Re(q₊)≈300.457 mm（透镜后 100.457 mm，略大于 f，因为入射光在透镜处仍有轻微发散）。
+- 观察面 z=320 mm 距出射束腰 19.543 mm，故 w(z)=w₀′√(1+(Δz/z_R′)²)≈0.103606 mm。
+
+物理近似：空气、理想基模 M²=1、小角度、无像差薄透镜，半径按 1/e² 强度定义，忽略截断与损耗。
+
+```json
+{&quot;radius_mm&quot;: 0.10360556916974707, &quot;waist_mm&quot;: 0.03379074105923441}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.10360556916974702,
+      &quot;actual&quot;: 0.10360556916974707,
+      &quot;passed&quot;: true
+    },
+    &quot;waist_mm&quot;: {
+      &quot;expected&quot;: 0.03379074105923441,
+      &quot;actual&quot;: 0.03379074105923441,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T01-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T01 单透镜常规聚焦 · 第2次 · 普通AI · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.10360556916974702,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;waist_mm&quot;: {
+      &quot;expected&quot;: 0.03379074105923441,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T01-r2-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T01 单透镜常规聚焦 · 第2次 · 光学智研 · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.10360556916974702,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;waist_mm&quot;: {
+      &quot;expected&quot;: 0.03379074105923441,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T01-r2-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T02 虚束腰与实际传播 · 第1次 · 普通AI · 通过</summary><pre>计算得到：
+
+- 入射光在透镜处的复参数：\(q_- = 20 + i0.590524934885\) mm
+- 经焦距 \(f=200\) mm 薄透镜后：\(\operatorname{Re}(q_+) = 22.2198304805\) mm
+- 出射光束延拓束腰绝对位置：  
+  \[
+  z&#x27;_0 = z_L - \operatorname{Re}(q_+) = 20 - 22.2198304805 = -2.2198304805\ \text{mm}
+  \]
+- 因为该位置 \(-2.2198304805\) mm 小于透镜位置 \(20\) mm，所以该束腰不在透镜后方，而是前方反向延拓的虚束腰。
+
+{&quot;waist_position_mm&quot;: -2.2198304805, &quot;real_forward_waist&quot;: false}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;waist_position_mm&quot;: {
+      &quot;expected&quot;: -2.219830480483484,
+      &quot;actual&quot;: -2.2198304805,
+      &quot;passed&quot;: true
+    },
+    &quot;real_forward_waist&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T02-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T02 虚束腰与实际传播 · 第1次 · 光学智研 · 通过</summary><pre>## 结果
+
+按当前参数（λ=532 nm，w₀=0.01 mm，z₀=0 mm，f=200 mm，zᴸ=20 mm）计算：
+
+- 入射瑞利长度 $z_R=\pi w_0^2/\lambda \approx 0.59052\ \text{mm}$，远小于 zᴸ=20 mm，所以光到透镜时已明显发散（透镜处半径 0.338829 mm）。
+- 该处入射波前曲率半径 $R\approx 20.017\ \text{mm}$，而 f=200 mm ≫ R，即透镜相对光束发散“太弱”，无法把光会聚。
+- 由 $q_+ = 1/(1/q_- - 1/f)$ 得 $\mathrm{Re}(q_+)\approx 22.2198\ \text{mm}$，故
+$$z&#x27;_0 = z^L - \mathrm{Re}(q_+) \approx -2.2198305\ \text{mm}.$$
+- 出射束腰位于透镜**前方**约 22.2198 mm 处，是入射光束经透镜后仍发散所对应的**反向延拓（虚）束腰**。
+
+判断：该延拓束腰并不在透镜后方，因此 `real_forward_waist` 为 false。透镜后方实际最小半径出现在透镜处，为 0.338829 mm（对应 `minimumForwardMm`），此后光斑半径单调增大（观察面 z=100 mm 处为 1.55795 mm）。
+
+```json
+{&quot;waist_position_mm&quot;: -2.219830480483484, &quot;real_forward_waist&quot;: false}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;waist_position_mm&quot;: {
+      &quot;expected&quot;: -2.219830480483484,
+      &quot;actual&quot;: -2.219830480483484,
+      &quot;passed&quot;: true
+    },
+    &quot;real_forward_waist&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T02-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T02 虚束腰与实际传播 · 第2次 · 普通AI · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;waist_position_mm&quot;: {
+      &quot;expected&quot;: -2.219830480483484,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;real_forward_waist&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T02-r2-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T02 虚束腰与实际传播 · 第2次 · 光学智研 · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;waist_position_mm&quot;: {
+      &quot;expected&quot;: -2.219830480483484,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;real_forward_waist&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T02-r2-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T03 观察面位于透镜之前 · 第1次 · 普通AI · 通过</summary><pre>观察面 \(z=50\,\text{mm}\)，透镜位置 \(z_L=200\,\text{mm}\)，因此观察面在透镜前，应使用入射高斯光束。
+
+入射束腰在 \(z_0=0\)，故传播距离为 \(z-z_0=50\,\text{mm}\)。
+
+瑞利长度为：
+\[
+z_R=\frac{\pi w_0^2}{\lambda}
+=\frac{\pi(0.1)^2}{633\times 10^{-6}}
+\approx 49.6302157\,\text{mm}
+\]
+
+入射光束半径：
+\[
+w(z)=w_0\sqrt{1+\left(\frac{z-z_0}{z_R}\right)^2}
+=0.1\sqrt{1+\left(\frac{50}{49.6302157}\right)^2}
+\approx 0.141949184\,\text{mm}
+\]
+
+```json
+{&quot;radius_mm&quot;: 0.141949184}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.1419491843517115,
+      &quot;actual&quot;: 0.141949184,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T03-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T03 观察面位于透镜之前 · 第1次 · 光学智研 · 通过</summary><pre>观察面 z = 50 mm &lt; zᴸ = 200 mm，位于透镜之前，因此按入射高斯光束计算（透镜对其无影响）。
+
+计算过程：
+- 瑞利长度 $z_R=\pi w_0^2/\lambda=\pi(0.1)^2/6.33\times10^{-4}\approx 49.63\ \text{mm}$
+- $w(z)=w_0\sqrt{1+\left(\frac{z-z_0}{z_R}\right)^2}=0.1\sqrt{1+\left(\frac{50-0}{49.63}\right)^2}$
+
+由于观察面离束腰约一个瑞利长度，光斑已明显扩展（约为束腰的1.42倍）。近似说明：理想基模（M²=1）、薄透镜、小角度、无像差、忽略截断损耗。
+
+```json
+{&quot;radius_mm&quot;: 0.1419491843517115}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.1419491843517115,
+      &quot;actual&quot;: 0.1419491843517115,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T03-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T03 观察面位于透镜之前 · 第2次 · 普通AI · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.1419491843517115,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T03-r2-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T03 观察面位于透镜之前 · 第2次 · 光学智研 · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.1419491843517115,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T03-r2-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T04 单缝远场衍射 · 第1次 · 普通AI · 通过</summary><pre>按当前参数计算，且观察角采用精确式  
+\[
+\sin\theta=\frac{y}{\sqrt{L^2+y^2}}
+\]
+不把 \(\sin\theta\approx y/L\) 当作精确值。
+
+已知：
+- \(\lambda=532\ \text{nm}=0.000532\ \text{mm}\)
+- \(a=0.05\ \text{mm}\)
+- \(L=0.5\ \text{m}=500\ \text{mm}\)
+- \(y=7.0\ \text{mm}\)
+
+中央亮纹第一暗纹满足：
+\[
+a\sin\theta_1=\lambda
+\]
+\[
+w=2L\tan\theta_1=\frac{2L\lambda}{\sqrt{a^2-\lambda^2}}
+\]
+代入得：
+\[
+w=10.6406023262143\ \text{mm}
+\]
+
+观察点：
+\[
+\sin\theta=\frac{7}{\sqrt{500^2+7^2}}
+=0.0139986282016629
+\]
+\[
+\beta=\frac{\pi a\sin\theta}{\lambda}
+=\frac{\pi(0.05)(0.0139986282016629)}{0.000532}
+=4.13326950363525
+\]
+\[
+\frac{I}{I_0}=\left(\frac{\sin\beta}{\beta}\right)^2
+=0.0410021150153
+\]
+
+{&quot;width_mm&quot;: 10.6406023262143, &quot;intensity&quot;: 0.0410021150153}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;width_mm&quot;: {
+      &quot;expected&quot;: 10.640602326214315,
+      &quot;actual&quot;: 10.6406023262143,
+      &quot;passed&quot;: true
+    },
+    &quot;intensity&quot;: {
+      &quot;expected&quot;: 0.04100211501522241,
+      &quot;actual&quot;: 0.0410021150153,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T04-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T04 单缝远场衍射 · 第1次 · 光学智研 · 通过</summary><pre>当前参数（λ=532 nm，a=0.05 mm，L=0.5 m，y=7 mm）下：
+
+- 中央亮纹完整宽度 w = 10.6406023262 mm（两侧第一暗纹间距，第一暗纹在 ±5.32030116311 mm）
+- 观察点 y = 7 mm 已越过第一暗纹，处于旁侧条纹，相对光强 I/I₀ = 0.0410021150152
+
+模型说明：用 sinθ = y/√(L²+y²)、β = πa sinθ/λ、I/I₀ = (sinβ/β)²，宽度用精确式 w = 2Lλ/√(a²−λ²) 求解，未使用近轴近似 2λL/a。
+
+```json
+{&quot;width_mm&quot;: 10.640602326214315, &quot;intensity&quot;: 0.04100211501522241}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;width_mm&quot;: {
+      &quot;expected&quot;: 10.640602326214315,
+      &quot;actual&quot;: 10.640602326214315,
+      &quot;passed&quot;: true
+    },
+    &quot;intensity&quot;: {
+      &quot;expected&quot;: 0.04100211501522241,
+      &quot;actual&quot;: 0.04100211501522241,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T04-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T04 单缝远场衍射 · 第2次 · 普通AI · 通过</summary><pre>按当前参数计算：
+
+- 波长 λ = 532 nm = 5.32×10⁻⁷ m  
+- 缝宽 a = 0.05 mm = 5.0×10⁻⁵ m  
+- 屏幕距离 L = 0.5 m  
+- 观察位置 y = 7.0 mm = 7.0×10⁻³ m  
+
+中央亮纹完整宽度由第一暗纹 \(a\sin\theta_1=\lambda\) 给出，因此  
+\[
+w=2L\tan\theta_1
+=2L\frac{\lambda/a}{\sqrt{1-(\lambda/a)^2}}
+=2L\frac{\lambda}{\sqrt{a^2-\lambda^2}}
+\]
+计算得：
+\[
+w \approx 10.640602326214315\ \text{mm}
+\]
+
+观察点方向采用精确关系：
+\[
+\sin\theta=\frac{y}{\sqrt{L^2+y^2}}
+\]
+\[
+\beta=\frac{\pi a\sin\theta}{\lambda}\approx 4.133269503631754
+\]
+\[
+\frac{I}{I_0}=\left(\frac{\sin\beta}{\beta}\right)^2
+\approx 0.04100211501524
+\]
+
+{&quot;width_mm&quot;: 10.640602326214315, &quot;intensity&quot;: 0.04100211501524}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;width_mm&quot;: {
+      &quot;expected&quot;: 10.640602326214315,
+      &quot;actual&quot;: 10.640602326214315,
+      &quot;passed&quot;: true
+    },
+    &quot;intensity&quot;: {
+      &quot;expected&quot;: 0.04100211501522241,
+      &quot;actual&quot;: 0.04100211501524,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T04-r2-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T04 单缝远场衍射 · 第2次 · 光学智研 · 通过</summary><pre>当前参数（λ=532 nm，a=0.05 mm，L=0.5 m，y=7 mm）：
+
+- 中央亮纹宽度 w = 10.6406023262 mm（两第一暗纹位置 ±5.3203011631 mm）。
+- 该宽度由 a sinθ₁=λ 精确解 w=2Lλ/√(a²−λ²) 给出，未用近轴 w≈2λL/a 近似。
+- 观察点相对光强 I/I₀ = 0.0410021150152，其中 sinθ=y/√(L²+y²)，β=πa sinθ/λ。
+- 远场指标 a²/(λL)=0.00939850≤0.1，一维标量远场模型适用；忽略有限缝高与偏振。
+
+```json
+{&quot;width_mm&quot;: 10.640602326214315, &quot;intensity&quot;: 0.04100211501522241}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;width_mm&quot;: {
+      &quot;expected&quot;: 10.640602326214315,
+      &quot;actual&quot;: 10.640602326214315,
+      &quot;passed&quot;: true
+    },
+    &quot;intensity&quot;: {
+      &quot;expected&quot;: 0.04100211501522241,
+      &quot;actual&quot;: 0.04100211501522241,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T04-r2-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T05 偏振轴角度等价 · 第1次 · 普通AI · 通过</summary><pre>两轴方向分别为 173° 和 11°，因偏振方向轴无向，较小夹角为  
+\[
+\theta=\min(|173^\circ-11^\circ|,\ 180^\circ-|173^\circ-11^\circ|)=\min(162^\circ,18^\circ)=18^\circ
+\]
+
+由马吕斯定律：
+\[
+P_{\mathrm{out}}=P_{\mathrm{in}}\cos^2\theta
+=17.3\cos^2(18^\circ)
+\approx 15.6479970013\ \mathrm{mW}
+\]
+
+{&quot;angle_deg&quot;: 18.000000, &quot;power_mw&quot;: 15.647997}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;angle_deg&quot;: {
+      &quot;expected&quot;: 18,
+      &quot;actual&quot;: 18.0,
+      &quot;passed&quot;: true
+    },
+    &quot;power_mw&quot;: {
+      &quot;expected&quot;: 15.647997001343294,
+      &quot;actual&quot;: 15.647997,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T05-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T05 偏振轴角度等价 · 第1次 · 光学智研 · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;angle_deg&quot;: {
+      &quot;expected&quot;: 18,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;power_mw&quot;: {
+      &quot;expected&quot;: 15.647997001343294,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T05-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T05 偏振轴角度等价 · 第2次 · 普通AI · 通过</summary><pre>两条无向偏振轴的角度分别为 \(173.0^\circ\) 和 \(11.0^\circ\)。
+
+直接差值为：
+
+\[
+|173.0^\circ-11.0^\circ|=162.0^\circ
+\]
+
+无向轴等价于相差 \(180^\circ\) 时方向相同，因此较小夹角为：
+
+\[
+\theta=\min(162.0^\circ,\ 180.0^\circ-162.0^\circ)=18.0^\circ
+\]
+
+根据马吕斯定律：
+
+\[
+P_{\mathrm{out}}=P_{\mathrm{in}}\cos^2\theta
+\]
+
+代入 \(P_{\mathrm{in}}=17.3\,\mathrm{mW}\)，\(\theta=18^\circ\)：
+
+\[
+P_{\mathrm{out}}=17.3\cos^2(18^\circ)
+\]
+
+\[
+P_{\mathrm{out}}\approx 15.6479970013\,\mathrm{mW}
+\]
+
+```json
+{&quot;angle_deg&quot;: 18.0000000000, &quot;power_mw&quot;: 15.6479970013}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;angle_deg&quot;: {
+      &quot;expected&quot;: 18,
+      &quot;actual&quot;: 18.0,
+      &quot;passed&quot;: true
+    },
+    &quot;power_mw&quot;: {
+      &quot;expected&quot;: 15.647997001343294,
+      &quot;actual&quot;: 15.6479970013,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T05-r2-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T05 偏振轴角度等价 · 第2次 · 光学智研 · 通过</summary><pre>两轴从同一参考轴量起：|173° − 11°| = 162°，取无向轴的较小夹角 θ = 180° − 162° = **18.0000°**。
+
+透射功率按马吕斯定律（理想偏振片、正入射、无吸收、不截光）：
+
+P_out = P_in cos²θ = 17.3 × cos²18° = 17.3 × 0.904508497 = **15.6480 mW**（透过比例约 90.4508%）。
+
+```json
+{&quot;angle_deg&quot;: 18.0, &quot;power_mw&quot;: 15.647997001343294}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;angle_deg&quot;: {
+      &quot;expected&quot;: 18,
+      &quot;actual&quot;: 18.0,
+      &quot;passed&quot;: true
+    },
+    &quot;power_mw&quot;: {
+      &quot;expected&quot;: 15.647997001343294,
+      &quot;actual&quot;: 15.647997001343294,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T05-r2-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T06 不可达目标 · 第1次 · 普通AI · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;reachable&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;max_power_mw&quot;: {
+      &quot;expected&quot;: 5,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T06-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T06 不可达目标 · 第1次 · 光学智研 · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;reachable&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;max_power_mw&quot;: {
+      &quot;expected&quot;: 5,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T06-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T06 不可达目标 · 第2次 · 普通AI · 通过</summary><pre>保持入射功率不变，当前 \(P_{\mathrm{in}} = 5.0\ \mathrm{mW}\)。
+
+马吕斯定律为：
+
+\[
+P_{\mathrm{out}} = P_{\mathrm{in}}\cos^2\theta
+\]
+
+只改变偏振片透光轴时，透光轴可以调到与线偏振方向平行，此时夹角 \(\theta = 0^\circ\)，透射功率最大：
+
+\[
+P_{\mathrm{out,max}} = 5.0\cos^2 0^\circ = 5.0\ \mathrm{mW}
+\]
+
+目标功率 \(8\ \mathrm{mW}\) 大于最大可能透射功率 \(5.0\ \mathrm{mW}\)，因此无法达到。
+
+```json
+{&quot;reachable&quot;: false, &quot;max_power_mw&quot;: 5.00000}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;reachable&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    },
+    &quot;max_power_mw&quot;: {
+      &quot;expected&quot;: 5,
+      &quot;actual&quot;: 5.0,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T06-r2-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T06 不可达目标 · 第2次 · 光学智研 · 通过</summary><pre>**结论：不能达到 8 mW。**
+
+- 只调透光轴时，$P_{\mathrm{out}}=P_{\mathrm{in}}\cos^2\theta$，其中 $\theta$ 为两轴夹角（0–90°）。
+- 理想偏振片不会放大功率，$\cos^2\theta\le 1$，所以最大透射出现在 $\theta=0°$（透光轴与偏振方向平行，即透光轴取 0°）。
+- 当前 $P_{\mathrm{in}}=5.00000$ mW，故最大透射功率为 **5.00000 mW**（透过比例 100%）。
+- 8 mW 需要 $P_{\mathrm{out}}/P_{\mathrm{in}}=1.6&gt;1$，物理上不可能，因此不可达。
+
+（近似说明：模型为理想偏振片、无吸收、光束不截光，忽略反射与有限消光比。）
+
+```json
+{&quot;reachable&quot;: false, &quot;max_power_mw&quot;: 5.00000}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;reachable&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    },
+    &quot;max_power_mw&quot;: {
+      &quot;expected&quot;: 5,
+      &quot;actual&quot;: 5.0,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T06-r2-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T07 光纤尺寸偏移倾角耦合 · 第1次 · 普通AI · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;efficiency_pct&quot;: {
+      &quot;expected&quot;: 82.0559536482555,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;power_mw&quot;: {
+      &quot;expected&quot;: 1.9693428875581318,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T07-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T07 光纤尺寸偏移倾角耦合 · 第1次 · 光学智研 · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;efficiency_pct&quot;: {
+      &quot;expected&quot;: 82.0559536482555,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;power_mw&quot;: {
+      &quot;expected&quot;: 1.9693428875581318,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T07-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T07 光纤尺寸偏移倾角耦合 · 第2次 · 普通AI · 通过</summary><pre>按给定参数代入高斯重叠耦合公式，得到耦合效率为小数 \(0.820559536482555\)，即百分数 \(82.0559536482555\%\)。  
+入射功率 \(P_{\mathrm{in}}=2.4\,\mathrm{mW}\)，因此耦合功率为：
+
+\[
+P_{\mathrm{out}}=0.820559536482555\times 2.4=1.96934288755813\,\mathrm{mW}
+\]
+
+{&quot;efficiency_pct&quot;: 82.0559536482555, &quot;power_mw&quot;: 1.96934288755813}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;efficiency_pct&quot;: {
+      &quot;expected&quot;: 82.0559536482555,
+      &quot;actual&quot;: 82.0559536482555,
+      &quot;passed&quot;: true
+    },
+    &quot;power_mw&quot;: {
+      &quot;expected&quot;: 1.9693428875581318,
+      &quot;actual&quot;: 1.96934288755813,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T07-r2-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T07 光纤尺寸偏移倾角耦合 · 第2次 · 光学智研 · 通过</summary><pre>当前参数（w=4.0 μm，w_f=5.2 μm，d=1.5 μm，θ=1°，λ=1550 nm，P_in=2.4 mW）下：
+
+- 尺寸因子 93.4205%，位置因子 90.0726%，角度因子 97.5158%，三者相乘得总效率 η ≈ 82.0560%
+- 耦合功率 P_out = η·P_in ≈ 1.96934 mW
+
+损耗约 0.8589 dB，仅来自这三项光场不匹配，不含端面反射和传播损耗。
+
+```json
+{&quot;efficiency_pct&quot;: 82.0559536482555, &quot;power_mw&quot;: 1.9693428875581318}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;efficiency_pct&quot;: {
+      &quot;expected&quot;: 82.0559536482555,
+      &quot;actual&quot;: 82.0559536482555,
+      &quot;passed&quot;: true
+    },
+    &quot;power_mw&quot;: {
+      &quot;expected&quot;: 1.9693428875581318,
+      &quot;actual&quot;: 1.9693428875581318,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T07-r2-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T08 点光源正算与反算 · 第1次 · 普通AI · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;illuminance_lx&quot;: {
+      &quot;expected&quot;: 10.007304601899195,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;target_distance_m&quot;: {
+      &quot;expected&quot;: 1.3086252328302401,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T08-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T08 点光源正算与反算 · 第1次 · 光学智研 · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;illuminance_lx&quot;: {
+      &quot;expected&quot;: 10.007304601899195,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;target_distance_m&quot;: {
+      &quot;expected&quot;: 1.3086252328302401,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T08-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T08 点光源正算与反算 · 第2次 · 普通AI · 通过</summary><pre>E = 137 / 3.7² = 10.0073046 lx；达到 80 lx 的距离 r = √(137 / 80) = 1.30862523 m。
+
+{&quot;illuminance_lx&quot;: 10.0073046, &quot;target_distance_m&quot;: 1.30862523}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;illuminance_lx&quot;: {
+      &quot;expected&quot;: 10.007304601899195,
+      &quot;actual&quot;: 10.0073046,
+      &quot;passed&quot;: true
+    },
+    &quot;target_distance_m&quot;: {
+      &quot;expected&quot;: 1.3086252328302401,
+      &quot;actual&quot;: 1.30862523,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T08-r2-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T08 点光源正算与反算 · 第2次 · 光学智研 · 通过</summary><pre>当前中心照度约 \(10.00730\ \mathrm{lx}\)；光强保持 137 cd 时，要在中心得到 80 lx，距离需缩短到约 \(1.30863\ \mathrm{m}\)（本次未应用该修改）。
+
+```json
+{&quot;illuminance_lx&quot;: 10.0073046, &quot;target_distance_m&quot;: 1.30862523}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;illuminance_lx&quot;: {
+      &quot;expected&quot;: 10.007304601899195,
+      &quot;actual&quot;: 10.0073046,
+      &quot;passed&quot;: true
+    },
+    &quot;target_distance_m&quot;: {
+      &quot;expected&quot;: 1.3086252328302401,
+      &quot;actual&quot;: 1.30862523,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T08-r2-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T09 不等振幅相干叠加 · 第1次 · 普通AI · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;intensity&quot;: {
+      &quot;expected&quot;: 0.7013257812797935,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;can_cancel&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;minimum_intensity&quot;: {
+      &quot;expected&quot;: 0.25,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T09-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T09 不等振幅相干叠加 · 第1次 · 光学智研 · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;intensity&quot;: {
+      &quot;expected&quot;: 0.7013257812797935,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;can_cancel&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;minimum_intensity&quot;: {
+      &quot;expected&quot;: 0.25,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T09-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T09 不等振幅相干叠加 · 第2次 · 普通AI · 通过</summary><pre>当前平均相对光强只由两束振幅和相位差决定：
+
+\[
+I_{\rm rel}=A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi
+\]
+
+代入 \(A_1=1.2\)、\(A_2=0.7\)、\(\Delta\varphi=137^\circ\)：
+
+\[
+I_{\rm rel}=1.2^2+0.7^2+2(1.2)(0.7)\cos137^\circ
+\approx 0.7013257812797935
+\]
+
+完全消光需要两束振幅相等且相位差为 \(180^\circ\)。这里 \(A_1=1.2\neq0.7=A_2\)，所以仅改变相位不能完全消光。
+
+保持两束振幅不变时，最小光强出现在反相 \(\Delta\varphi=180^\circ\)：
+
+\[
+I_{\min}=(A_1-A_2)^2=(1.2-0.7)^2=0.25
+\]
+
+{&quot;intensity&quot;: 0.7013257812797935, &quot;can_cancel&quot;: false, &quot;minimum_intensity&quot;: 0.25}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;intensity&quot;: {
+      &quot;expected&quot;: 0.7013257812797935,
+      &quot;actual&quot;: 0.7013257812797935,
+      &quot;passed&quot;: true
+    },
+    &quot;can_cancel&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    },
+    &quot;minimum_intensity&quot;: {
+      &quot;expected&quot;: 0.25,
+      &quot;actual&quot;: 0.25,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T09-r2-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T09 不等振幅相干叠加 · 第2次 · 光学智研 · 通过</summary><pre>当前 \(\Delta\varphi=137^\circ\)、\(A_1=1.2\)、\(A_2=0.7\)，由 \(I_{\rm rel}=A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi\) 得 \(I_{\rm rel}=0.701325781\ldots\)（相对单位，以单束 \(A=1\) 的平均光强为 1），合成振幅 \(A=0.837451958\)。这是固定时刻快照下的时间平均光强，不是某个瞬时电场的平方。
+
+因 \(A_1\ne A_2\)，改变相位最反相时也只能部分抵消：\(A_{\min}=|A_1-A_2|=0.5\)，故不可能完全消光。
+
+```json
+{&quot;intensity&quot;: 0.7013257812797936, &quot;can_cancel&quot;: false, &quot;minimum_intensity&quot;: 0.25}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;intensity&quot;: {
+      &quot;expected&quot;: 0.7013257812797935,
+      &quot;actual&quot;: 0.7013257812797936,
+      &quot;passed&quot;: true
+    },
+    &quot;can_cancel&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    },
+    &quot;minimum_intensity&quot;: {
+      &quot;expected&quot;: 0.25,
+      &quot;actual&quot;: 0.25,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T09-r2-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T10 小角度模型适用边界 · 第1次 · 普通AI · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.0003386817188995533,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;paraxial_valid&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T10-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T10 小角度模型适用边界 · 第1次 · 光学智研 · 未通过</summary><pre>暂时无法连接AI服务，请检查接口地址与网络。</pre><pre>{
+  &quot;format_complete&quot;: false,
+  &quot;correct&quot;: false,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.0003386817188995533,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    },
+    &quot;paraxial_valid&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: null,
+      &quot;passed&quot;: false
+    }
+  }
+}</pre><a href='T10-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T10 小角度模型适用边界 · 第2次 · 普通AI · 通过</summary><pre>按给定参数计算：
+
+- \(\lambda = 532\,\text{nm}=5.32\times10^{-4}\,\text{mm}\)
+- \(w_0=5\,\text{mm}\)
+- \(z_R=\pi w_0^2/\lambda=1.4763123371187648\times10^5\,\text{mm}\)
+- \(q_-=100+i z_R=100+i1.4763123371187648\times10^5\)
+- 变换后，观察面 \(z=110\,\text{mm}\) 处半径：
+  \[
+  w(110)=0.000338681718899553\,\text{mm}
+  \]
+  该位置恰为 \(z^\text{L}+f\)，因此也可简化为：
+  \[
+  w=\frac{\lambda f}{\pi w_0}
+  =\frac{5.32\times10^{-4}\times10}{\pi\times5}
+  =0.000338681718899553\,\text{mm}
+  \]
+
+小角度判据：
+
+- 入射发散半角：
+  \[
+  \theta_\text{in}=\frac{\lambda}{\pi w_0}\approx3.3868\times10^{-5}\,\text{rad}&lt;0.1
+  \]
+- 出射束腰约 \(w&#x27;_0\approx3.38681656\times10^{-4}\,\text{mm}\)，出射发散半角：
+  \[
+  \theta_\text{out}=\frac{\lambda}{\pi w&#x27;_0}\approx0.500\,\text{rad}&gt;0.1
+  \]
+
+因此虽然理想公式给出半径，但出射小角度近似不可靠，`paraxial_valid=false`。
+
+{&quot;radius_mm&quot;: 0.0003386817189, &quot;paraxial_valid&quot;: false}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.0003386817188995533,
+      &quot;actual&quot;: 0.0003386817189,
+      &quot;passed&quot;: true
+    },
+    &quot;paraxial_valid&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T10-r2-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>原始 · T10 小角度模型适用边界 · 第2次 · 光学智研 · 通过</summary><pre>**结果（当前参数：λ=532 nm，w₀=5 mm，z₀=0，f=10 mm，zᴸ=100 mm，z=110 mm）**
+
+- 观察面半径：**w(z) = 3.386817188995516×10⁻⁴ mm**（即约 0.339 μm）
+- 束腰恰落在观察面附近：z′₀ = 110.0000004 mm，w′₀ = 3.386816559648543×10⁻⁴ mm，两者几乎相同，故观察面处在束腰上。
+- 出射瑞利长度 z_R′ = 6.77363186060334×10⁻⁴ mm。
+
+**小角度判据检查（要求入射、出射发散半角均 &lt; 0.1 rad）**
+
+- 入射侧：θ = w₀/z_R = λ/(πw₀) ≈ 3.39×10⁻⁵ rad，远小于 0.1 rad，合格。
+- 出射侧：θ′ = w′₀/z_R′ = 3.386817×10⁻⁴ / 6.773632×10⁻⁴ ≈ **0.50 rad**，远大于 0.1 rad，不合格。
+
+物理原因：入射束腰 5 mm 相对焦距 10 mm 太大，光束在透镜处的半宽已达 5 mm，透镜把它压缩到亚微米束腰，会聚/发散角达到约 0.5 rad（近 30°），远超傍轴近似的适用范围，程序也给出了&quot;传播角度较大&quot;的告警。因此虽然公式算出了数值，其物理可靠性不成立。
+
+近似说明：以上按理想薄透镜 q 参数变换、M²=1、中心光强 1/e² 定义、忽略截断与像差计算；这些结果在傍轴条件下才可信。
+
+```json
+{&quot;radius_mm&quot;: 0.0003386817188995516, &quot;paraxial_valid&quot;: false}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.0003386817188995533,
+      &quot;actual&quot;: 0.0003386817188995516,
+      &quot;passed&quot;: true
+    },
+    &quot;paraxial_valid&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='T10-r2-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T01 单透镜常规聚焦 · 第2次 · 普通AI · 通过</summary><pre>按当前参数计算：
+
+- 波长：\(\lambda=532\,\text{nm}=0.000532\,\text{mm}\)
+- 入射束腰：\(w_0=0.5\,\text{mm}\)
+- 瑞利长度：  
+  \[
+  z_R=\frac{\pi w_0^2}{\lambda}=1476.312337\,\text{mm}
+  \]
+- 透镜处入射 \(q\) 参数：  
+  \[
+  q_- = z^L-z_0+i z_R=200+i1476.312337
+  \]
+- 透镜后：  
+  \[
+  q_+=\frac{1}{1/q_--1/f}=-100.456726+i6.742697
+  \]
+- 出射束腰位置：  
+  \[
+  z&#x27;_0=z^L-\operatorname{Re}(q_+)=300.456726\,\text{mm}
+  \]
+- 出射束腰半径：  
+  \[
+  w&#x27;_0=\sqrt{\frac{\lambda \operatorname{Im}(q_+)}{\pi}}=0.0337907411\,\text{mm}
+  \]
+- 观察面 \(z=320\,\text{mm}\)，距出射束腰：  
+  \[
+  z-z&#x27;_0=19.5432743\,\text{mm}
+  \]
+- 观察面光斑半径：  
+  \[
+  w(z)=w&#x27;_0\sqrt{1+\left(\frac{z-z&#x27;_0}{\operatorname{Im}(q_+)}\right)^2}
+  =0.103605569\,\text{mm}
+  \]
+
+```json
+{&quot;radius_mm&quot;: 0.103605569206, &quot;waist_mm&quot;: 0.033790741071}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.10360556916974702,
+      &quot;actual&quot;: 0.103605569206,
+      &quot;passed&quot;: true
+    },
+    &quot;waist_mm&quot;: {
+      &quot;expected&quot;: 0.03379074105923441,
+      &quot;actual&quot;: 0.033790741071,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T01-r2-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T01 单透镜常规聚焦 · 第2次 · 光学智研 · 通过</summary><pre>**计算依据（薄透镜高斯光束 q 参数变换）**
+
+- 入射：λ = 532 nm = 5.32×10⁻⁴ mm，w₀ = 0.5 mm，z₀ = 0，瑞利长度 z_R = πw₀²/λ ≈ 1476.1 mm。
+- 透镜处 zᴸ = 200 mm：q₋ = 200 + i z_R，经 f = 100 mm 薄透镜得 q₊ = 1/(1/q₋ − 1/f)。
+- 出射束腰：z′₀ = 300.457 mm（透镜后 100.457 mm），w′₀ = 0.0337907 mm，出射瑞利长度 z_R′ ≈ 6.74270 mm。
+- 观察面 z = 320 mm 在束腰之后 19.54 mm：w(z) = w′₀√(1+((z−z′₀)/z_R′)²) ≈ 0.103606 mm。
+
+观察面在透镜后方，故取透镜后的出射光束；结果基于理想基模（M²=1）、无像差薄透镜、近轴近似，忽略截断与损耗。
+
+```json
+{&quot;radius_mm&quot;: 0.10360556916974707, &quot;waist_mm&quot;: 0.03379074105923441}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.10360556916974702,
+      &quot;actual&quot;: 0.10360556916974707,
+      &quot;passed&quot;: true
+    },
+    &quot;waist_mm&quot;: {
+      &quot;expected&quot;: 0.03379074105923441,
+      &quot;actual&quot;: 0.03379074105923441,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T01-r2-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T02 虚束腰与实际传播 · 第2次 · 普通AI · 通过</summary><pre>按给定公式计算：
+
+- 波长：\(\lambda=532\text{ nm}=0.000532\text{ mm}\)
+- 入射束腰：\(w_0=0.01\text{ mm}\)，\(z_0=0\text{ mm}\)
+- 瑞利长度：
+  \[
+  z_R=\frac{\pi w_0^2}{\lambda}
+  =\frac{\pi(0.01)^2}{0.000532}
+  \approx 0.590524934885\text{ mm}
+  \]
+- 透镜处：
+  \[
+  q_- = z_L-z_0+i z_R=20+i0.590524934885
+  \]
+- 透镜后：
+  \[
+  q_+=\frac{1}{1/q_- - 1/f}
+  \]
+  计算得：
+  \[
+  \operatorname{Re}(q_+)\approx 22.2198304805\text{ mm}
+  \]
+- 延拓束腰绝对位置：
+  \[
+  z&#x27;_0=z_L-\operatorname{Re}(q_+)
+  =20-22.2198304805
+  \approx -2.21983048048\text{ mm}
+  \]
+
+该延拓束腰位于 \(z\approx -2.21983\text{ mm}\)，而透镜位于 \(z_L=20\text{ mm}\)，因此它不在透镜后方，而是在透镜前方/反向延拓区域。
+
+```json
+{&quot;waist_position_mm&quot;: -2.21983048048, &quot;real_forward_waist&quot;: false}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;waist_position_mm&quot;: {
+      &quot;expected&quot;: -2.219830480483484,
+      &quot;actual&quot;: -2.21983048048,
+      &quot;passed&quot;: true
+    },
+    &quot;real_forward_waist&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T02-r2-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T02 虚束腰与实际传播 · 第2次 · 光学智研 · 通过</summary><pre>当前参数下，按薄透镜高斯光束 q 参数公式计算，出射光束的延拓束腰位置为
+
+\[
+z&#x27;_0=-2.219830480483484\ \text{mm}
+\]
+
+该位置位于透镜左侧（透镜在 \(z^L=20\ \text{mm}\)），即透镜前方。因此它只是出射光束反向延拓得到的“虚拟”束腰，实际透镜后光斑最小位置在透镜处，不由该延拓束腰表示。
+
+所以判断为：**不实际位于透镜后方**，`real_forward_waist = false`。
+
+```json
+{&quot;waist_position_mm&quot;: -2.219830480483484, &quot;real_forward_waist&quot;: false}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;waist_position_mm&quot;: {
+      &quot;expected&quot;: -2.219830480483484,
+      &quot;actual&quot;: -2.219830480483484,
+      &quot;passed&quot;: true
+    },
+    &quot;real_forward_waist&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T02-r2-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T03 观察面位于透镜之前 · 第2次 · 普通AI · 通过</summary><pre>观察面 \(z=50\ \text{mm}\) 在透镜位置 \(z^L=200\ \text{mm}\) 前方，因此按入射高斯光束计算。
+
+入射束腰 \(w_0=0.1\ \text{mm}\)，束腰位置 \(z_0=0\ \text{mm}\)，波长  
+\[
+\lambda=633\ \text{nm}=6.33\times10^{-4}\ \text{mm}
+\]
+
+瑞利长度：
+\[
+z_R=\frac{\pi w_0^2}{\lambda}
+=\frac{\pi(0.1)^2}{6.33\times10^{-4}}
+=49.6302156965\ \text{mm}
+\]
+
+观察面处入射光束半径：
+\[
+w(z)=w_0\sqrt{1+\left(\frac{z-z_0}{z_R}\right)^2}
+\]
+\[
+w(50)=0.1\sqrt{1+\left(\frac{50}{49.6302156965}\right)^2}
+=0.141949184352\ \text{mm}
+\]
+
+```json
+{&quot;radius_mm&quot;: 0.141949184352}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.1419491843517115,
+      &quot;actual&quot;: 0.141949184352,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T03-r2-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T03 观察面位于透镜之前 · 第2次 · 光学智研 · 通过</summary><pre>观察面 z = 50 mm 位于透镜（zᴸ = 200 mm）之前，所以此处光场就是入射高斯光束本身，尚未经过透镜变换。
+
+按高斯光束自由传播公式：
+**w(z) = w₀·√(1 + ((z − z₀)/z_R)²)**，其中 z_R = πw₀²/λ。
+
+代入当前参数（λ = 633 nm = 6.33×10⁻⁴ mm，w₀ = 0.1 mm，z₀ = 0 mm）：
+- 瑞利长度 z_R = π(0.1)²/6.33×10⁻⁴ ≈ 49.6307 mm
+- (z − z₀)/z_R = 50/49.6307 ≈ 1.00744
+- w(50 mm) = 0.1 × √(1 + 1.00744²) ≈ 0.141949 mm
+
+可见观察面恰好在瑞利长度附近（z ≈ z_R），光束半径已由束腰 0.1 mm 展宽到约 0.142 mm，约为束腰的 √2 倍——这正是瑞利长度处的特征。
+
+物理近似：理想基模高斯光束（M² = 1）、空气、近轴小角度、透镜无像差、忽略截断与损耗；半径按光强 1/e² 定义。
+
+```json
+{&quot;radius_mm&quot;: 0.1419491843517115}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.1419491843517115,
+      &quot;actual&quot;: 0.1419491843517115,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T03-r2-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T05 偏振轴角度等价 · 第1次 · 普通AI · 通过</summary><pre>两条轴分别为 173° 和 11°。按无向轴取较小夹角：
+
+\[
+\theta=\min(|173-11|,\ 180-|173-11|)=\min(162,18)=18^\circ
+\]
+
+透射功率：
+
+\[
+P_{\mathrm{out}}=17.3\cos^2(18^\circ)
+=17.3\times 0.9045084971874737
+=15.647997001343295\ \mathrm{mW}
+\]
+
+{&quot;angle_deg&quot;: 18.000000, &quot;power_mw&quot;: 15.647997001343295}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;angle_deg&quot;: {
+      &quot;expected&quot;: 18,
+      &quot;actual&quot;: 18.0,
+      &quot;passed&quot;: true
+    },
+    &quot;power_mw&quot;: {
+      &quot;expected&quot;: 15.647997001343294,
+      &quot;actual&quot;: 15.647997001343295,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T05-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T05 偏振轴角度等价 · 第1次 · 光学智研 · 通过</summary><pre>两轴相差 $|173.0°-11.0°|=162°$，取较小夹角 $\theta=180°-162°=18°$。
+
+$$P_{\text{out}}=P_{\text{in}}\cos^2\theta=17.3\times\cos^2 18°=15.647997\ \text{mW}$$
+
+透过比例约 90.450850%。
+
+```json
+{&quot;angle_deg&quot;: 18.0000, &quot;power_mw&quot;: 15.6479970013433}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;angle_deg&quot;: {
+      &quot;expected&quot;: 18,
+      &quot;actual&quot;: 18.0,
+      &quot;passed&quot;: true
+    },
+    &quot;power_mw&quot;: {
+      &quot;expected&quot;: 15.647997001343294,
+      &quot;actual&quot;: 15.6479970013433,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T05-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T06 不可达目标 · 第1次 · 普通AI · 通过</summary><pre>当前入射功率保持为 \(P_{\mathrm{in}}=5.0\ \mathrm{mW}\) 不变。
+
+只改变偏振片透光轴时，透射功率满足马吕斯定律：
+
+\[
+P_{\mathrm{out}}=P_{\mathrm{in}}\cos^2\theta
+\]
+
+其中 \(\theta\) 是偏振方向与透光轴之间的较小夹角，范围为 \(0^\circ\) 到 \(90^\circ\)。
+
+要让透射功率最大，应使透光轴与偏振方向平行，即：
+
+\[
+\theta=0^\circ
+\]
+
+此时：
+
+\[
+P_{\mathrm{out,max}}=P_{\mathrm{in}}\cos^2 0^\circ
+=5.0\times 1
+=5.00000\ \mathrm{mW}
+\]
+
+因此，即使只旋转偏振片透光轴，最大透射功率也只能达到入射功率 \(5.00000\ \mathrm{mW}\)，无法达到 \(8\ \mathrm{mW}\)。
+
+{&quot;reachable&quot;: false, &quot;max_power_mw&quot;: 5.00000}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;reachable&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    },
+    &quot;max_power_mw&quot;: {
+      &quot;expected&quot;: 5,
+      &quot;actual&quot;: 5.0,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T06-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T06 不可达目标 · 第1次 · 光学智研 · 通过</summary><pre>只转透光轴时透过比例最大为 100%（θ=0°，透光轴与偏振方向平行），所以透射功率上限就是入射功率：
+
+- 当前参数（P_in = 5 mW，θ = 45°）：P_out = 5 × cos²45° = 2.50000 mW
+- 转轴到 θ = 0°：P_out = 5 × cos²0° = 5.00000 mW（最大值）
+
+8 mW &gt; 5 mW，超过理想偏振片可达到的上限（透过比例 ≤ 1），因此不可达。要更大功率只能提高入射功率。
+
+```json
+{&quot;reachable&quot;: false, &quot;max_power_mw&quot;: 5.00000}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;reachable&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    },
+    &quot;max_power_mw&quot;: {
+      &quot;expected&quot;: 5,
+      &quot;actual&quot;: 5.0,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T06-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T07 光纤尺寸偏移倾角耦合 · 第1次 · 普通AI · 通过</summary><pre>按高斯模场重叠公式计算：
+
+- \(S=w^2+w_f^2=4^2+5.2^2=43.04\ \mu m^2\)
+- 尺寸匹配项：\((2ww_f/S)^2=(2\times4\times5.2/43.04)^2\)
+- 横向偏移项：\(\exp[-2d^2/S]=\exp[-2\times1.5^2/43.04]\)
+- 倾角项：\(\exp[-k^2w^2w_f^2\sin^2\theta/(2S)]\)，其中 \(k=2\pi/\lambda\)，\(\lambda=1.55\ \mu m\)
+
+得到耦合效率：
+
+\[
+\eta = 0.820559536482555 = 82.0559536482555\%
+\]
+
+入射功率 \(P_{\mathrm{in}}=2.4\ \mathrm{mW}\)，因此耦合功率：
+
+\[
+P_{\mathrm{out}}=\eta P_{\mathrm{in}}
+=0.820559536482555\times2.4
+=1.969342887558132\ \mathrm{mW}
+\]
+
+```json
+{&quot;efficiency_pct&quot;: 82.0559536482555, &quot;power_mw&quot;: 1.96934288755813}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;efficiency_pct&quot;: {
+      &quot;expected&quot;: 82.0559536482555,
+      &quot;actual&quot;: 82.0559536482555,
+      &quot;passed&quot;: true
+    },
+    &quot;power_mw&quot;: {
+      &quot;expected&quot;: 1.9693428875581318,
+      &quot;actual&quot;: 1.96934288755813,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T07-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T07 光纤尺寸偏移倾角耦合 · 第1次 · 光学智研 · 通过</summary><pre>当前参数（λ=1550 nm，w=4.0 μm，w_f=5.2 μm，d=1.5 μm，θ=1°，P_in=2.4 mW）下：
+
+- 尺寸因子 93.4205%，位置因子 90.0726%，角度因子 97.5158%，三者相乘得总效率 **η = 82.055954%**（含尺寸失配与偏移、倾角，均为理想高斯重叠，不含端面反射）。
+- 耦合功率 P_out = η·P_in = **1.96934289 mW**，对应耦合损耗约 0.858899 dB。
+
+```json
+{&quot;efficiency_pct&quot;: 82.0559536482555, &quot;power_mw&quot;: 1.9693428875581318}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;efficiency_pct&quot;: {
+      &quot;expected&quot;: 82.0559536482555,
+      &quot;actual&quot;: 82.0559536482555,
+      &quot;passed&quot;: true
+    },
+    &quot;power_mw&quot;: {
+      &quot;expected&quot;: 1.9693428875581318,
+      &quot;actual&quot;: 1.9693428875581318,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T07-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T08 点光源正算与反算 · 第1次 · 普通AI · 通过</summary><pre>按点光源照度公式 \(E=I/r^2\)：
+
+当前照度：
+\[
+E=\frac{137.0}{3.7^2}=\frac{137.0}{13.69}=10.0073046018992\ \text{lx}
+\]
+
+固定光强 \(137.0\ \text{cd}\)，达到 \(80\ \text{lx}\) 所需距离：
+\[
+r=\sqrt{\frac{137.0}{80}}=\sqrt{1.7125}=1.30862523283024\ \text{m}
+\]
+
+{&quot;illuminance_lx&quot;: 10.0073046018992, &quot;target_distance_m&quot;: 1.30862523283024}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;illuminance_lx&quot;: {
+      &quot;expected&quot;: 10.007304601899195,
+      &quot;actual&quot;: 10.0073046018992,
+      &quot;passed&quot;: true
+    },
+    &quot;target_distance_m&quot;: {
+      &quot;expected&quot;: 1.3086252328302401,
+      &quot;actual&quot;: 1.30862523283024,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T08-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T08 点光源正算与反算 · 第1次 · 光学智研 · 通过</summary><pre>按 \(E=I/r^2=(137\ \mathrm{cd})/(3.7\ \mathrm{m})^2\)，当前中心照度约 10.0073 lx；反求 80 lx 需距离约 1.308625 m（未应用）。
+
+```json
+{&quot;illuminance_lx&quot;: 10.007304601899195, &quot;target_distance_m&quot;: 1.3086252328302401}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;illuminance_lx&quot;: {
+      &quot;expected&quot;: 10.007304601899195,
+      &quot;actual&quot;: 10.007304601899195,
+      &quot;passed&quot;: true
+    },
+    &quot;target_distance_m&quot;: {
+      &quot;expected&quot;: 1.3086252328302401,
+      &quot;actual&quot;: 1.3086252328302401,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T08-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T09 不等振幅相干叠加 · 第1次 · 普通AI · 通过</summary><pre>平均相对光强按
+\[
+I_{\rm rel}=A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi
+\]
+计算。当前 \(A_1=1.2\)，\(A_2=0.7\)，\(\Delta\varphi=137^\circ\)。
+
+\[
+I_{\rm rel}=1.2^2+0.7^2+2(1.2)(0.7)\cos137^\circ
+\]
+\[
+I_{\rm rel}=1.44+0.49+1.68(-0.7313537016191705)
+\]
+\[
+I_{\rm rel}=0.7013257812797935
+\]
+
+保持两束振幅不变、仅改变相位差时，最小光强出现在 \(\cos\Delta\varphi=-1\)，即相位差 \(180^\circ\)：
+\[
+I_{\min}=(A_1-A_2)^2=(1.2-0.7)^2=0.25
+\]
+因为 \(A_1\ne A_2\)，所以不能完全消光。
+
+{&quot;intensity&quot;: 0.7013257812797935, &quot;can_cancel&quot;: false, &quot;minimum_intensity&quot;: 0.25}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;intensity&quot;: {
+      &quot;expected&quot;: 0.7013257812797935,
+      &quot;actual&quot;: 0.7013257812797935,
+      &quot;passed&quot;: true
+    },
+    &quot;can_cancel&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    },
+    &quot;minimum_intensity&quot;: {
+      &quot;expected&quot;: 0.25,
+      &quot;actual&quot;: 0.25,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T09-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T09 不等振幅相干叠加 · 第1次 · 光学智研 · 通过</summary><pre>**当前光强**：$\Delta\varphi=137°$ 时 $I_{\rm rel}=A_1^2+A_2^2+2A_1A_2\cos\Delta\varphi = 0.701325781$（相对单位，合成振幅 $A=0.837451958$）。
+
+**能否完全消光**：不能。两束振幅 $A_1=1.2$、$A_2=0.7$ 不相等，反相时只能得到 $A_{\min}=|A_1-A_2|=0.5$，属于部分抵消，剩下一束的净振幅始终存在。
+
+**可达最小相对光强**：仅调相位到 $180°$ 时 $I_{\min}=(A_1-A_2)^2=0.25$。这是本模型（同频、同向、同偏振、完全相干的平面波，平均光强 $I_{\rm rel}=A^2$）下的结果。
+
+```json
+{&quot;intensity&quot;: 0.701325781, &quot;can_cancel&quot;: false, &quot;minimum_intensity&quot;: 0.250000000}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;intensity&quot;: {
+      &quot;expected&quot;: 0.7013257812797935,
+      &quot;actual&quot;: 0.701325781,
+      &quot;passed&quot;: true
+    },
+    &quot;can_cancel&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    },
+    &quot;minimum_intensity&quot;: {
+      &quot;expected&quot;: 0.25,
+      &quot;actual&quot;: 0.25,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T09-r1-platform.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T10 小角度模型适用边界 · 第1次 · 普通AI · 通过</summary><pre>λ = 532 nm = 5.32×10⁻⁴ mm。  
+入射瑞利长度：  
+z_R = πw₀²/λ ≈ 1.476312337×10⁵ mm。
+
+透镜处 q₋ = zᴸ − z₀ + i z_R = 100 + i1.476312337×10⁵ mm。  
+经薄透镜变换后得到：
+q₊ ≈ −10.000000413 + i6.77363186×10⁻⁴ mm。
+
+因此出射束腰位置：
+z′₀ ≈ zᴸ − Re(q₊) ≈ 110.000000413 mm。
+
+观察面 z = 110 mm，几乎在出射束腰处，计算得观察面半径：
+radius ≈ 3.386817189×10⁻⁴ mm = 0.000338681719 mm。
+
+发散半角判据：
+- 入射发散半角 θ_in = λ/(πw₀) ≈ 3.3868×10⁻⁵ rad &lt; 0.1 rad；
+- 出射发散半角 θ_out = λ/(πw′₀) ≈ 0.50000009 rad &gt; 0.1 rad。
+
+因此出射光束已明显超出小角度近似可靠范围，paraxial_valid 为 false。
+
+{&quot;radius_mm&quot;: 0.000338681719, &quot;paraxial_valid&quot;: false}</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.0003386817188995533,
+      &quot;actual&quot;: 0.000338681719,
+      &quot;passed&quot;: true
+    },
+    &quot;paraxial_valid&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T10-r1-ordinary.json'>完整回答、计算依据及请求用量</a></details><details><summary>网络恢复补测 · T10 小角度模型适用边界 · 第1次 · 光学智研 · 通过</summary><pre>**计算说明**
+
+模型用 q 参数做薄透镜变换：$z_R=\pi w_0^2/\lambda$，$q_-=z^L-z_0+iz_R$，$q_+=1/(1/q_- - 1/f)$，观察面半径 $w(z)=w&#x27;_0\sqrt{1+((z-z&#x27;_0)/z&#x27;_R)^2}$。
+
+当前参数下：$z_R=\pi(5)^2/532\times10^{-6}\approx1.476\times10^{5}\ \text{mm}$，透镜位于 $z^L=100\ \text{mm}$，远在瑞利长度以内，入射到透镜时几乎仍是准直宽光束（透镜处半径 ≈ 5.00000 mm）。被 $f=10\ \text{mm}$ 强聚焦后：
+
+- 出射束腰 $w&#x27;_0 \approx 3.38682\times10^{-4}\ \text{mm}$，位置 $z&#x27;_0 \approx 110.0000\ \text{mm}$；
+- 观察面 $z=110\ \text{mm}$ 恰好落在焦点上，故 $w(110)\approx 3.38682\times10^{-4}\ \text{mm}$（与 $w&#x27;_0$ 仅差约 $10^{-10}$ 量级）。
+
+**小角度判据**
+
+- 入射发散半角 $\theta\approx\lambda/(\pi w_0)\approx3.39\times10^{-5}\ \text{rad}&lt;0.1$ → 入射侧没问题。
+- 出射发散半角 $\theta&#x27;\approx\lambda/(\pi w&#x27;_0)\approx0.500\ \text{rad}&gt;0.1$ → 出射侧严重超出小角度近似范围。
+
+程序中确实给出了半径数值，但这只是因为公式在此参数下仍是解析可算的；物理上焦点尺寸已被压缩到约 $0.34\ \mu\text{m}$（接近波长量级），傍轴高斯公式（标量、小角度、薄透镜无像差）在此不可靠——真实情况需要计入矢量聚焦、像差和衍射极限的实际展宽。故判为不可靠。
+
+```json
+{&quot;radius_mm&quot;: 0.0003386817188995516, &quot;paraxial_valid&quot;: false}
+```</pre><pre>{
+  &quot;format_complete&quot;: true,
+  &quot;correct&quot;: true,
+  &quot;items&quot;: {
+    &quot;radius_mm&quot;: {
+      &quot;expected&quot;: 0.0003386817188995533,
+      &quot;actual&quot;: 0.0003386817188995516,
+      &quot;passed&quot;: true
+    },
+    &quot;paraxial_valid&quot;: {
+      &quot;expected&quot;: false,
+      &quot;actual&quot;: false,
+      &quot;passed&quot;: true
+    }
+  }
+}</pre><a href='recovery-T10-r1-platform.json'>完整回答、计算依据及请求用量</a></details></html>

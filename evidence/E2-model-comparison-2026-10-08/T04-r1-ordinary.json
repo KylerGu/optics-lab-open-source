@@ -1,0 +1,45 @@
+{
+  "task_id": "T04",
+  "repeat": 1,
+  "arm": "ordinary",
+  "started_at": "2026-10-08T07:16:26.365817-07:00",
+  "answer": "按当前参数计算，且观察角采用精确式  \n\\[\n\\sin\\theta=\\frac{y}{\\sqrt{L^2+y^2}}\n\\]\n不把 \\(\\sin\\theta\\approx y/L\\) 当作精确值。\n\n已知：\n- \\(\\lambda=532\\ \\text{nm}=0.000532\\ \\text{mm}\\)\n- \\(a=0.05\\ \\text{mm}\\)\n- \\(L=0.5\\ \\text{m}=500\\ \\text{mm}\\)\n- \\(y=7.0\\ \\text{mm}\\)\n\n中央亮纹第一暗纹满足：\n\\[\na\\sin\\theta_1=\\lambda\n\\]\n\\[\nw=2L\\tan\\theta_1=\\frac{2L\\lambda}{\\sqrt{a^2-\\lambda^2}}\n\\]\n代入得：\n\\[\nw=10.6406023262143\\ \\text{mm}\n\\]\n\n观察点：\n\\[\n\\sin\\theta=\\frac{7}{\\sqrt{500^2+7^2}}\n=0.0139986282016629\n\\]\n\\[\n\\beta=\\frac{\\pi a\\sin\\theta}{\\lambda}\n=\\frac{\\pi(0.05)(0.0139986282016629)}{0.000532}\n=4.13326950363525\n\\]\n\\[\n\\frac{I}{I_0}=\\left(\\frac{\\sin\\beta}{\\beta}\\right)^2\n=0.0410021150153\n\\]\n\n{\"width_mm\": 10.6406023262143, \"intensity\": 0.0410021150153}",
+  "trace": [],
+  "error": null,
+  "seconds": 71.71973810000054,
+  "model_calls": [
+    {
+      "seconds": 70.81597279999914,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1909,
+        "completion_tokens": 20080,
+        "total_tokens": 21989,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 19753
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1909
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "width_mm": {
+        "expected": 10.640602326214315,
+        "actual": 10.6406023262143,
+        "passed": true
+      },
+      "intensity": {
+        "expected": 0.04100211501522241,
+        "actual": 0.0410021150153,
+        "passed": true
+      }
+    }
+  }
+}

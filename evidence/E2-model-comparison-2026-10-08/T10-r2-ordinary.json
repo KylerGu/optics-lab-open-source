@@ -1,0 +1,45 @@
+{
+  "task_id": "T10",
+  "repeat": 2,
+  "arm": "ordinary",
+  "started_at": "2026-10-08T07:22:30.512362-07:00",
+  "answer": "按给定参数计算：\n\n- \\(\\lambda = 532\\,\\text{nm}=5.32\\times10^{-4}\\,\\text{mm}\\)\n- \\(w_0=5\\,\\text{mm}\\)\n- \\(z_R=\\pi w_0^2/\\lambda=1.4763123371187648\\times10^5\\,\\text{mm}\\)\n- \\(q_-=100+i z_R=100+i1.4763123371187648\\times10^5\\)\n- 变换后，观察面 \\(z=110\\,\\text{mm}\\) 处半径：\n  \\[\n  w(110)=0.000338681718899553\\,\\text{mm}\n  \\]\n  该位置恰为 \\(z^\\text{L}+f\\)，因此也可简化为：\n  \\[\n  w=\\frac{\\lambda f}{\\pi w_0}\n  =\\frac{5.32\\times10^{-4}\\times10}{\\pi\\times5}\n  =0.000338681718899553\\,\\text{mm}\n  \\]\n\n小角度判据：\n\n- 入射发散半角：\n  \\[\n  \\theta_\\text{in}=\\frac{\\lambda}{\\pi w_0}\\approx3.3868\\times10^{-5}\\,\\text{rad}<0.1\n  \\]\n- 出射束腰约 \\(w'_0\\approx3.38681656\\times10^{-4}\\,\\text{mm}\\)，出射发散半角：\n  \\[\n  \\theta_\\text{out}=\\frac{\\lambda}{\\pi w'_0}\\approx0.500\\,\\text{rad}>0.1\n  \\]\n\n因此虽然理想公式给出半径，但出射小角度近似不可靠，`paraxial_valid=false`。\n\n{\"radius_mm\": 0.0003386817189, \"paraxial_valid\": false}",
+  "trace": [],
+  "error": null,
+  "seconds": 112.40943009999683,
+  "model_calls": [
+    {
+      "seconds": 111.37393900000097,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 809,
+        "completion_tokens": 27543,
+        "total_tokens": 28352,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 27159
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 297
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "radius_mm": {
+        "expected": 0.0003386817188995533,
+        "actual": 0.0003386817189,
+        "passed": true
+      },
+      "paraxial_valid": {
+        "expected": false,
+        "actual": false,
+        "passed": true
+      }
+    }
+  }
+}

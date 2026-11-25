@@ -1,0 +1,158 @@
+{
+  "task_id": "T03",
+  "repeat": 1,
+  "arm": "platform",
+  "started_at": "2026-10-08T07:16:16.576906-07:00",
+  "requestId": "evaluation-T03-1",
+  "inputSnapshot": {
+    "version": 1,
+    "sceneId": "gaussian-focus",
+    "parameters": {
+      "wavelengthNm": 633.0,
+      "waistMm": 0.1,
+      "waistPositionMm": 0.0,
+      "focalLengthMm": 100.0,
+      "lensPositionMm": 200.0,
+      "observationMm": 50.0
+    }
+  },
+  "state": {
+    "version": 1,
+    "sceneId": "gaussian-focus",
+    "parameters": {
+      "wavelengthNm": 633.0,
+      "waistMm": 0.1,
+      "waistPositionMm": 0.0,
+      "focalLengthMm": 100.0,
+      "lensPositionMm": 200.0,
+      "observationMm": 50.0
+    }
+  },
+  "changed": false,
+  "answer": "观察面 z = 50 mm < zᴸ = 200 mm，位于透镜之前，因此按入射高斯光束计算（透镜对其无影响）。\n\n计算过程：\n- 瑞利长度 $z_R=\\pi w_0^2/\\lambda=\\pi(0.1)^2/6.33\\times10^{-4}\\approx 49.63\\ \\text{mm}$\n- $w(z)=w_0\\sqrt{1+\\left(\\frac{z-z_0}{z_R}\\right)^2}=0.1\\sqrt{1+\\left(\\frac{50-0}{49.63}\\right)^2}$\n\n由于观察面离束腰约一个瑞利长度，光斑已明显扩展（约为束腰的1.42倍）。近似说明：理想基模（M²=1）、薄透镜、小角度、无像差、忽略截断损耗。\n\n```json\n{\"radius_mm\": 0.1419491843517115}\n```",
+  "evidence": {
+    "input": {
+      "version": 1,
+      "sceneId": "gaussian-focus",
+      "parameters": {
+        "wavelengthNm": 633.0,
+        "waistMm": 0.1,
+        "waistPositionMm": 0.0,
+        "focalLengthMm": 100.0,
+        "lensPositionMm": 200.0,
+        "observationMm": 50.0
+      }
+    },
+    "modelVersion": "gaussian-focus-q-1",
+    "scope": "空气、理想基模高斯光束 M²=1、小角度、无像差薄透镜。半径按中心光强1/e²定义。λ从nm换为mm；zR=πw₀²/λ，q₋=zᴸ−z₀+i zR，q₊=1/(1/q₋−1/f)，z′₀=zᴸ−Re(q₊)，w′₀=√(λ Im(q₊)/π)。透镜前方出射束腰仅为反向延拓；透镜后实际最小半径在透镜处。观察面在透镜前时取入射光束。计算忽略截断、损耗和非线性。",
+    "status": "透镜后方束腰",
+    "metrics": [
+      {
+        "key": "outputWaistPositionMm",
+        "label": "出射束腰位置 z′₀",
+        "value": 380.23648381253065,
+        "unit": "mm",
+        "note": "透镜后方"
+      },
+      {
+        "key": "outputWaistMm",
+        "label": "最小光斑半径 w′₀",
+        "value": 0.08957482001797754,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "observationRadiusMm",
+        "label": "观察光斑半径 w(z)",
+        "value": 0.1419491843517115,
+        "unit": "mm",
+        "note": "观察面在透镜前"
+      },
+      {
+        "key": "minimumForwardMm",
+        "label": "透镜后实际最小半径",
+        "value": 0.08957482001797754,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "waistDistanceMm",
+        "label": "出射束腰距透镜的有向距离",
+        "value": 180.23648381253068,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "lensRadiusMm",
+        "label": "透镜处光斑半径",
+        "value": 0.41520252288474685,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "outputRayleighMm",
+        "label": "出射瑞利长度",
+        "value": 39.82153998346331,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "warnings": []
+  },
+  "scans": [],
+  "trace": [
+    {
+      "name": "calculate_scene",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "seconds": 5.157478799999808,
+  "model_calls": [
+    {
+      "seconds": 2.0734350999991875,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1218,
+        "completion_tokens": 142,
+        "total_tokens": 1360,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 119
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 706
+      }
+    },
+    {
+      "seconds": 2.1810092000014265,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1963,
+        "completion_tokens": 310,
+        "total_tokens": 2273,
+        "prompt_tokens_details": {
+          "cached_tokens": 1280
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 106
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 683
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "radius_mm": {
+        "expected": 0.1419491843517115,
+        "actual": 0.1419491843517115,
+        "passed": true
+      }
+    }
+  }
+}

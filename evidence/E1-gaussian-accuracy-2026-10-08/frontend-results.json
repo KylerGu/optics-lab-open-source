@@ -1,0 +1,222 @@
+[
+  {
+    "id": "G01",
+    "metrics": {
+      "radiusMm": 0.33676608543427267,
+      "rayleighMm": 236.2099739541198,
+      "divergenceMrad": 0.8467042972488833,
+      "wavefrontRadiusMm": 494.3598493606436,
+      "peakRelativeToWaist": 0.3526982411418393
+    }
+  },
+  {
+    "id": "G02",
+    "metrics": {
+      "radiusMm": 7.25747229444473,
+      "rayleighMm": 0.8267349088394194,
+      "divergenceMrad": 12.095775674984043,
+      "wavefrontRadiusMm": 600.0011391510159,
+      "peakRelativeToWaist": 0.0000018985814217531944
+    }
+  },
+  {
+    "id": "G03",
+    "metrics": {
+      "radiusMm": 21.00845486812448,
+      "rayleighMm": 0.2855993321445267,
+      "divergenceMrad": 35.01408748021697,
+      "wavefrontRadiusMm": 600.0001359449642,
+      "peakRelativeToWaist": 2.265748890010294e-7
+    }
+  },
+  {
+    "id": "G04",
+    "metrics": {
+      "radiusMm": 20.00000064521734,
+      "rayleighMm": 2362099.7395411977,
+      "divergenceMrad": 0.008467042972488832,
+      "wavefrontRadiusMm": 9299192565.90099,
+      "peakRelativeToWaist": 0.999999935478269
+    }
+  },
+  {
+    "id": "G05",
+    "metrics": {
+      "radiusMm": 0.10002029708201854,
+      "rayleighMm": 49.630215696521226,
+      "divergenceMrad": 2.014901579543395,
+      "wavefrontRadiusMm": 2464.1583100832217,
+      "peakRelativeToWaist": 0.9995941819176521
+    }
+  },
+  {
+    "id": "G06",
+    "metrics": {
+      "radiusMm": 0.056256273302427155,
+      "rayleighMm": 19.392547244381444,
+      "divergenceMrad": 2.578310078088704,
+      "wavefrontRadiusMm": 47.60708886255664,
+      "peakRelativeToWaist": 0.7899472486362197
+    }
+  },
+  {
+    "id": "G07",
+    "metrics": {
+      "radiusMm": 0.568692708146257,
+      "rayleighMm": 738.1561686066243,
+      "divergenceMrad": 0.6773634377991066,
+      "wavefrontRadiusMm": 1762.186323130028,
+      "peakRelativeToWaist": 0.7730092472347007
+    }
+  },
+  {
+    "id": "G08",
+    "metrics": {
+      "radiusMm": 0.20000179226238696,
+      "rayleighMm": 236.2099739541198,
+      "divergenceMrad": 0.8467042972488833,
+      "wavefrontRadiusMm": 55796.15179540595,
+      "peakRelativeToWaist": 0.999982077617043
+    }
+  },
+  {
+    "id": "G09",
+    "metrics": {
+      "radiusMm": 0.5459733877330478,
+      "rayleighMm": 236.2099739541198,
+      "divergenceMrad": 0.8467042972488833,
+      "wavefrontRadiusMm": 692.9919196590099,
+      "peakRelativeToWaist": 0.13418903889206543
+    }
+  },
+  {
+    "id": "G10",
+    "metrics": {
+      "radiusMm": 0.18796354942005233,
+      "rayleighMm": 62.83185307179587,
+      "divergenceMrad": 1.5915494309189535,
+      "wavefrontRadiusMm": 139.47841760435745,
+      "peakRelativeToWaist": 0.28304319967510216
+    }
+  },
+  {
+    "id": "F01",
+    "metrics": {
+      "observationRadiusMm": 0.10360556916974696,
+      "outputWaistMm": 0.03379074105923441,
+      "outputWaistPositionMm": 300.4567256725329,
+      "outputRayleighMm": 6.7426974508232655,
+      "lensRadiusMm": 0.5045673515683216,
+      "minimumForwardMm": 0.03379074105923441
+    },
+    "warning": false
+  },
+  {
+    "id": "F02",
+    "metrics": {
+      "observationRadiusMm": 0.015915494309189537,
+      "outputWaistMm": 0.015915494309189537,
+      "outputWaistPositionMm": 200,
+      "outputRayleighMm": 1.5915494309189537,
+      "lensRadiusMm": 1.00012664346027,
+      "minimumForwardMm": 0.015915494309189537
+    },
+    "warning": false
+  },
+  {
+    "id": "F03",
+    "metrics": {
+      "observationRadiusMm": 0.3023943918746012,
+      "outputWaistMm": 0.019956399591219046,
+      "outputWaistPositionMm": 199.78223558055097,
+      "outputRayleighMm": 3.2925369595607443,
+      "lensRadiusMm": 0.6051193873516525,
+      "minimumForwardMm": 0.019956399591219046
+    },
+    "warning": false
+  },
+  {
+    "id": "F04",
+    "metrics": {
+      "observationRadiusMm": 0.5620026000529398,
+      "outputWaistMm": 0.26346187364156454,
+      "outputWaistPositionMm": 126.4696028431907,
+      "outputRayleighMm": 198.24066213903683,
+      "lensRadiusMm": 0.2658000339574982,
+      "minimumForwardMm": 0.26346187364156454
+    },
+    "warning": false
+  },
+  {
+    "id": "F05",
+    "metrics": {
+      "observationRadiusMm": 1.55794746064383,
+      "outputWaistMm": 0.011111051317406754,
+      "outputWaistPositionMm": -2.219830480483484,
+      "outputRayleighMm": 0.7290352829150544,
+      "lensRadiusMm": 0.338829317971093,
+      "minimumForwardMm": 0.338829317971093
+    },
+    "warning": false
+  },
+  {
+    "id": "F06",
+    "metrics": {
+      "observationRadiusMm": 0.14194918435171147,
+      "outputWaistMm": 0.08957482001797755,
+      "outputWaistPositionMm": 380.2364838125307,
+      "outputRayleighMm": 39.821539983463325,
+      "lensRadiusMm": 0.41520252288474685,
+      "minimumForwardMm": 0.08957482001797755
+    },
+    "warning": false
+  },
+  {
+    "id": "F07",
+    "metrics": {
+      "observationRadiusMm": 0.5102190486492131,
+      "outputWaistMm": 0.033561596667605005,
+      "outputWaistPositionMm": 299.0988953832968,
+      "outputRayleighMm": 6.651559313793721,
+      "lensRadiusMm": 0.5011457403462266,
+      "minimumForwardMm": 0.033561596667605005
+    },
+    "warning": false
+  },
+  {
+    "id": "F08",
+    "metrics": {
+      "observationRadiusMm": 3.2274639935810723,
+      "outputWaistMm": 0.23247046863344495,
+      "outputWaistPositionMm": -209.570769565251,
+      "outputRayleighMm": 159.5672744376307,
+      "lensRadiusMm": 1.202139761957927,
+      "minimumForwardMm": 1.202139761957927
+    },
+    "warning": false
+  },
+  {
+    "id": "F09",
+    "metrics": {
+      "observationRadiusMm": 0.3205386623788767,
+      "outputWaistMm": 0.05547353249190532,
+      "outputWaistPositionMm": 303.41923645236716,
+      "outputRayleighMm": 18.17229945052422,
+      "lensRadiusMm": 0.3205386623788768,
+      "minimumForwardMm": 0.05547353249190532
+    },
+    "warning": false
+  },
+  {
+    "id": "F10",
+    "metrics": {
+      "observationRadiusMm": 0.00033868171889955156,
+      "outputWaistMm": 0.0003386816559648543,
+      "outputWaistPositionMm": 110.00000041293895,
+      "outputRayleighMm": 0.000677363186060334,
+      "lensRadiusMm": 5.000001147052934,
+      "minimumForwardMm": 0.0003386816559648543
+    },
+    "warning": true
+  }
+]

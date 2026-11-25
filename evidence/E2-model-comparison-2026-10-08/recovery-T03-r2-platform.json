@@ -1,0 +1,159 @@
+{
+  "task_id": "T03",
+  "repeat": 2,
+  "arm": "platform",
+  "recovery": true,
+  "started_at": "2026-10-08T07:27:23.169520-07:00",
+  "requestId": "evaluation-T03-2",
+  "inputSnapshot": {
+    "version": 1,
+    "sceneId": "gaussian-focus",
+    "parameters": {
+      "wavelengthNm": 633.0,
+      "waistMm": 0.1,
+      "waistPositionMm": 0.0,
+      "focalLengthMm": 100.0,
+      "lensPositionMm": 200.0,
+      "observationMm": 50.0
+    }
+  },
+  "state": {
+    "version": 1,
+    "sceneId": "gaussian-focus",
+    "parameters": {
+      "wavelengthNm": 633.0,
+      "waistMm": 0.1,
+      "waistPositionMm": 0.0,
+      "focalLengthMm": 100.0,
+      "lensPositionMm": 200.0,
+      "observationMm": 50.0
+    }
+  },
+  "changed": false,
+  "answer": "观察面 z = 50 mm 位于透镜（zᴸ = 200 mm）之前，所以此处光场就是入射高斯光束本身，尚未经过透镜变换。\n\n按高斯光束自由传播公式：\n**w(z) = w₀·√(1 + ((z − z₀)/z_R)²)**，其中 z_R = πw₀²/λ。\n\n代入当前参数（λ = 633 nm = 6.33×10⁻⁴ mm，w₀ = 0.1 mm，z₀ = 0 mm）：\n- 瑞利长度 z_R = π(0.1)²/6.33×10⁻⁴ ≈ 49.6307 mm\n- (z − z₀)/z_R = 50/49.6307 ≈ 1.00744\n- w(50 mm) = 0.1 × √(1 + 1.00744²) ≈ 0.141949 mm\n\n可见观察面恰好在瑞利长度附近（z ≈ z_R），光束半径已由束腰 0.1 mm 展宽到约 0.142 mm，约为束腰的 √2 倍——这正是瑞利长度处的特征。\n\n物理近似：理想基模高斯光束（M² = 1）、空气、近轴小角度、透镜无像差、忽略截断与损耗；半径按光强 1/e² 定义。\n\n```json\n{\"radius_mm\": 0.1419491843517115}\n```",
+  "evidence": {
+    "input": {
+      "version": 1,
+      "sceneId": "gaussian-focus",
+      "parameters": {
+        "wavelengthNm": 633.0,
+        "waistMm": 0.1,
+        "waistPositionMm": 0.0,
+        "focalLengthMm": 100.0,
+        "lensPositionMm": 200.0,
+        "observationMm": 50.0
+      }
+    },
+    "modelVersion": "gaussian-focus-q-1",
+    "scope": "空气、理想基模高斯光束 M²=1、小角度、无像差薄透镜。半径按中心光强1/e²定义。λ从nm换为mm；zR=πw₀²/λ，q₋=zᴸ−z₀+i zR，q₊=1/(1/q₋−1/f)，z′₀=zᴸ−Re(q₊)，w′₀=√(λ Im(q₊)/π)。透镜前方出射束腰仅为反向延拓；透镜后实际最小半径在透镜处。观察面在透镜前时取入射光束。计算忽略截断、损耗和非线性。",
+    "status": "透镜后方束腰",
+    "metrics": [
+      {
+        "key": "outputWaistPositionMm",
+        "label": "出射束腰位置 z′₀",
+        "value": 380.23648381253065,
+        "unit": "mm",
+        "note": "透镜后方"
+      },
+      {
+        "key": "outputWaistMm",
+        "label": "最小光斑半径 w′₀",
+        "value": 0.08957482001797754,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "observationRadiusMm",
+        "label": "观察光斑半径 w(z)",
+        "value": 0.1419491843517115,
+        "unit": "mm",
+        "note": "观察面在透镜前"
+      },
+      {
+        "key": "minimumForwardMm",
+        "label": "透镜后实际最小半径",
+        "value": 0.08957482001797754,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "waistDistanceMm",
+        "label": "出射束腰距透镜的有向距离",
+        "value": 180.23648381253068,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "lensRadiusMm",
+        "label": "透镜处光斑半径",
+        "value": 0.41520252288474685,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "outputRayleighMm",
+        "label": "出射瑞利长度",
+        "value": 39.82153998346331,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "warnings": []
+  },
+  "scans": [],
+  "trace": [
+    {
+      "name": "calculate_scene",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "seconds": 6.521428399999422,
+  "model_calls": [
+    {
+      "seconds": 2.465226899999834,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1218,
+        "completion_tokens": 305,
+        "total_tokens": 1523,
+        "prompt_tokens_details": {
+          "cached_tokens": 1024
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 282
+        },
+        "prompt_cache_hit_tokens": 1024,
+        "prompt_cache_miss_tokens": 194
+      }
+    },
+    {
+      "seconds": 3.1384029000000737,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 2126,
+        "completion_tokens": 498,
+        "total_tokens": 2624,
+        "prompt_tokens_details": {
+          "cached_tokens": 1408
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 172
+        },
+        "prompt_cache_hit_tokens": 1408,
+        "prompt_cache_miss_tokens": 718
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "radius_mm": {
+        "expected": 0.1419491843517115,
+        "actual": 0.1419491843517115,
+        "passed": true
+      }
+    }
+  }
+}

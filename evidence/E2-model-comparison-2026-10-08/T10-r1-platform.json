@@ -1,0 +1,30 @@
+{
+  "task_id": "T10",
+  "repeat": 1,
+  "arm": "platform",
+  "started_at": "2026-10-08T07:18:14.359642-07:00",
+  "error": "暂时无法连接AI服务，请检查接口地址与网络。",
+  "seconds": 5.957145899999887,
+  "model_calls": [
+    {
+      "seconds": 5.013194900002418,
+      "error": "ConnectError"
+    }
+  ],
+  "score": {
+    "format_complete": false,
+    "correct": false,
+    "items": {
+      "radius_mm": {
+        "expected": 0.0003386817188995533,
+        "actual": null,
+        "passed": false
+      },
+      "paraxial_valid": {
+        "expected": false,
+        "actual": null,
+        "passed": false
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "task_id": "T02",
+  "repeat": 1,
+  "arm": "platform",
+  "started_at": "2026-10-08T07:14:14.957532-07:00",
+  "requestId": "evaluation-T02-1",
+  "inputSnapshot": {
+    "version": 1,
+    "sceneId": "gaussian-focus",
+    "parameters": {
+      "wavelengthNm": 532.0,
+      "waistMm": 0.01,
+      "waistPositionMm": 0.0,
+      "focalLengthMm": 200.0,
+      "lensPositionMm": 20.0,
+      "observationMm": 100.0
+    }
+  },
+  "state": {
+    "version": 1,
+    "sceneId": "gaussian-focus",
+    "parameters": {
+      "wavelengthNm": 532.0,
+      "waistMm": 0.01,
+      "waistPositionMm": 0.0,
+      "focalLengthMm": 200.0,
+      "lensPositionMm": 20.0,
+      "observationMm": 100.0
+    }
+  },
+  "changed": false,
+  "answer": "## 结果\n\n按当前参数（λ=532 nm，w₀=0.01 mm，z₀=0 mm，f=200 mm，zᴸ=20 mm）计算：\n\n- 入射瑞利长度 $z_R=\\pi w_0^2/\\lambda \\approx 0.59052\\ \\text{mm}$，远小于 zᴸ=20 mm，所以光到透镜时已明显发散（透镜处半径 0.338829 mm）。\n- 该处入射波前曲率半径 $R\\approx 20.017\\ \\text{mm}$，而 f=200 mm ≫ R，即透镜相对光束发散“太弱”，无法把光会聚。\n- 由 $q_+ = 1/(1/q_- - 1/f)$ 得 $\\mathrm{Re}(q_+)\\approx 22.2198\\ \\text{mm}$，故\n$$z'_0 = z^L - \\mathrm{Re}(q_+) \\approx -2.2198305\\ \\text{mm}.$$\n- 出射束腰位于透镜**前方**约 22.2198 mm 处，是入射光束经透镜后仍发散所对应的**反向延拓（虚）束腰**。\n\n判断：该延拓束腰并不在透镜后方，因此 `real_forward_waist` 为 false。透镜后方实际最小半径出现在透镜处，为 0.338829 mm（对应 `minimumForwardMm`），此后光斑半径单调增大（观察面 z=100 mm 处为 1.55795 mm）。\n\n```json\n{\"waist_position_mm\": -2.219830480483484, \"real_forward_waist\": false}\n```",
+  "evidence": {
+    "input": {
+      "version": 1,
+      "sceneId": "gaussian-focus",
+      "parameters": {
+        "wavelengthNm": 532.0,
+        "waistMm": 0.01,
+        "waistPositionMm": 0.0,
+        "focalLengthMm": 200.0,
+        "lensPositionMm": 20.0,
+        "observationMm": 100.0
+      }
+    },
+    "modelVersion": "gaussian-focus-q-1",
+    "scope": "空气、理想基模高斯光束 M²=1、小角度、无像差薄透镜。半径按中心光强1/e²定义。λ从nm换为mm；zR=πw₀²/λ，q₋=zᴸ−z₀+i zR，q₊=1/(1/q₋−1/f)，z′₀=zᴸ−Re(q₊)，w′₀=√(λ Im(q₊)/π)。透镜前方出射束腰仅为反向延拓；透镜后实际最小半径在透镜处。观察面在透镜前时取入射光束。计算忽略截断、损耗和非线性。",
+    "status": "透镜前方（延拓）",
+    "metrics": [
+      {
+        "key": "outputWaistPositionMm",
+        "label": "出射束腰位置 z′₀",
+        "value": -2.219830480483484,
+        "unit": "mm",
+        "note": "透镜前方（反向延拓）"
+      },
+      {
+        "key": "outputWaistMm",
+        "label": "延拓束腰半径 w′₀",
+        "value": 0.011111051317406754,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "observationRadiusMm",
+        "label": "观察光斑半径 w(z)",
+        "value": 1.55794746064383,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "minimumForwardMm",
+        "label": "透镜后实际最小半径",
+        "value": 0.338829317971093,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "waistDistanceMm",
+        "label": "出射束腰距透镜的有向距离",
+        "value": -22.219830480483484,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "lensRadiusMm",
+        "label": "透镜处光斑半径",
+        "value": 0.338829317971093,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "outputRayleighMm",
+        "label": "出射瑞利长度",
+        "value": 0.7290352829150543,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "warnings": []
+  },
+  "scans": [],
+  "trace": [
+    {
+      "name": "calculate_scene",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "seconds": 14.068566900001315,
+  "model_calls": [
+    {
+      "seconds": 2.3585340999998152,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1251,
+        "completion_tokens": 30,
+        "total_tokens": 1281,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 739
+      }
+    },
+    {
+      "seconds": 10.66974140000093,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1885,
+        "completion_tokens": 2309,
+        "total_tokens": 4194,
+        "prompt_tokens_details": {
+          "cached_tokens": 1280
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1935
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 605
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "waist_position_mm": {
+        "expected": -2.219830480483484,
+        "actual": -2.219830480483484,
+        "passed": true
+      },
+      "real_forward_waist": {
+        "expected": false,
+        "actual": false,
+        "passed": true
+      }
+    }
+  }
+}

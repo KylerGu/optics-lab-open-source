@@ -1,0 +1,350 @@
+{
+  "task_id": "T09",
+  "repeat": 1,
+  "arm": "platform",
+  "recovery": true,
+  "started_at": "2026-10-08T07:25:44.414979-07:00",
+  "requestId": "evaluation-T09-1",
+  "inputSnapshot": {
+    "version": 1,
+    "sceneId": "wave-fields-1",
+    "parameters": {
+      "wavelengthNm": 600.0,
+      "amplitude1": 1.2,
+      "amplitude2": 0.7,
+      "phaseDeg": 137.0,
+      "observationUm": 1.1
+    }
+  },
+  "state": {
+    "version": 1,
+    "sceneId": "wave-fields-1",
+    "parameters": {
+      "wavelengthNm": 600.0,
+      "amplitude1": 1.2,
+      "amplitude2": 0.7,
+      "phaseDeg": 137.0,
+      "observationUm": 1.1
+    }
+  },
+  "changed": false,
+  "answer": "**当前光强**：$\\Delta\\varphi=137°$ 时 $I_{\\rm rel}=A_1^2+A_2^2+2A_1A_2\\cos\\Delta\\varphi = 0.701325781$（相对单位，合成振幅 $A=0.837451958$）。\n\n**能否完全消光**：不能。两束振幅 $A_1=1.2$、$A_2=0.7$ 不相等，反相时只能得到 $A_{\\min}=|A_1-A_2|=0.5$，属于部分抵消，剩下一束的净振幅始终存在。\n\n**可达最小相对光强**：仅调相位到 $180°$ 时 $I_{\\min}=(A_1-A_2)^2=0.25$。这是本模型（同频、同向、同偏振、完全相干的平面波，平均光强 $I_{\\rm rel}=A^2$）下的结果。\n\n```json\n{\"intensity\": 0.701325781, \"can_cancel\": false, \"minimum_intensity\": 0.250000000}\n```",
+  "evidence": {
+    "input": {
+      "version": 1,
+      "sceneId": "wave-fields-1",
+      "parameters": {
+        "wavelengthNm": 600.0,
+        "amplitude1": 1.2,
+        "amplitude2": 0.7,
+        "phaseDeg": 137.0,
+        "observationUm": 1.1
+      }
+    },
+    "modelVersion": "wave-superposition-1",
+    "scope": "均匀介质中两束同频、同向、同偏振的完全相干平面光波。电场采用同一相对振幅基准；平均相对光强以振幅为1的单束光为1。纵轴是电场，不是光线偏转；显示固定时刻的电场快照。不计算双缝条纹、不同频率拍频或部分相干。",
+    "status": "部分抵消",
+    "metrics": [
+      {
+        "key": "amplitude",
+        "label": "合成振幅",
+        "value": 0.8374519575950573,
+        "unit": "相对单位",
+        "note": "同一电场基准"
+      },
+      {
+        "key": "intensity",
+        "label": "平均相对光强",
+        "value": 0.7013257812797936,
+        "unit": "相对单位",
+        "note": "以振幅为1的单束光平均光强为1；不是瞬时电场平方"
+      },
+      {
+        "key": "firstIntensity",
+        "label": "第一束相对光强",
+        "value": 1.44,
+        "unit": "相对单位",
+        "note": ""
+      },
+      {
+        "key": "secondIntensity",
+        "label": "第二束相对光强",
+        "value": 0.48999999999999994,
+        "unit": "相对单位",
+        "note": ""
+      },
+      {
+        "key": "first",
+        "label": "观察点第一束电场",
+        "value": 0.6000000000000008,
+        "unit": "相对单位",
+        "note": "固定参考时刻的电场值"
+      },
+      {
+        "key": "second",
+        "label": "观察点第二束电场",
+        "value": 0.1574657380407047,
+        "unit": "相对单位",
+        "note": "固定参考时刻的电场值"
+      },
+      {
+        "key": "sum",
+        "label": "观察点合成电场",
+        "value": 0.7574657380407055,
+        "unit": "相对单位",
+        "note": "固定参考时刻的电场值"
+      },
+      {
+        "key": "resultantPhaseDeg",
+        "label": "合成初相位",
+        "value": 34.75449220633054,
+        "unit": "°",
+        "note": "合成振幅为零时相位不定义"
+      }
+    ],
+    "warnings": []
+  },
+  "scans": [
+    {
+      "field": "phaseDeg",
+      "rows": [
+        {
+          "value": 137,
+          "result": {
+            "input": {
+              "version": 1,
+              "sceneId": "wave-fields-1",
+              "parameters": {
+                "wavelengthNm": 600.0,
+                "amplitude1": 1.2,
+                "amplitude2": 0.7,
+                "phaseDeg": 137,
+                "observationUm": 1.1
+              }
+            },
+            "modelVersion": "wave-superposition-1",
+            "scope": "均匀介质中两束同频、同向、同偏振的完全相干平面光波。电场采用同一相对振幅基准；平均相对光强以振幅为1的单束光为1。纵轴是电场，不是光线偏转；显示固定时刻的电场快照。不计算双缝条纹、不同频率拍频或部分相干。",
+            "status": "部分抵消",
+            "metrics": [
+              {
+                "key": "amplitude",
+                "label": "合成振幅",
+                "value": 0.8374519575950573,
+                "unit": "相对单位",
+                "note": "同一电场基准"
+              },
+              {
+                "key": "intensity",
+                "label": "平均相对光强",
+                "value": 0.7013257812797936,
+                "unit": "相对单位",
+                "note": "以振幅为1的单束光平均光强为1；不是瞬时电场平方"
+              },
+              {
+                "key": "firstIntensity",
+                "label": "第一束相对光强",
+                "value": 1.44,
+                "unit": "相对单位",
+                "note": ""
+              },
+              {
+                "key": "secondIntensity",
+                "label": "第二束相对光强",
+                "value": 0.48999999999999994,
+                "unit": "相对单位",
+                "note": ""
+              },
+              {
+                "key": "first",
+                "label": "观察点第一束电场",
+                "value": 0.6000000000000008,
+                "unit": "相对单位",
+                "note": "固定参考时刻的电场值"
+              },
+              {
+                "key": "second",
+                "label": "观察点第二束电场",
+                "value": 0.1574657380407047,
+                "unit": "相对单位",
+                "note": "固定参考时刻的电场值"
+              },
+              {
+                "key": "sum",
+                "label": "观察点合成电场",
+                "value": 0.7574657380407055,
+                "unit": "相对单位",
+                "note": "固定参考时刻的电场值"
+              },
+              {
+                "key": "resultantPhaseDeg",
+                "label": "合成初相位",
+                "value": 34.75449220633054,
+                "unit": "°",
+                "note": "合成振幅为零时相位不定义"
+              }
+            ],
+            "warnings": []
+          }
+        },
+        {
+          "value": 180,
+          "result": {
+            "input": {
+              "version": 1,
+              "sceneId": "wave-fields-1",
+              "parameters": {
+                "wavelengthNm": 600.0,
+                "amplitude1": 1.2,
+                "amplitude2": 0.7,
+                "phaseDeg": 180,
+                "observationUm": 1.1
+              }
+            },
+            "modelVersion": "wave-superposition-1",
+            "scope": "均匀介质中两束同频、同向、同偏振的完全相干平面光波。电场采用同一相对振幅基准；平均相对光强以振幅为1的单束光为1。纵轴是电场，不是光线偏转；显示固定时刻的电场快照。不计算双缝条纹、不同频率拍频或部分相干。",
+            "status": "反相抵消",
+            "metrics": [
+              {
+                "key": "amplitude",
+                "label": "合成振幅",
+                "value": 0.5,
+                "unit": "相对单位",
+                "note": "同一电场基准"
+              },
+              {
+                "key": "intensity",
+                "label": "平均相对光强",
+                "value": 0.25,
+                "unit": "相对单位",
+                "note": "以振幅为1的单束光平均光强为1；不是瞬时电场平方"
+              },
+              {
+                "key": "firstIntensity",
+                "label": "第一束相对光强",
+                "value": 1.44,
+                "unit": "相对单位",
+                "note": ""
+              },
+              {
+                "key": "secondIntensity",
+                "label": "第二束相对光强",
+                "value": 0.48999999999999994,
+                "unit": "相对单位",
+                "note": ""
+              },
+              {
+                "key": "first",
+                "label": "观察点第一束电场",
+                "value": 0.6000000000000008,
+                "unit": "相对单位",
+                "note": "固定参考时刻的电场值"
+              },
+              {
+                "key": "second",
+                "label": "观察点第二束电场",
+                "value": -0.35000000000000037,
+                "unit": "相对单位",
+                "note": "固定参考时刻的电场值"
+              },
+              {
+                "key": "sum",
+                "label": "观察点合成电场",
+                "value": 0.2500000000000004,
+                "unit": "相对单位",
+                "note": "固定参考时刻的电场值"
+              },
+              {
+                "key": "resultantPhaseDeg",
+                "label": "合成初相位",
+                "value": 9.823393017948827e-15,
+                "unit": "°",
+                "note": "合成振幅为零时相位不定义"
+              }
+            ],
+            "warnings": []
+          }
+        }
+      ],
+      "input": {
+        "version": 1,
+        "sceneId": "wave-fields-1",
+        "parameters": {
+          "wavelengthNm": 600.0,
+          "amplitude1": 1.2,
+          "amplitude2": 0.7,
+          "phaseDeg": 137.0,
+          "observationUm": 1.1
+        }
+      }
+    }
+  ],
+  "trace": [
+    {
+      "name": "calculate_scene",
+      "status": "ok"
+    },
+    {
+      "name": "compare_parameter",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "seconds": 5.695257700001093,
+  "model_calls": [
+    {
+      "seconds": 2.111384200001339,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 2757,
+        "completion_tokens": 102,
+        "total_tokens": 2859,
+        "prompt_tokens_details": {
+          "cached_tokens": 2560
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 28
+        },
+        "prompt_cache_hit_tokens": 2560,
+        "prompt_cache_miss_tokens": 197
+      }
+    },
+    {
+      "seconds": 2.6092361000009987,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 4626,
+        "completion_tokens": 317,
+        "total_tokens": 4943,
+        "prompt_tokens_details": {
+          "cached_tokens": 2816
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 72
+        },
+        "prompt_cache_hit_tokens": 2816,
+        "prompt_cache_miss_tokens": 1810
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "intensity": {
+        "expected": 0.7013257812797935,
+        "actual": 0.701325781,
+        "passed": true
+      },
+      "can_cancel": {
+        "expected": false,
+        "actual": false,
+        "passed": true
+      },
+      "minimum_intensity": {
+        "expected": 0.25,
+        "actual": 0.25,
+        "passed": true
+      }
+    }
+  }
+}

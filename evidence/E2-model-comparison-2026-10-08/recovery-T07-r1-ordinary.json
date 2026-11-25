@@ -1,0 +1,46 @@
+{
+  "task_id": "T07",
+  "repeat": 1,
+  "arm": "ordinary",
+  "recovery": true,
+  "started_at": "2026-10-08T07:25:14.394287-07:00",
+  "answer": "按高斯模场重叠公式计算：\n\n- \\(S=w^2+w_f^2=4^2+5.2^2=43.04\\ \\mu m^2\\)\n- 尺寸匹配项：\\((2ww_f/S)^2=(2\\times4\\times5.2/43.04)^2\\)\n- 横向偏移项：\\(\\exp[-2d^2/S]=\\exp[-2\\times1.5^2/43.04]\\)\n- 倾角项：\\(\\exp[-k^2w^2w_f^2\\sin^2\\theta/(2S)]\\)，其中 \\(k=2\\pi/\\lambda\\)，\\(\\lambda=1.55\\ \\mu m\\)\n\n得到耦合效率：\n\n\\[\n\\eta = 0.820559536482555 = 82.0559536482555\\%\n\\]\n\n入射功率 \\(P_{\\mathrm{in}}=2.4\\ \\mathrm{mW}\\)，因此耦合功率：\n\n\\[\nP_{\\mathrm{out}}=\\eta P_{\\mathrm{in}}\n=0.820559536482555\\times2.4\n=1.969342887558132\\ \\mathrm{mW}\n\\]\n\n```json\n{\"efficiency_pct\": 82.0559536482555, \"power_mw\": 1.96934288755813}\n```",
+  "trace": [],
+  "error": null,
+  "seconds": 22.65918700000111,
+  "model_calls": [
+    {
+      "seconds": 21.56444570000167,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1806,
+        "completion_tokens": 5264,
+        "total_tokens": 7070,
+        "prompt_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4985
+        },
+        "prompt_cache_hit_tokens": 1664,
+        "prompt_cache_miss_tokens": 142
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "efficiency_pct": {
+        "expected": 82.0559536482555,
+        "actual": 82.0559536482555,
+        "passed": true
+      },
+      "power_mw": {
+        "expected": 1.9693428875581318,
+        "actual": 1.96934288755813,
+        "passed": true
+      }
+    }
+  }
+}

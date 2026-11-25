@@ -1,0 +1,41 @@
+{
+  "task_id": "T03",
+  "repeat": 2,
+  "arm": "ordinary",
+  "recovery": true,
+  "started_at": "2026-10-08T07:27:29.694410-07:00",
+  "answer": "观察面 \\(z=50\\ \\text{mm}\\) 在透镜位置 \\(z^L=200\\ \\text{mm}\\) 前方，因此按入射高斯光束计算。\n\n入射束腰 \\(w_0=0.1\\ \\text{mm}\\)，束腰位置 \\(z_0=0\\ \\text{mm}\\)，波长  \n\\[\n\\lambda=633\\ \\text{nm}=6.33\\times10^{-4}\\ \\text{mm}\n\\]\n\n瑞利长度：\n\\[\nz_R=\\frac{\\pi w_0^2}{\\lambda}\n=\\frac{\\pi(0.1)^2}{6.33\\times10^{-4}}\n=49.6302156965\\ \\text{mm}\n\\]\n\n观察面处入射光束半径：\n\\[\nw(z)=w_0\\sqrt{1+\\left(\\frac{z-z_0}{z_R}\\right)^2}\n\\]\n\\[\nw(50)=0.1\\sqrt{1+\\left(\\frac{50}{49.6302156965}\\right)^2}\n=0.141949184352\\ \\text{mm}\n\\]\n\n```json\n{\"radius_mm\": 0.141949184352}\n```",
+  "trace": [],
+  "error": null,
+  "seconds": 24.454074199999013,
+  "model_calls": [
+    {
+      "seconds": 23.520580500000506,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 769,
+        "completion_tokens": 6115,
+        "total_tokens": 6884,
+        "prompt_tokens_details": {
+          "cached_tokens": 635
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 5865
+        },
+        "prompt_cache_hit_tokens": 635,
+        "prompt_cache_miss_tokens": 134
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "radius_mm": {
+        "expected": 0.1419491843517115,
+        "actual": 0.141949184352,
+        "passed": true
+      }
+    }
+  }
+}

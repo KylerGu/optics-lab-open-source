@@ -1,0 +1,7 @@
+﻿Research Full : prompt=5793 chars, tools=12987 chars (16 tools), total=18780
+Research QA   : prompt=1487 chars (-74.3%), tools=2663 chars (5 tools, -79.5%), total=4150 (-77.9%)
+Research Dual : prompt=1579 chars (-72.7%), tools=2663 chars (5 tools), total=4242 (-77.4%)
+Spatial Full  : prompt=5700 chars, tools=5759 chars (10 tools), total=11459
+Spatial Basic : prompt=2267 chars (-60.2%), tools=5121 chars (10 tools, -11.1%), total=7388 (-35.5%)
+Backend discovered test cases: 511
+

@@ -1,0 +1,265 @@
+{
+  "model": "deepseek-flash",
+  "primary": {
+    "ordinary": {
+      "attempts": 20,
+      "responses": 12,
+      "correct": 12,
+      "complete": 12,
+      "errors": 8,
+      "median_success_seconds": 23.554555950000577,
+      "mean_success_seconds": 42.477900566665994,
+      "total_model_calls": 20,
+      "replies_with_successful_tools": 0,
+      "returned_usage_total_tokens": 141904
+    },
+    "platform": {
+      "attempts": 20,
+      "responses": 11,
+      "correct": 11,
+      "complete": 11,
+      "errors": 9,
+      "median_success_seconds": 5.157478799999808,
+      "mean_success_seconds": 6.514336118181911,
+      "total_model_calls": 32,
+      "replies_with_successful_tools": 11,
+      "returned_usage_total_tokens": 60585
+    }
+  },
+  "recovery": {
+    "ordinary": {
+      "attempts": 9,
+      "responses": 9,
+      "correct": 9,
+      "complete": 9,
+      "errors": 0,
+      "median_success_seconds": 22.65918700000111,
+      "mean_success_seconds": 33.771984688889155,
+      "total_model_calls": 9,
+      "replies_with_successful_tools": 0,
+      "returned_usage_total_tokens": 83889
+    },
+    "platform": {
+      "attempts": 9,
+      "responses": 9,
+      "correct": 9,
+      "complete": 9,
+      "errors": 0,
+      "median_success_seconds": 4.69444730000032,
+      "mean_success_seconds": 5.222980655555552,
+      "total_model_calls": 18,
+      "replies_with_successful_tools": 9,
+      "returned_usage_total_tokens": 42487
+    }
+  },
+  "supplemented": {
+    "ordinary": {
+      "attempts": 20,
+      "responses": 20,
+      "correct": 20,
+      "complete": 20,
+      "errors": 0,
+      "median_success_seconds": 23.556630600000062,
+      "mean_success_seconds": 40.28826857499971,
+      "total_model_calls": 20,
+      "replies_with_successful_tools": 0,
+      "returned_usage_total_tokens": 223640
+    },
+    "platform": {
+      "attempts": 20,
+      "responses": 20,
+      "correct": 20,
+      "complete": 20,
+      "errors": 0,
+      "median_success_seconds": 4.9840878499999235,
+      "mean_success_seconds": 5.933226160000049,
+      "total_model_calls": 41,
+      "replies_with_successful_tools": 20,
+      "returned_usage_total_tokens": 103072
+    }
+  },
+  "recovery_pairs": [
+    [
+      "T01",
+      2
+    ],
+    [
+      "T02",
+      2
+    ],
+    [
+      "T03",
+      2
+    ],
+    [
+      "T05",
+      1
+    ],
+    [
+      "T06",
+      1
+    ],
+    [
+      "T07",
+      1
+    ],
+    [
+      "T08",
+      1
+    ],
+    [
+      "T09",
+      1
+    ],
+    [
+      "T10",
+      1
+    ]
+  ],
+  "paired_latency": {
+    "complete_pairs": 20,
+    "platform_faster_pairs": 19,
+    "pairs": [
+      {
+        "task": "T01",
+        "repeat": 1,
+        "ordinary_seconds": 85.38443149999875,
+        "platform_seconds": 8.253789100002905,
+        "platform_faster": true
+      },
+      {
+        "task": "T01",
+        "repeat": 2,
+        "ordinary_seconds": 66.14506189999884,
+        "platform_seconds": 5.285937800003012,
+        "platform_faster": true
+      },
+      {
+        "task": "T02",
+        "repeat": 1,
+        "ordinary_seconds": 49.30915169999935,
+        "platform_seconds": 14.068566900001315,
+        "platform_faster": true
+      },
+      {
+        "task": "T02",
+        "repeat": 2,
+        "ordinary_seconds": 61.89149090000137,
+        "platform_seconds": 4.508650899999338,
+        "platform_faster": true
+      },
+      {
+        "task": "T03",
+        "repeat": 1,
+        "ordinary_seconds": 26.46158650000143,
+        "platform_seconds": 5.157478799999808,
+        "platform_faster": true
+      },
+      {
+        "task": "T03",
+        "repeat": 2,
+        "ordinary_seconds": 24.454074199999013,
+        "platform_seconds": 6.521428399999422,
+        "platform_faster": true
+      },
+      {
+        "task": "T04",
+        "repeat": 1,
+        "ordinary_seconds": 71.71973810000054,
+        "platform_seconds": 4.624253300000419,
+        "platform_faster": true
+      },
+      {
+        "task": "T04",
+        "repeat": 2,
+        "ordinary_seconds": 98.60734020000018,
+        "platform_seconds": 4.810696900000039,
+        "platform_faster": true
+      },
+      {
+        "task": "T05",
+        "repeat": 1,
+        "ordinary_seconds": 9.186443499998859,
+        "platform_seconds": 4.69444730000032,
+        "platform_faster": true
+      },
+      {
+        "task": "T05",
+        "repeat": 2,
+        "ordinary_seconds": 6.395916400000715,
+        "platform_seconds": 4.407544499998039,
+        "platform_faster": true
+      },
+      {
+        "task": "T06",
+        "repeat": 1,
+        "ordinary_seconds": 4.664662400002271,
+        "platform_seconds": 4.339504699997633,
+        "platform_faster": true
+      },
+      {
+        "task": "T06",
+        "repeat": 2,
+        "ordinary_seconds": 4.599143299998104,
+        "platform_seconds": 7.270941999999195,
+        "platform_faster": false
+      },
+      {
+        "task": "T07",
+        "repeat": 1,
+        "ordinary_seconds": 22.65918700000111,
+        "platform_seconds": 3.938390100000106,
+        "platform_faster": true
+      },
+      {
+        "task": "T07",
+        "repeat": 2,
+        "ordinary_seconds": 20.647525399999722,
+        "platform_seconds": 3.9692085000024235,
+        "platform_faster": true
+      },
+      {
+        "task": "T08",
+        "repeat": 1,
+        "ordinary_seconds": 17.2161769000013,
+        "platform_seconds": 4.336663899997802,
+        "platform_faster": true
+      },
+      {
+        "task": "T08",
+        "repeat": 2,
+        "ordinary_seconds": 17.438710799997352,
+        "platform_seconds": 4.160275499998534,
+        "platform_faster": true
+      },
+      {
+        "task": "T09",
+        "repeat": 1,
+        "ordinary_seconds": 9.190360100001271,
+        "platform_seconds": 5.695257700001093,
+        "platform_faster": true
+      },
+      {
+        "task": "T09",
+        "repeat": 2,
+        "ordinary_seconds": 8.844535299998824,
+        "platform_seconds": 6.178466199999093,
+        "platform_faster": true
+      },
+      {
+        "task": "T10",
+        "repeat": 1,
+        "ordinary_seconds": 88.54040529999838,
+        "platform_seconds": 7.68654510000124,
+        "platform_faster": true
+      },
+      {
+        "task": "T10",
+        "repeat": 2,
+        "ordinary_seconds": 112.40943009999683,
+        "platform_seconds": 8.756475599999249,
+        "platform_faster": true
+      }
+    ]
+  }
+}

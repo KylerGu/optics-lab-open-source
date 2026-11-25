@@ -1,0 +1,40 @@
+Browser tab: 773047222, Title: "光学智研 · 可视化实验室", URL: "http://127.0.0.1:5173/#/research".
+0 AXWebArea 光学智研 · 可视化实验室, URL: 127.0.0.1:5173/#/research
+	1 container 探究计算结果
+		2 container
+			3 text 实验记录
+			4 button 关闭探究结果
+				5 image
+		6 text 参数扫描
+		7 heading 开普勒式 2:1 平行光缩束器 · X位置（mm）比较, Value: 2
+			8 text 开普勒式 2:1 平行光缩束器 · X位置（mm）比较
+		9 container
+			10 text 观察屏
+			11 pop up button (collapsed, settable) 观察屏, Value: 观察屏 直径 30 mm, Secondary Actions: Expand
+				12 menu
+					13 (selected) 观察屏 直径 30 mm
+		14 container
+			15 text 比较指标
+			16 pop up button (collapsed, settable) 比较指标, Value: 高斯半径, Secondary Actions: Expand
+				17 menu
+					18 (selected) 高斯半径
+					19 几何覆盖半径
+					20 采样功率
+		21 definition list 关键结果
+			22 container 有效读数 / 扫描点
+				23 text 有效读数 / 扫描点
+			24 container
+				25 text 9 / 9 高斯半径 / mm
+			26 container 已算点最小读数
+				27 text 已算点最小读数
+			28 container
+				29 text 2.5 mm X位置（mm） 300
+			30 container 已算点最大读数
+				31 text 已算点最大读数
+			32 container
+				33 text 2.5001 mm X位置（mm） 500
+		34 container X位置（mm）与高斯半径 / mm的实际计算比较，9个有效点
+		35 button (collapsed) 详情, Secondary Actions: Expand
+			36 text 详情
+
+The focused UI element is 4 button 关闭探究结果

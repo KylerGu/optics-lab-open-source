@@ -1,0 +1,92 @@
+[
+  {
+    "transmission": 0.2,
+    "screens": [
+      {
+        "name": "透射",
+        "hits": 201,
+        "sampledPowerMw": 2.4,
+        "footprintRadiusMm": 3.0000000000000058
+      },
+      {
+        "name": "反射",
+        "hits": 201,
+        "sampledPowerMw": 9.6,
+        "footprintRadiusMm": 3.0000000000000173
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "transmission": 0.35,
+    "screens": [
+      {
+        "name": "透射",
+        "hits": 201,
+        "sampledPowerMw": 4.199999999999999,
+        "footprintRadiusMm": 3.0000000000000058
+      },
+      {
+        "name": "反射",
+        "hits": 201,
+        "sampledPowerMw": 7.800000000000001,
+        "footprintRadiusMm": 3.000000000000011
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "transmission": 0.5,
+    "screens": [
+      {
+        "name": "透射",
+        "hits": 201,
+        "sampledPowerMw": 6.0,
+        "footprintRadiusMm": 2.999999999999999
+      },
+      {
+        "name": "反射",
+        "hits": 201,
+        "sampledPowerMw": 6.0,
+        "footprintRadiusMm": 3.000000000000011
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "transmission": 0.65,
+    "screens": [
+      {
+        "name": "透射",
+        "hits": 201,
+        "sampledPowerMw": 7.800000000000001,
+        "footprintRadiusMm": 2.9999999999999987
+      },
+      {
+        "name": "反射",
+        "hits": 201,
+        "sampledPowerMw": 4.199999999999999,
+        "footprintRadiusMm": 3.0000000000000044
+      }
+    ],
+    "warnings": []
+  },
+  {
+    "transmission": 0.8,
+    "screens": [
+      {
+        "name": "透射",
+        "hits": 201,
+        "sampledPowerMw": 9.6,
+        "footprintRadiusMm": 3.0000000000000058
+      },
+      {
+        "name": "反射",
+        "hits": 201,
+        "sampledPowerMw": 2.3999999999999995,
+        "footprintRadiusMm": 3.0000000000000173
+      }
+    ],
+    "warnings": []
+  }
+]

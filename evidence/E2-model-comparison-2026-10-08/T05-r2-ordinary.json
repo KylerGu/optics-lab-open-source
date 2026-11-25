@@ -1,0 +1,45 @@
+{
+  "task_id": "T05",
+  "repeat": 2,
+  "arm": "ordinary",
+  "started_at": "2026-10-08T07:21:10.978136-07:00",
+  "answer": "两条无向偏振轴的角度分别为 \\(173.0^\\circ\\) 和 \\(11.0^\\circ\\)。\n\n直接差值为：\n\n\\[\n|173.0^\\circ-11.0^\\circ|=162.0^\\circ\n\\]\n\n无向轴等价于相差 \\(180^\\circ\\) 时方向相同，因此较小夹角为：\n\n\\[\n\\theta=\\min(162.0^\\circ,\\ 180.0^\\circ-162.0^\\circ)=18.0^\\circ\n\\]\n\n根据马吕斯定律：\n\n\\[\nP_{\\mathrm{out}}=P_{\\mathrm{in}}\\cos^2\\theta\n\\]\n\n代入 \\(P_{\\mathrm{in}}=17.3\\,\\mathrm{mW}\\)，\\(\\theta=18^\\circ\\)：\n\n\\[\nP_{\\mathrm{out}}=17.3\\cos^2(18^\\circ)\n\\]\n\n\\[\nP_{\\mathrm{out}}\\approx 15.6479970013\\,\\mathrm{mW}\n\\]\n\n```json\n{\"angle_deg\": 18.0000000000, \"power_mw\": 15.6479970013}\n```",
+  "trace": [],
+  "error": null,
+  "seconds": 6.395916400000715,
+  "model_calls": [
+    {
+      "seconds": 5.472524699998758,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 987,
+        "completion_tokens": 979,
+        "total_tokens": 1966,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 752
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 219
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "angle_deg": {
+        "expected": 18,
+        "actual": 18.0,
+        "passed": true
+      },
+      "power_mw": {
+        "expected": 15.647997001343294,
+        "actual": 15.6479970013,
+        "passed": true
+      }
+    }
+  }
+}

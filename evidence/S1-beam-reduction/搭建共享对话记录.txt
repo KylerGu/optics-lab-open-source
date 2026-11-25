@@ -1,0 +1,198 @@
+Browser tab: 773047222, Title: "光学智研 · 可视化实验室", URL: "http://127.0.0.1:5173/#/builder".
+0 AXWebArea 光学智研 · 可视化实验室, URL: 127.0.0.1:5173/#/builder
+	1 container root
+		2 container
+			3 link Description: 光学智研首页, Value: 127.0.0.1:5173/#
+			4 container 工作区域
+				5 checkbox 仿真场景库, Value: 0
+					6 image
+					7 text 仿真场景库
+				8 checkbox 公式库, Value: 0
+					9 image
+					10 text 公式库
+				11 checkbox 光路搭建, Value: 1
+					12 image
+					13 text 光路搭建
+				14 checkbox 实验探究工作区, Value: 0
+					15 image
+					16 text 实验探究工作区
+		17 container 光路搭建
+			18 container 打开的装置
+				19 tab group 装置标签页
+					20 tab (selectable, settable, boolean) 相机成像 · 器件副本 未保存修改, Description: 未保存修改, ID: sb-tab-7ef77ba7-5c81-4fb8-8f7f-3f6e279e382d, Value: 0
+相机成像 · 器件副本
+					21 button Description: 关闭装置 相机成像 · 器件副本, Help: 关闭装置
+						22 image
+					23 tab (selectable, settable, boolean) 望远镜成像 · 器件副本 未保存修改, Description: 未保存修改, ID: sb-tab-f2e85ef7-4eb9-4da4-b906-4f68941ad948, Value: 0
+望远镜成像 · 器件副本
+					24 button Description: 关闭装置 望远镜成像 · 器件副本, Help: 关闭装置
+						25 image
+					26 tab (selectable, settable, boolean) 显微镜成像 · 器件副本 未保存修改, Description: 未保存修改, ID: sb-tab-73c1b5bd-a44b-4128-88f4-8168d6420197, Value: 0
+显微镜成像 · 器件副本
+					27 button Description: 关闭装置 显微镜成像 · 器件副本, Help: 关闭装置
+						28 image
+					29 tab (selectable, settable, boolean) 显微镜成像 · 器件副本 未保存修改, Description: 未保存修改, ID: sb-tab-4e429fa9-452e-4452-b30d-ccdfaeccf144, Value: 0
+显微镜成像 · 器件副本
+					30 button Description: 关闭装置 显微镜成像 · 器件副本, Help: 关闭装置
+						31 image
+					32 tab (selected, settable, boolean) 开普勒式 2:1 平行光缩束器 未保存修改, Description: 未保存修改, ID: sb-tab-88c0d2d2-fb1b-4caf-b1ab-4455cad56b39, Value: 1
+开普勒式 2:1 平行光缩束器
+					33 button Description: 关闭装置 开普勒式 2:1 平行光缩束器, Help: 关闭装置
+						34 image
+				35 button Description: 新建装置标签页, Help: 新建装置
+					36 image
+			37 button 空白新建
+				38 image
+				39 text 空白新建
+			40 button 从场景复制
+				41 image
+				42 text 从场景复制
+			43 button 打开我的装置
+				44 image
+			45 button (collapsed) Description: 装置操作, Secondary Actions: Expand
+				46 image
+			47 container
+				48 image
+				49 text 草稿已保存
+			50 button 保存装置
+				51 image
+				52 text 保存装置
+			53 container Description: 开普勒式 2:1 平行光缩束器 未保存修改, ID: sb-device-workspace
+				81 container 三维光路工作区
+					82 button 展开当前装置栏
+						83 image
+					84 button 收起右侧面板
+						85 image
+					86 button (disabled) 撤销
+						87 image
+					88 button (disabled) 重做
+						89 image
+					90 button 恢复默认, Help: 恢复复制或打开时的器材和参数，可撤销
+						91 image
+						92 text 恢复默认
+					93 checkbox 移动, Value: 1
+						94 image
+						95 text 移动
+					96 checkbox 旋转, Value: 0
+						97 image
+						98 text 旋转
+					99 checkbox 搭建, Value: 1
+						100 image
+						101 text 搭建
+					102 checkbox 光路渲染, Value: 0
+						103 image
+						104 text 光路渲染
+					105 pop up button (collapsed, settable) Description: 载入光路示例, Value: 光路示例, Secondary Actions: Expand
+						106 menu
+							107 (disabled) 光路示例
+							108 物体成像
+							109 单透镜聚焦
+							110 立体折转
+							111 双路分光
+					112 button (expanded) AI 助手, Help: 描述实验目标，让 AI 帮你设计和搭建光路, Secondary Actions: Collapse
+						113 image
+						114 text AI 助手
+					115 button 运行仿真
+						116 image
+						117 text 运行仿真
+					118 container
+						119 container 光学元件定位
+							120 checkbox Description: 选择高斯激光源 632.8 nm, Value: 0
+								121 text 01
+								122 text 高斯激光源 632.8 nm
+							123 checkbox Description: 选择L1 f=100 mm 缩束前透镜, Value: 0
+								124 text 02
+								125 text L1 f=100 mm 缩束前透镜
+							126 checkbox Description: 选择L2 f=50 mm 缩束后透镜, Value: 0
+								127 text 03
+								128 text L2 f=50 mm 缩束后透镜
+							129 checkbox Description: 选择观察屏 直径 30 mm, Value: 0
+								130 text 04
+								131 text 观察屏 直径 30 mm
+						132 container Description: 世界坐标方向：红色 X 前后，绿色 Y 高度，蓝色 Z 左右；方向随视角转动, Help: X · 前后　Y · 高度　Z · 左右
+						133 image 三维光路画布：点击选择器件，左键拖动旋转视角，右键拖动平移，滚轮围绕鼠标位置缩放
+						134 text 三维搭建 光路已更新
+						135 checkbox 透视, Value: 1
+						136 checkbox 顶视, Value: 0
+						137 checkbox 侧视, Value: 0
+						138 button 全屏显示
+							139 image
+						140 checkbox Description: 显示网格, Value: 1
+							141 image
+						142 checkbox Description: 显示光线, Value: 1
+							143 image
+					144 image
+					145 text 点击选择 · 左键旋转  · 右键拖动平移 · 滚轮围绕鼠标缩放
+					146 button (collapsed) 4 个器件 · 1 个探测器 · 查看仿真, Secondary Actions: Expand
+						147 text 4
+						148 text  个器件
+						149 text ·
+						150 text 1
+						151 text  个探测器
+						152 text ·
+						153 text 查看仿真
+						154 image
+				155 splitter Description: 调整右侧面板宽度, Help: 拖动调整宽度，继续拖窄可收起；双击恢复默认宽度, Value: 520
+				156 container sb-ai-assistant
+					157 button 关闭AI助手
+						158 image
+					159 container 实验探究工作区
+						160 container
+							168 text 平行光缩束设计与验证 当前装置： 开普勒式 2:1 平行光缩束器
+							169 container 探究对话
+								170 container
+									171 text 你 我想把一束平行光的光束直径缩小到原来的一半，同时保持出射光近似平行。请帮我设计光路、搭建装置，并检查是否达到要求。
+									172 image
+									173 text 光学实验探究助手 光路已搭好并通过模型核验，当前装置为“开普勒式 2:1 平行光缩束器”，沿 X 轴共轴排列：
+									174 table
+										175 row
+											176 cell
+												177 text 器件
+											178 cell
+												179 text 位置 x
+											180 cell
+												181 text 参数
+										182 row
+											183 cell
+												184 text 高斯光源 632.8 nm
+											185 cell
+												186 text 0 mm
+											187 cell
+												188 text 1/e² 半径 5 mm（直径 10 mm）
+										189 row
+											190 cell
+												191 text L1
+											192 cell
+												193 text 100 mm
+											194 cell
+												195 text f₁ = 100 mm，通光直径 25 mm
+										196 row
+											197 cell
+												198 text L2
+											199 cell
+												200 text 250 mm
+											201 cell
+												202 text f₂ = 50 mm，通光直径 15 mm
+										203 row
+											204 cell
+												205 text 观察屏
+											206 cell
+												207 text 400 mm
+											208 cell
+												209 text 直径 30 mm
+									210 text 设计依据：缩束比等于焦距比 f₂/f₁ = 50/100 = 0.5，所以直径减半；两镜间距取 f₁+f₂ = 150 mm，使 L1 的几何焦点（x = 200 mm）正好落在 L2 的前焦面上，出射光才重新变成平行光。 核验读数（三维仿真，屏在 x = 400 mm）：理想高斯光斑半径为 
+									211 text 2.5000 mm
+									212 text ，入射半径 5 mm，恰好一半；几何覆盖半径 2.500 mm，到屏采样功率 10.0 mW，全部光线到达屏上，没有截光。 平行性检查：把屏从 x = 300 mm 逐点移到 500 mm（共 9 个位置），高斯半径从 2.50000 mm 变到 2.50005 mm，全程变化不到 0.0001 mm，即出射光在这段距离内基本不发散，满足“近似平行”。 注意两点：仿真用的是理想薄透镜加理想高斯包络，不含镜片像差；实际装配时两镜间距偏离 150 mm 会使出射光变成微会聚或微发散，这是最需要对准的尺寸。若想改动缩束比，只需换 L2 焦距并同步把间距改为 f₁+f₂（例如 f₂ = 100 mm 则间距 200 mm，缩束比 1:1）。
+									213 button 开普勒式 2:1 平行光缩束器 · X位置（mm）比较
+										214 image
+										215 text 开普勒式 2:1 平行光缩束器 · X位置（mm）比较
+										216 image
+							166 image
+							217 text 当前装置： 开普勒式 2:1 平行光缩束器
+							218 text 探究问题
+							167 text entry area (settable) 探究问题, ID: research-prompt
+							219 button (disabled) 发送
+								220 text 发送
+								221 image
+
+The focused UI element is 82 button 展开当前装置栏

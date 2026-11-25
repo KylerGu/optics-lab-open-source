@@ -1,0 +1,46 @@
+{
+  "task_id": "T05",
+  "repeat": 1,
+  "arm": "ordinary",
+  "recovery": true,
+  "started_at": "2026-10-08T07:25:05.203996-07:00",
+  "answer": "两条轴分别为 173° 和 11°。按无向轴取较小夹角：\n\n\\[\n\\theta=\\min(|173-11|,\\ 180-|173-11|)=\\min(162,18)=18^\\circ\n\\]\n\n透射功率：\n\n\\[\nP_{\\mathrm{out}}=17.3\\cos^2(18^\\circ)\n=17.3\\times 0.9045084971874737\n=15.647997001343295\\ \\mathrm{mW}\n\\]\n\n{\"angle_deg\": 18.000000, \"power_mw\": 15.647997001343295}",
+  "trace": [],
+  "error": null,
+  "seconds": 9.186443499998859,
+  "model_calls": [
+    {
+      "seconds": 8.142826100000093,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 987,
+        "completion_tokens": 1534,
+        "total_tokens": 2521,
+        "prompt_tokens_details": {
+          "cached_tokens": 768
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 1404
+        },
+        "prompt_cache_hit_tokens": 768,
+        "prompt_cache_miss_tokens": 219
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "angle_deg": {
+        "expected": 18,
+        "actual": 18.0,
+        "passed": true
+      },
+      "power_mw": {
+        "expected": 15.647997001343294,
+        "actual": 15.647997001343295,
+        "passed": true
+      }
+    }
+  }
+}

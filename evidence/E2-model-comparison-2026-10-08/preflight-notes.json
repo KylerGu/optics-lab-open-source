@@ -1,0 +1,10 @@
+[
+  {
+    "file": "preflight-network-blocked-ordinary.json",
+    "reason": "Sandbox connection failure before any provider HTTP response; not a model capability result. Retained as environment preflight."
+  },
+  {
+    "file": "preflight-network-blocked-platform.json",
+    "reason": "Sandbox connection failure before any provider HTTP response; not a model capability result. Retained as environment preflight."
+  }
+]

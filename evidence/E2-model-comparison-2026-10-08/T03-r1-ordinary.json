@@ -1,0 +1,40 @@
+{
+  "task_id": "T03",
+  "repeat": 1,
+  "arm": "ordinary",
+  "started_at": "2026-10-08T07:15:50.112393-07:00",
+  "answer": "观察面 \\(z=50\\,\\text{mm}\\)，透镜位置 \\(z_L=200\\,\\text{mm}\\)，因此观察面在透镜前，应使用入射高斯光束。\n\n入射束腰在 \\(z_0=0\\)，故传播距离为 \\(z-z_0=50\\,\\text{mm}\\)。\n\n瑞利长度为：\n\\[\nz_R=\\frac{\\pi w_0^2}{\\lambda}\n=\\frac{\\pi(0.1)^2}{633\\times 10^{-6}}\n\\approx 49.6302157\\,\\text{mm}\n\\]\n\n入射光束半径：\n\\[\nw(z)=w_0\\sqrt{1+\\left(\\frac{z-z_0}{z_R}\\right)^2}\n=0.1\\sqrt{1+\\left(\\frac{50}{49.6302157}\\right)^2}\n\\approx 0.141949184\\,\\text{mm}\n\\]\n\n```json\n{\"radius_mm\": 0.141949184}\n```",
+  "trace": [],
+  "error": null,
+  "seconds": 26.46158650000143,
+  "model_calls": [
+    {
+      "seconds": 25.499356800002715,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 769,
+        "completion_tokens": 6658,
+        "total_tokens": 7427,
+        "prompt_tokens_details": {
+          "cached_tokens": 384
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 6453
+        },
+        "prompt_cache_hit_tokens": 384,
+        "prompt_cache_miss_tokens": 385
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "radius_mm": {
+        "expected": 0.1419491843517115,
+        "actual": 0.141949184,
+        "passed": true
+      }
+    }
+  }
+}

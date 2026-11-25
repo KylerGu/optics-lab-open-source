@@ -1,0 +1,197 @@
+{
+  "task_id": "T09",
+  "repeat": 2,
+  "arm": "platform",
+  "started_at": "2026-10-08T07:22:15.482810-07:00",
+  "requestId": "evaluation-T09-2",
+  "inputSnapshot": {
+    "version": 1,
+    "sceneId": "wave-fields-1",
+    "parameters": {
+      "wavelengthNm": 600.0,
+      "amplitude1": 1.2,
+      "amplitude2": 0.7,
+      "phaseDeg": 137.0,
+      "observationUm": 1.1
+    }
+  },
+  "state": {
+    "version": 1,
+    "sceneId": "wave-fields-1",
+    "parameters": {
+      "wavelengthNm": 600.0,
+      "amplitude1": 1.2,
+      "amplitude2": 0.7,
+      "phaseDeg": 137.0,
+      "observationUm": 1.1
+    }
+  },
+  "changed": false,
+  "answer": "当前 \\(\\Delta\\varphi=137^\\circ\\)、\\(A_1=1.2\\)、\\(A_2=0.7\\)，由 \\(I_{\\rm rel}=A_1^2+A_2^2+2A_1A_2\\cos\\Delta\\varphi\\) 得 \\(I_{\\rm rel}=0.701325781\\ldots\\)（相对单位，以单束 \\(A=1\\) 的平均光强为 1），合成振幅 \\(A=0.837451958\\)。这是固定时刻快照下的时间平均光强，不是某个瞬时电场的平方。\n\n因 \\(A_1\\ne A_2\\)，改变相位最反相时也只能部分抵消：\\(A_{\\min}=|A_1-A_2|=0.5\\)，故不可能完全消光。\n\n```json\n{\"intensity\": 0.7013257812797936, \"can_cancel\": false, \"minimum_intensity\": 0.25}\n```",
+  "evidence": {
+    "input": {
+      "version": 1,
+      "sceneId": "wave-fields-1",
+      "parameters": {
+        "wavelengthNm": 600.0,
+        "amplitude1": 1.2,
+        "amplitude2": 0.7,
+        "phaseDeg": 137.0,
+        "observationUm": 1.1
+      }
+    },
+    "modelVersion": "wave-superposition-1",
+    "scope": "均匀介质中两束同频、同向、同偏振的完全相干平面光波。电场采用同一相对振幅基准；平均相对光强以振幅为1的单束光为1。纵轴是电场，不是光线偏转；显示固定时刻的电场快照。不计算双缝条纹、不同频率拍频或部分相干。",
+    "status": "部分抵消",
+    "metrics": [
+      {
+        "key": "amplitude",
+        "label": "合成振幅",
+        "value": 0.8374519575950573,
+        "unit": "相对单位",
+        "note": "同一电场基准"
+      },
+      {
+        "key": "intensity",
+        "label": "平均相对光强",
+        "value": 0.7013257812797936,
+        "unit": "相对单位",
+        "note": "以振幅为1的单束光平均光强为1；不是瞬时电场平方"
+      },
+      {
+        "key": "firstIntensity",
+        "label": "第一束相对光强",
+        "value": 1.44,
+        "unit": "相对单位",
+        "note": ""
+      },
+      {
+        "key": "secondIntensity",
+        "label": "第二束相对光强",
+        "value": 0.48999999999999994,
+        "unit": "相对单位",
+        "note": ""
+      },
+      {
+        "key": "first",
+        "label": "观察点第一束电场",
+        "value": 0.6000000000000008,
+        "unit": "相对单位",
+        "note": "固定参考时刻的电场值"
+      },
+      {
+        "key": "second",
+        "label": "观察点第二束电场",
+        "value": 0.1574657380407047,
+        "unit": "相对单位",
+        "note": "固定参考时刻的电场值"
+      },
+      {
+        "key": "sum",
+        "label": "观察点合成电场",
+        "value": 0.7574657380407055,
+        "unit": "相对单位",
+        "note": "固定参考时刻的电场值"
+      },
+      {
+        "key": "resultantPhaseDeg",
+        "label": "合成初相位",
+        "value": 34.75449220633054,
+        "unit": "°",
+        "note": "合成振幅为零时相位不定义"
+      }
+    ],
+    "warnings": []
+  },
+  "scans": [],
+  "trace": [
+    {
+      "name": "calculate_scene",
+      "status": "ok"
+    },
+    {
+      "name": "compare_parameter",
+      "status": "error"
+    },
+    {
+      "name": "solve_target",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "seconds": 6.178466199999093,
+  "model_calls": [
+    {
+      "seconds": 1.7036785000018426,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 2757,
+        "completion_tokens": 75,
+        "total_tokens": 2832,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 4
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 2757
+      }
+    },
+    {
+      "seconds": 1.495292600000539,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 3427,
+        "completion_tokens": 160,
+        "total_tokens": 3587,
+        "prompt_tokens_details": {
+          "cached_tokens": 2816
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 105
+        },
+        "prompt_cache_hit_tokens": 2816,
+        "prompt_cache_miss_tokens": 611
+      }
+    },
+    {
+      "seconds": 2.0293572999980825,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 4228,
+        "completion_tokens": 207,
+        "total_tokens": 4435,
+        "prompt_tokens_details": {
+          "cached_tokens": 3584
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 3584,
+        "prompt_cache_miss_tokens": 644
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "intensity": {
+        "expected": 0.7013257812797935,
+        "actual": 0.7013257812797936,
+        "passed": true
+      },
+      "can_cancel": {
+        "expected": false,
+        "actual": false,
+        "passed": true
+      },
+      "minimum_intensity": {
+        "expected": 0.25,
+        "actual": 0.25,
+        "passed": true
+      }
+    }
+  }
+}

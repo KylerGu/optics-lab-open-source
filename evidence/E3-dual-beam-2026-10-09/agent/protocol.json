@@ -1,0 +1,22 @@
+{
+  "date": "2026-10-09",
+  "source_revision": "1cb8341",
+  "model": "deepseek-flash",
+  "reasoning_effort": "high",
+  "initial_research_objects": 0,
+  "prompt_file": "task.txt",
+  "practice_excluded": true,
+  "first_attempt_retained": true,
+  "input_started_utc": "2026-10-09T07:33:00.877Z",
+  "submission_utc": "2026-10-09T07:33:00.938Z",
+  "human_baseline_seconds_approx": 535,
+  "completion_criteria": [
+    "规定光源与器件条件",
+    "两屏完整接收光束，反射支路实际经平面镜再次折转",
+    "20/35/50/65/80%五点且其他参数不变",
+    "五点功率、阈值判断和趋势说明",
+    "保存并导出装置、数据、结论及截图"
+  ],
+  "timing_note": "浏览器DOM被动观察记录输入起点和回答完成时点；整段时间包含本助手查看结果和导出等操作间隔，保留原始录像。预先整理提示词，以一次粘贴输入，未计提示词设计时间；不可宣称真人平均节时。",
+  "manual_note": "人工组结论缺少明确趋势句，保持原提交，不在原计时中补写。"
+}

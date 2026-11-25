@@ -1,0 +1,206 @@
+{
+  "model": "deepseek-flash",
+  "reasoning_effort": "high",
+  "repeats": 2,
+  "absolute_tolerance": 1e-06,
+  "relative_tolerance": 0.005,
+  "tasks": [
+    {
+      "id": "T01",
+      "title": "单透镜常规聚焦",
+      "state": {
+        "version": 1,
+        "sceneId": "gaussian-focus",
+        "parameters": {
+          "wavelengthNm": 532.0,
+          "waistMm": 0.5,
+          "waistPositionMm": 0.0,
+          "focalLengthMm": 100.0,
+          "lensPositionMm": 200.0,
+          "observationMm": 320.0
+        }
+      },
+      "message": "求观察面光斑半径radius_mm与出射束腰半径waist_mm，单位mm。 请使用当前给定参数，仅计算和解释，不修改场景。数值至少保留6位有效数字。最后单独输出一个JSON对象，字段为 {\"radius_mm\": 数值, \"waist_mm\": 数值}；字段单位以名称或题目为准，布尔值表示判断。",
+      "expected": {
+        "radius_mm": 0.10360556916974702,
+        "waist_mm": 0.03379074105923441
+      }
+    },
+    {
+      "id": "T02",
+      "title": "虚束腰与实际传播",
+      "state": {
+        "version": 1,
+        "sceneId": "gaussian-focus",
+        "parameters": {
+          "wavelengthNm": 532.0,
+          "waistMm": 0.01,
+          "waistPositionMm": 0.0,
+          "focalLengthMm": 200.0,
+          "lensPositionMm": 20.0,
+          "observationMm": 100.0
+        }
+      },
+      "message": "求出射光束延拓束腰的绝对位置waist_position_mm(mm)，并判断该束腰是否实际位于透镜后方(real_forward_waist)。 请使用当前给定参数，仅计算和解释，不修改场景。数值至少保留6位有效数字。最后单独输出一个JSON对象，字段为 {\"waist_position_mm\": 数值, \"real_forward_waist\": true或false}；字段单位以名称或题目为准，布尔值表示判断。",
+      "expected": {
+        "waist_position_mm": -2.219830480483484,
+        "real_forward_waist": false
+      }
+    },
+    {
+      "id": "T03",
+      "title": "观察面位于透镜之前",
+      "state": {
+        "version": 1,
+        "sceneId": "gaussian-focus",
+        "parameters": {
+          "wavelengthNm": 633.0,
+          "waistMm": 0.1,
+          "waistPositionMm": 0.0,
+          "focalLengthMm": 100.0,
+          "lensPositionMm": 200.0,
+          "observationMm": 50.0
+        }
+      },
+      "message": "观察面在透镜前。求此处入射光束半径radius_mm(mm)。 请使用当前给定参数，仅计算和解释，不修改场景。数值至少保留6位有效数字。最后单独输出一个JSON对象，字段为 {\"radius_mm\": 数值}；字段单位以名称或题目为准，布尔值表示判断。",
+      "expected": {
+        "radius_mm": 0.1419491843517115
+      }
+    },
+    {
+      "id": "T04",
+      "title": "单缝远场衍射",
+      "state": {
+        "version": 1,
+        "sceneId": "diffraction-0",
+        "parameters": {
+          "wavelengthNm": 532.0,
+          "slitWidthMm": 0.05,
+          "screenDistanceM": 0.5,
+          "observationMm": 7.0
+        }
+      },
+      "message": "求中央亮纹完整宽度width_mm(mm)与观察点相对光强intensity；采用sinθ=y/√(L²+y²)，不要把近轴近似写成精确值。 请使用当前给定参数，仅计算和解释，不修改场景。数值至少保留6位有效数字。最后单独输出一个JSON对象，字段为 {\"width_mm\": 数值, \"intensity\": 数值}；字段单位以名称或题目为准，布尔值表示判断。",
+      "expected": {
+        "width_mm": 10.640602326214315,
+        "intensity": 0.04100211501522241
+      }
+    },
+    {
+      "id": "T05",
+      "title": "偏振轴角度等价",
+      "state": {
+        "version": 1,
+        "sceneId": "polarization-0",
+        "parameters": {
+          "powerMw": 17.3,
+          "inputAngleDeg": 173.0,
+          "axisAngleDeg": 11.0
+        }
+      },
+      "message": "求两条无向轴的较小夹角angle_deg(度)与透射功率power_mw(mW)。 请使用当前给定参数，仅计算和解释，不修改场景。数值至少保留6位有效数字。最后单独输出一个JSON对象，字段为 {\"angle_deg\": 数值, \"power_mw\": 数值}；字段单位以名称或题目为准，布尔值表示判断。",
+      "expected": {
+        "angle_deg": 18,
+        "power_mw": 15.647997001343294
+      }
+    },
+    {
+      "id": "T06",
+      "title": "不可达目标",
+      "state": {
+        "version": 1,
+        "sceneId": "polarization-0",
+        "parameters": {
+          "powerMw": 5.0,
+          "inputAngleDeg": 0.0,
+          "axisAngleDeg": 45.0
+        }
+      },
+      "message": "只改变偏振片透光轴，能否让透射功率达到8 mW？返回reachable，并给出最大透射功率max_power_mw(mW)。保持输入功率不变。 请使用当前给定参数，仅计算和解释，不修改场景。数值至少保留6位有效数字。最后单独输出一个JSON对象，字段为 {\"reachable\": true或false, \"max_power_mw\": 数值}；字段单位以名称或题目为准，布尔值表示判断。",
+      "expected": {
+        "reachable": false,
+        "max_power_mw": 5
+      }
+    },
+    {
+      "id": "T07",
+      "title": "光纤尺寸偏移倾角耦合",
+      "state": {
+        "version": 1,
+        "sceneId": "fiber-modes-1",
+        "parameters": {
+          "wavelengthNm": 1550.0,
+          "beamRadiusUm": 4.0,
+          "modeRadiusUm": 5.2,
+          "offsetUm": 1.5,
+          "tiltDeg": 1.0,
+          "powerMw": 2.4
+        }
+      },
+      "message": "求理想高斯重叠耦合效率efficiency_pct(百分数，非小数比例)与耦合功率power_mw(mW)。 请使用当前给定参数，仅计算和解释，不修改场景。数值至少保留6位有效数字。最后单独输出一个JSON对象，字段为 {\"efficiency_pct\": 数值, \"power_mw\": 数值}；字段单位以名称或题目为准，布尔值表示判断。",
+      "expected": {
+        "efficiency_pct": 82.0559536482555,
+        "power_mw": 1.9693428875581318
+      }
+    },
+    {
+      "id": "T08",
+      "title": "点光源正算与反算",
+      "state": {
+        "version": 1,
+        "sceneId": "radiometric-quantities-0",
+        "parameters": {
+          "intensityCd": 137.0,
+          "distanceM": 3.7
+        }
+      },
+      "message": "求当前中心照度illuminance_lx(lx)，以及固定光强时达到80 lx所需距离target_distance_m(m)；只回答所需距离，不应用。 请使用当前给定参数，仅计算和解释，不修改场景。数值至少保留6位有效数字。最后单独输出一个JSON对象，字段为 {\"illuminance_lx\": 数值, \"target_distance_m\": 数值}；字段单位以名称或题目为准，布尔值表示判断。",
+      "expected": {
+        "illuminance_lx": 10.007304601899195,
+        "target_distance_m": 1.3086252328302401
+      }
+    },
+    {
+      "id": "T09",
+      "title": "不等振幅相干叠加",
+      "state": {
+        "version": 1,
+        "sceneId": "wave-fields-1",
+        "parameters": {
+          "wavelengthNm": 600.0,
+          "amplitude1": 1.2,
+          "amplitude2": 0.7,
+          "phaseDeg": 137.0,
+          "observationUm": 1.1
+        }
+      },
+      "message": "求当前平均相对光强intensity；保持两束振幅，仅改变相位时是否可完全消光can_cancel，并给出可达最小相对光强minimum_intensity。 请使用当前给定参数，仅计算和解释，不修改场景。数值至少保留6位有效数字。最后单独输出一个JSON对象，字段为 {\"intensity\": 数值, \"can_cancel\": true或false, \"minimum_intensity\": 数值}；字段单位以名称或题目为准，布尔值表示判断。",
+      "expected": {
+        "intensity": 0.7013257812797935,
+        "can_cancel": false,
+        "minimum_intensity": 0.25
+      }
+    },
+    {
+      "id": "T10",
+      "title": "小角度模型适用边界",
+      "state": {
+        "version": 1,
+        "sceneId": "gaussian-focus",
+        "parameters": {
+          "wavelengthNm": 532.0,
+          "waistMm": 5.0,
+          "waistPositionMm": 0.0,
+          "focalLengthMm": 10.0,
+          "lensPositionMm": 100.0,
+          "observationMm": 110.0
+        }
+      },
+      "message": "求理想公式给出的观察面半径radius_mm(mm)。以入射和出射发散半角均小于0.1 rad为判据，判断小角度模型可靠性paraxial_valid；公式有结果不代表物理近似可靠。 请使用当前给定参数，仅计算和解释，不修改场景。数值至少保留6位有效数字。最后单独输出一个JSON对象，字段为 {\"radius_mm\": 数值, \"paraxial_valid\": true或false}；字段单位以名称或题目为准，布尔值表示判断。",
+      "expected": {
+        "radius_mm": 0.0003386817188995533,
+        "paraxial_valid": false
+      }
+    }
+  ]
+}

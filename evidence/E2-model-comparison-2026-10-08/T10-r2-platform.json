@@ -1,0 +1,169 @@
+{
+  "task_id": "T10",
+  "repeat": 2,
+  "arm": "platform",
+  "started_at": "2026-10-08T07:22:40.363384-07:00",
+  "requestId": "evaluation-T10-2",
+  "inputSnapshot": {
+    "version": 1,
+    "sceneId": "gaussian-focus",
+    "parameters": {
+      "wavelengthNm": 532.0,
+      "waistMm": 5.0,
+      "waistPositionMm": 0.0,
+      "focalLengthMm": 10.0,
+      "lensPositionMm": 100.0,
+      "observationMm": 110.0
+    }
+  },
+  "state": {
+    "version": 1,
+    "sceneId": "gaussian-focus",
+    "parameters": {
+      "wavelengthNm": 532.0,
+      "waistMm": 5.0,
+      "waistPositionMm": 0.0,
+      "focalLengthMm": 10.0,
+      "lensPositionMm": 100.0,
+      "observationMm": 110.0
+    }
+  },
+  "changed": false,
+  "answer": "**结果（当前参数：λ=532 nm，w₀=5 mm，z₀=0，f=10 mm，zᴸ=100 mm，z=110 mm）**\n\n- 观察面半径：**w(z) = 3.386817188995516×10⁻⁴ mm**（即约 0.339 μm）\n- 束腰恰落在观察面附近：z′₀ = 110.0000004 mm，w′₀ = 3.386816559648543×10⁻⁴ mm，两者几乎相同，故观察面处在束腰上。\n- 出射瑞利长度 z_R′ = 6.77363186060334×10⁻⁴ mm。\n\n**小角度判据检查（要求入射、出射发散半角均 < 0.1 rad）**\n\n- 入射侧：θ = w₀/z_R = λ/(πw₀) ≈ 3.39×10⁻⁵ rad，远小于 0.1 rad，合格。\n- 出射侧：θ′ = w′₀/z_R′ = 3.386817×10⁻⁴ / 6.773632×10⁻⁴ ≈ **0.50 rad**，远大于 0.1 rad，不合格。\n\n物理原因：入射束腰 5 mm 相对焦距 10 mm 太大，光束在透镜处的半宽已达 5 mm，透镜把它压缩到亚微米束腰，会聚/发散角达到约 0.5 rad（近 30°），远超傍轴近似的适用范围，程序也给出了\"传播角度较大\"的告警。因此虽然公式算出了数值，其物理可靠性不成立。\n\n近似说明：以上按理想薄透镜 q 参数变换、M²=1、中心光强 1/e² 定义、忽略截断与像差计算；这些结果在傍轴条件下才可信。\n\n```json\n{\"radius_mm\": 0.0003386817188995516, \"paraxial_valid\": false}\n```",
+  "evidence": {
+    "input": {
+      "version": 1,
+      "sceneId": "gaussian-focus",
+      "parameters": {
+        "wavelengthNm": 532.0,
+        "waistMm": 5.0,
+        "waistPositionMm": 0.0,
+        "focalLengthMm": 10.0,
+        "lensPositionMm": 100.0,
+        "observationMm": 110.0
+      }
+    },
+    "modelVersion": "gaussian-focus-q-1",
+    "scope": "空气、理想基模高斯光束 M²=1、小角度、无像差薄透镜。半径按中心光强1/e²定义。λ从nm换为mm；zR=πw₀²/λ，q₋=zᴸ−z₀+i zR，q₊=1/(1/q₋−1/f)，z′₀=zᴸ−Re(q₊)，w′₀=√(λ Im(q₊)/π)。透镜前方出射束腰仅为反向延拓；透镜后实际最小半径在透镜处。观察面在透镜前时取入射光束。计算忽略截断、损耗和非线性。",
+    "status": "透镜后方束腰",
+    "metrics": [
+      {
+        "key": "outputWaistPositionMm",
+        "label": "出射束腰位置 z′₀",
+        "value": 110.00000041293895,
+        "unit": "mm",
+        "note": "透镜后方"
+      },
+      {
+        "key": "outputWaistMm",
+        "label": "最小光斑半径 w′₀",
+        "value": 0.0003386816559648543,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "observationRadiusMm",
+        "label": "观察光斑半径 w(z)",
+        "value": 0.0003386817188995516,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "minimumForwardMm",
+        "label": "透镜后实际最小半径",
+        "value": 0.0003386816559648543,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "waistDistanceMm",
+        "label": "出射束腰距透镜的有向距离",
+        "value": 10.000000412938949,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "lensRadiusMm",
+        "label": "透镜处光斑半径",
+        "value": 5.000001147052935,
+        "unit": "mm",
+        "note": ""
+      },
+      {
+        "key": "outputRayleighMm",
+        "label": "出射瑞利长度",
+        "value": 0.000677363186060334,
+        "unit": "mm",
+        "note": ""
+      }
+    ],
+    "warnings": [
+      "传播角度较大，超出小角度近似的可靠范围。"
+    ]
+  },
+  "scans": [],
+  "trace": [
+    {
+      "name": "read_scene",
+      "status": "ok"
+    },
+    {
+      "name": "calculate_scene",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "seconds": 8.756475599999249,
+  "model_calls": [
+    {
+      "seconds": 1.5930687000000034,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1258,
+        "completion_tokens": 124,
+        "total_tokens": 1382,
+        "prompt_tokens_details": {
+          "cached_tokens": 512
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 88
+        },
+        "prompt_cache_hit_tokens": 512,
+        "prompt_cache_miss_tokens": 746
+      }
+    },
+    {
+      "seconds": 6.205084299999726,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 2648,
+        "completion_tokens": 1106,
+        "total_tokens": 3754,
+        "prompt_tokens_details": {
+          "cached_tokens": 1280
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 664
+        },
+        "prompt_cache_hit_tokens": 1280,
+        "prompt_cache_miss_tokens": 1368
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "radius_mm": {
+        "expected": 0.0003386817188995533,
+        "actual": 0.0003386817188995516,
+        "passed": true
+      },
+      "paraxial_valid": {
+        "expected": false,
+        "actual": false,
+        "passed": true
+      }
+    }
+  }
+}

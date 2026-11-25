@@ -1,0 +1,46 @@
+{
+  "task_id": "T01",
+  "repeat": 2,
+  "arm": "ordinary",
+  "recovery": true,
+  "started_at": "2026-10-08T07:25:59.229394-07:00",
+  "answer": "按当前参数计算：\n\n- 波长：\\(\\lambda=532\\,\\text{nm}=0.000532\\,\\text{mm}\\)\n- 入射束腰：\\(w_0=0.5\\,\\text{mm}\\)\n- 瑞利长度：  \n  \\[\n  z_R=\\frac{\\pi w_0^2}{\\lambda}=1476.312337\\,\\text{mm}\n  \\]\n- 透镜处入射 \\(q\\) 参数：  \n  \\[\n  q_- = z^L-z_0+i z_R=200+i1476.312337\n  \\]\n- 透镜后：  \n  \\[\n  q_+=\\frac{1}{1/q_--1/f}=-100.456726+i6.742697\n  \\]\n- 出射束腰位置：  \n  \\[\n  z'_0=z^L-\\operatorname{Re}(q_+)=300.456726\\,\\text{mm}\n  \\]\n- 出射束腰半径：  \n  \\[\n  w'_0=\\sqrt{\\frac{\\lambda \\operatorname{Im}(q_+)}{\\pi}}=0.0337907411\\,\\text{mm}\n  \\]\n- 观察面 \\(z=320\\,\\text{mm}\\)，距出射束腰：  \n  \\[\n  z-z'_0=19.5432743\\,\\text{mm}\n  \\]\n- 观察面光斑半径：  \n  \\[\n  w(z)=w'_0\\sqrt{1+\\left(\\frac{z-z'_0}{\\operatorname{Im}(q_+)}\\right)^2}\n  =0.103605569\\,\\text{mm}\n  \\]\n\n```json\n{\"radius_mm\": 0.103605569206, \"waist_mm\": 0.033790741071}\n```",
+  "trace": [],
+  "error": null,
+  "seconds": 66.14506189999884,
+  "model_calls": [
+    {
+      "seconds": 65.20994879999853,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 785,
+        "completion_tokens": 17159,
+        "total_tokens": 17944,
+        "prompt_tokens_details": {
+          "cached_tokens": 640
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 16775
+        },
+        "prompt_cache_hit_tokens": 640,
+        "prompt_cache_miss_tokens": 145
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "radius_mm": {
+        "expected": 0.10360556916974702,
+        "actual": 0.103605569206,
+        "passed": true
+      },
+      "waist_mm": {
+        "expected": 0.03379074105923441,
+        "actual": 0.033790741071,
+        "passed": true
+      }
+    }
+  }
+}

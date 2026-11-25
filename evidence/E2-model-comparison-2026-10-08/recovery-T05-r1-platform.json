@@ -1,0 +1,131 @@
+{
+  "task_id": "T05",
+  "repeat": 1,
+  "arm": "platform",
+  "recovery": true,
+  "started_at": "2026-10-08T07:25:05.204181-07:00",
+  "requestId": "evaluation-T05-1",
+  "inputSnapshot": {
+    "version": 1,
+    "sceneId": "polarization-0",
+    "parameters": {
+      "powerMw": 17.3,
+      "inputAngleDeg": 173.0,
+      "axisAngleDeg": 11.0
+    }
+  },
+  "state": {
+    "version": 1,
+    "sceneId": "polarization-0",
+    "parameters": {
+      "powerMw": 17.3,
+      "inputAngleDeg": 173.0,
+      "axisAngleDeg": 11.0
+    }
+  },
+  "changed": false,
+  "answer": "两轴相差 $|173.0°-11.0°|=162°$，取较小夹角 $\\theta=180°-162°=18°$。\n\n$$P_{\\text{out}}=P_{\\text{in}}\\cos^2\\theta=17.3\\times\\cos^2 18°=15.647997\\ \\text{mW}$$\n\n透过比例约 90.450850%。\n\n```json\n{\"angle_deg\": 18.0000, \"power_mw\": 15.6479970013433}\n```",
+  "evidence": {
+    "input": {
+      "version": 1,
+      "sceneId": "polarization-0",
+      "parameters": {
+        "powerMw": 17.3,
+        "inputAngleDeg": 173.0,
+        "axisAngleDeg": 11.0
+      }
+    },
+    "modelVersion": "malus-1",
+    "scope": "线偏振平行光正入射理想偏振片，透光轴无吸收，垂直分量完全阻挡。Pout=Pin cos²θ，θ为两条无向轴的较小夹角，范围0–90°。光束完整通过器件及探测器，不计反射、有限消光比或口径截光；功率与光强在固定光斑面积下具有相同透射比例。图中为沿光传播方向观察的正视图，两条轴线表示偏振方向和透光轴，不是传播路径。复制为平行线偏振光源、理想偏振片和功率计，保持入射功率及两轴角度。",
+    "status": "部分透射",
+    "metrics": [
+      {
+        "key": "outputPowerMw",
+        "label": "透射功率",
+        "value": 15.647997001343294,
+        "unit": "mW",
+        "note": "理想偏振片后的总功率"
+      },
+      {
+        "key": "transmissionPct",
+        "label": "透过比例",
+        "value": 90.45084971874736,
+        "unit": "%",
+        "note": "相对入射功率，零功率时仍表示器件的透射比例"
+      },
+      {
+        "key": "relativeAngleDeg",
+        "label": "夹角",
+        "value": 18.0,
+        "unit": "°",
+        "note": "偏振方向与透光轴的较小夹角，0–90°"
+      }
+    ],
+    "warnings": []
+  },
+  "scans": [],
+  "trace": [
+    {
+      "name": "calculate_scene",
+      "status": "ok"
+    },
+    {
+      "name": "compare_parameter",
+      "status": "error"
+    }
+  ],
+  "error": null,
+  "seconds": 4.69444730000032,
+  "model_calls": [
+    {
+      "seconds": 2.4882652000014787,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1730,
+        "completion_tokens": 134,
+        "total_tokens": 1864,
+        "prompt_tokens_details": {
+          "cached_tokens": 1536
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 64
+        },
+        "prompt_cache_hit_tokens": 1536,
+        "prompt_cache_miss_tokens": 194
+      }
+    },
+    {
+      "seconds": 1.1586239999996906,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 2265,
+        "completion_tokens": 113,
+        "total_tokens": 2378,
+        "prompt_tokens_details": {
+          "cached_tokens": 1792
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 1792,
+        "prompt_cache_miss_tokens": 473
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "angle_deg": {
+        "expected": 18,
+        "actual": 18.0,
+        "passed": true
+      },
+      "power_mw": {
+        "expected": 15.647997001343294,
+        "actual": 15.6479970013433,
+        "passed": true
+      }
+    }
+  }
+}

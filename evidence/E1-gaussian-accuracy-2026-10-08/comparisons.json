@@ -1,0 +1,2202 @@
+[
+  {
+    "case": "G01",
+    "implementation": "网页计算",
+    "metric": "radiusMm",
+    "expected": 0.33676608543427267,
+    "actual": 0.33676608543427267,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G01",
+    "implementation": "网页计算",
+    "metric": "rayleighMm",
+    "expected": 236.2099739541198,
+    "actual": 236.2099739541198,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G01",
+    "implementation": "网页计算",
+    "metric": "divergenceMrad",
+    "expected": 0.8467042972488832,
+    "actual": 0.8467042972488833,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.3112287586498615e-16,
+    "passed": true
+  },
+  {
+    "case": "G01",
+    "implementation": "网页计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 494.3598493606436,
+    "actual": 494.3598493606436,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G01",
+    "implementation": "网页计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.35269824114183923,
+    "actual": 0.3526982411418393,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.5738992928216435e-16,
+    "passed": true
+  },
+  {
+    "case": "G01",
+    "implementation": "后台计算",
+    "metric": "radiusMm",
+    "expected": 0.33676608543427267,
+    "actual": 0.3367660854342727,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.6483593102813216e-16,
+    "passed": true
+  },
+  {
+    "case": "G01",
+    "implementation": "后台计算",
+    "metric": "rayleighMm",
+    "expected": 236.2099739541198,
+    "actual": 236.2099739541198,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G01",
+    "implementation": "后台计算",
+    "metric": "divergenceMrad",
+    "expected": 0.8467042972488832,
+    "actual": 0.8467042972488833,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.3112287586498615e-16,
+    "passed": true
+  },
+  {
+    "case": "G01",
+    "implementation": "后台计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 494.3598493606436,
+    "actual": 494.3598493606436,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G01",
+    "implementation": "后台计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.35269824114183923,
+    "actual": 0.3526982411418392,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.5738992928216435e-16,
+    "passed": true
+  },
+  {
+    "case": "G02",
+    "implementation": "网页计算",
+    "metric": "radiusMm",
+    "expected": 7.257472294444731,
+    "actual": 7.25747229444473,
+    "absolute_error": 8.881784197001252e-16,
+    "relative_error": 1.2238123463178576e-16,
+    "passed": true
+  },
+  {
+    "case": "G02",
+    "implementation": "网页计算",
+    "metric": "rayleighMm",
+    "expected": 0.8267349088394192,
+    "actual": 0.8267349088394194,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.3429008655068182e-16,
+    "passed": true
+  },
+  {
+    "case": "G02",
+    "implementation": "网页计算",
+    "metric": "divergenceMrad",
+    "expected": 12.095775674984045,
+    "actual": 12.095775674984043,
+    "absolute_error": 1.7763568394002505e-15,
+    "relative_error": 1.4685762096878452e-16,
+    "passed": true
+  },
+  {
+    "case": "G02",
+    "implementation": "网页计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 600.0011391510159,
+    "actual": 600.0011391510159,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G02",
+    "implementation": "网页计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 1.8985814217531937e-06,
+    "actual": 1.8985814217531944e-06,
+    "absolute_error": 6.352747104407253e-22,
+    "relative_error": 3.3460493353721853e-16,
+    "passed": true
+  },
+  {
+    "case": "G02",
+    "implementation": "后台计算",
+    "metric": "radiusMm",
+    "expected": 7.257472294444731,
+    "actual": 7.25747229444473,
+    "absolute_error": 8.881784197001252e-16,
+    "relative_error": 1.2238123463178576e-16,
+    "passed": true
+  },
+  {
+    "case": "G02",
+    "implementation": "后台计算",
+    "metric": "rayleighMm",
+    "expected": 0.8267349088394192,
+    "actual": 0.8267349088394194,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.3429008655068182e-16,
+    "passed": true
+  },
+  {
+    "case": "G02",
+    "implementation": "后台计算",
+    "metric": "divergenceMrad",
+    "expected": 12.095775674984045,
+    "actual": 12.095775674984043,
+    "absolute_error": 1.7763568394002505e-15,
+    "relative_error": 1.4685762096878452e-16,
+    "passed": true
+  },
+  {
+    "case": "G02",
+    "implementation": "后台计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 600.0011391510159,
+    "actual": 600.0011391510159,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G02",
+    "implementation": "后台计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 1.8985814217531937e-06,
+    "actual": 1.8985814217531944e-06,
+    "absolute_error": 6.352747104407253e-22,
+    "relative_error": 3.3460493353721853e-16,
+    "passed": true
+  },
+  {
+    "case": "G03",
+    "implementation": "网页计算",
+    "metric": "radiusMm",
+    "expected": 21.008454868124485,
+    "actual": 21.00845486812448,
+    "absolute_error": 3.552713678800501e-15,
+    "relative_error": 1.6910875650312244e-16,
+    "passed": true
+  },
+  {
+    "case": "G03",
+    "implementation": "网页计算",
+    "metric": "rayleighMm",
+    "expected": 0.28559933214452665,
+    "actual": 0.2855993321445267,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.9436723053388158e-16,
+    "passed": true
+  },
+  {
+    "case": "G03",
+    "implementation": "网页计算",
+    "metric": "divergenceMrad",
+    "expected": 35.01408748021697,
+    "actual": 35.01408748021697,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G03",
+    "implementation": "网页计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 600.0001359449642,
+    "actual": 600.0001359449642,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G03",
+    "implementation": "网页计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 2.2657488900102933e-07,
+    "actual": 2.265748890010294e-07,
+    "absolute_error": 7.940933880509066e-23,
+    "relative_error": 3.5047722700078164e-16,
+    "passed": true
+  },
+  {
+    "case": "G03",
+    "implementation": "后台计算",
+    "metric": "radiusMm",
+    "expected": 21.008454868124485,
+    "actual": 21.00845486812448,
+    "absolute_error": 3.552713678800501e-15,
+    "relative_error": 1.6910875650312244e-16,
+    "passed": true
+  },
+  {
+    "case": "G03",
+    "implementation": "后台计算",
+    "metric": "rayleighMm",
+    "expected": 0.28559933214452665,
+    "actual": 0.2855993321445267,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.9436723053388158e-16,
+    "passed": true
+  },
+  {
+    "case": "G03",
+    "implementation": "后台计算",
+    "metric": "divergenceMrad",
+    "expected": 35.01408748021697,
+    "actual": 35.01408748021697,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G03",
+    "implementation": "后台计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 600.0001359449642,
+    "actual": 600.0001359449642,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G03",
+    "implementation": "后台计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 2.2657488900102933e-07,
+    "actual": 2.265748890010294e-07,
+    "absolute_error": 7.940933880509066e-23,
+    "relative_error": 3.5047722700078164e-16,
+    "passed": true
+  },
+  {
+    "case": "G04",
+    "implementation": "网页计算",
+    "metric": "radiusMm",
+    "expected": 20.00000064521734,
+    "actual": 20.00000064521734,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G04",
+    "implementation": "网页计算",
+    "metric": "rayleighMm",
+    "expected": 2362099.739541198,
+    "actual": 2362099.7395411977,
+    "absolute_error": 4.656612873077393e-10,
+    "relative_error": 1.9713870651295482e-16,
+    "passed": true
+  },
+  {
+    "case": "G04",
+    "implementation": "网页计算",
+    "metric": "divergenceMrad",
+    "expected": 0.008467042972488832,
+    "actual": 0.008467042972488832,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G04",
+    "implementation": "网页计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 9299192565.900991,
+    "actual": 9299192565.90099,
+    "absolute_error": 1.9073486328125e-06,
+    "relative_error": 2.051090585871418e-16,
+    "passed": true
+  },
+  {
+    "case": "G04",
+    "implementation": "网页计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.9999999354782692,
+    "actual": 0.999999935478269,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.1102230962586724e-16,
+    "passed": true
+  },
+  {
+    "case": "G04",
+    "implementation": "后台计算",
+    "metric": "radiusMm",
+    "expected": 20.00000064521734,
+    "actual": 20.000000645217337,
+    "absolute_error": 3.552713678800501e-15,
+    "relative_error": 1.7763567820934405e-16,
+    "passed": true
+  },
+  {
+    "case": "G04",
+    "implementation": "后台计算",
+    "metric": "rayleighMm",
+    "expected": 2362099.739541198,
+    "actual": 2362099.7395411977,
+    "absolute_error": 4.656612873077393e-10,
+    "relative_error": 1.9713870651295482e-16,
+    "passed": true
+  },
+  {
+    "case": "G04",
+    "implementation": "后台计算",
+    "metric": "divergenceMrad",
+    "expected": 0.008467042972488832,
+    "actual": 0.008467042972488832,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G04",
+    "implementation": "后台计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 9299192565.900991,
+    "actual": 9299192565.90099,
+    "absolute_error": 1.9073486328125e-06,
+    "relative_error": 2.051090585871418e-16,
+    "passed": true
+  },
+  {
+    "case": "G04",
+    "implementation": "后台计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.9999999354782692,
+    "actual": 0.9999999354782693,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.1102230962586724e-16,
+    "passed": true
+  },
+  {
+    "case": "G05",
+    "implementation": "网页计算",
+    "metric": "radiusMm",
+    "expected": 0.10002029708201854,
+    "actual": 0.10002029708201854,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G05",
+    "implementation": "网页计算",
+    "metric": "rayleighMm",
+    "expected": 49.63021569652122,
+    "actual": 49.630215696521226,
+    "absolute_error": 7.105427357601002e-15,
+    "relative_error": 1.431673680616111e-16,
+    "passed": true
+  },
+  {
+    "case": "G05",
+    "implementation": "网页计算",
+    "metric": "divergenceMrad",
+    "expected": 2.014901579543395,
+    "actual": 2.014901579543395,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G05",
+    "implementation": "网页计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 2464.1583100832213,
+    "actual": 2464.1583100832217,
+    "absolute_error": 4.547473508864641e-13,
+    "relative_error": 1.8454469788960356e-16,
+    "passed": true
+  },
+  {
+    "case": "G05",
+    "implementation": "网页计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.9995941819176519,
+    "actual": 0.9995941819176521,
+    "absolute_error": 2.220446049250313e-16,
+    "relative_error": 2.221347512237958e-16,
+    "passed": true
+  },
+  {
+    "case": "G05",
+    "implementation": "后台计算",
+    "metric": "radiusMm",
+    "expected": 0.10002029708201854,
+    "actual": 0.10002029708201855,
+    "absolute_error": 1.3877787807814457e-17,
+    "relative_error": 1.3874971593450086e-16,
+    "passed": true
+  },
+  {
+    "case": "G05",
+    "implementation": "后台计算",
+    "metric": "rayleighMm",
+    "expected": 49.63021569652122,
+    "actual": 49.630215696521226,
+    "absolute_error": 7.105427357601002e-15,
+    "relative_error": 1.431673680616111e-16,
+    "passed": true
+  },
+  {
+    "case": "G05",
+    "implementation": "后台计算",
+    "metric": "divergenceMrad",
+    "expected": 2.014901579543395,
+    "actual": 2.014901579543395,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G05",
+    "implementation": "后台计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 2464.1583100832213,
+    "actual": 2464.1583100832217,
+    "absolute_error": 4.547473508864641e-13,
+    "relative_error": 1.8454469788960356e-16,
+    "passed": true
+  },
+  {
+    "case": "G05",
+    "implementation": "后台计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.9995941819176519,
+    "actual": 0.9995941819176517,
+    "absolute_error": 2.220446049250313e-16,
+    "relative_error": 2.221347512237958e-16,
+    "passed": true
+  },
+  {
+    "case": "G06",
+    "implementation": "网页计算",
+    "metric": "radiusMm",
+    "expected": 0.056256273302427155,
+    "actual": 0.056256273302427155,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G06",
+    "implementation": "网页计算",
+    "metric": "rayleighMm",
+    "expected": 19.39254724438144,
+    "actual": 19.392547244381444,
+    "absolute_error": 3.552713678800501e-15,
+    "relative_error": 1.8319994965229857e-16,
+    "passed": true
+  },
+  {
+    "case": "G06",
+    "implementation": "网页计算",
+    "metric": "divergenceMrad",
+    "expected": 2.5783100780887045,
+    "actual": 2.578310078088704,
+    "absolute_error": 4.440892098500626e-16,
+    "relative_error": 1.7224041965474725e-16,
+    "passed": true
+  },
+  {
+    "case": "G06",
+    "implementation": "网页计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 47.607088862556616,
+    "actual": 47.60708886255664,
+    "absolute_error": 2.1316282072803006e-14,
+    "relative_error": 4.477543698238698e-16,
+    "passed": true
+  },
+  {
+    "case": "G06",
+    "implementation": "网页计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.7899472486362197,
+    "actual": 0.7899472486362197,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G06",
+    "implementation": "后台计算",
+    "metric": "radiusMm",
+    "expected": 0.056256273302427155,
+    "actual": 0.056256273302427155,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G06",
+    "implementation": "后台计算",
+    "metric": "rayleighMm",
+    "expected": 19.39254724438144,
+    "actual": 19.392547244381444,
+    "absolute_error": 3.552713678800501e-15,
+    "relative_error": 1.8319994965229857e-16,
+    "passed": true
+  },
+  {
+    "case": "G06",
+    "implementation": "后台计算",
+    "metric": "divergenceMrad",
+    "expected": 2.5783100780887045,
+    "actual": 2.578310078088704,
+    "absolute_error": 4.440892098500626e-16,
+    "relative_error": 1.7224041965474725e-16,
+    "passed": true
+  },
+  {
+    "case": "G06",
+    "implementation": "后台计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 47.607088862556616,
+    "actual": 47.60708886255664,
+    "absolute_error": 2.1316282072803006e-14,
+    "relative_error": 4.477543698238698e-16,
+    "passed": true
+  },
+  {
+    "case": "G06",
+    "implementation": "后台计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.7899472486362197,
+    "actual": 0.7899472486362197,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G07",
+    "implementation": "网页计算",
+    "metric": "radiusMm",
+    "expected": 0.568692708146257,
+    "actual": 0.568692708146257,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G07",
+    "implementation": "网页计算",
+    "metric": "rayleighMm",
+    "expected": 738.1561686066243,
+    "actual": 738.1561686066243,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G07",
+    "implementation": "网页计算",
+    "metric": "divergenceMrad",
+    "expected": 0.6773634377991066,
+    "actual": 0.6773634377991066,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G07",
+    "implementation": "网页计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 1762.186323130028,
+    "actual": 1762.186323130028,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G07",
+    "implementation": "网页计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.7730092472347008,
+    "actual": 0.7730092472347007,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.4362351143880574e-16,
+    "passed": true
+  },
+  {
+    "case": "G07",
+    "implementation": "后台计算",
+    "metric": "radiusMm",
+    "expected": 0.568692708146257,
+    "actual": 0.568692708146257,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G07",
+    "implementation": "后台计算",
+    "metric": "rayleighMm",
+    "expected": 738.1561686066243,
+    "actual": 738.1561686066243,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G07",
+    "implementation": "后台计算",
+    "metric": "divergenceMrad",
+    "expected": 0.6773634377991066,
+    "actual": 0.6773634377991066,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G07",
+    "implementation": "后台计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 1762.186323130028,
+    "actual": 1762.186323130028,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G07",
+    "implementation": "后台计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.7730092472347008,
+    "actual": 0.7730092472347007,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.4362351143880574e-16,
+    "passed": true
+  },
+  {
+    "case": "G08",
+    "implementation": "网页计算",
+    "metric": "radiusMm",
+    "expected": 0.20000179226238693,
+    "actual": 0.20000179226238696,
+    "absolute_error": 2.7755575615628914e-17,
+    "relative_error": 1.3877663445743397e-16,
+    "passed": true
+  },
+  {
+    "case": "G08",
+    "implementation": "网页计算",
+    "metric": "rayleighMm",
+    "expected": 236.2099739541198,
+    "actual": 236.2099739541198,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G08",
+    "implementation": "网页计算",
+    "metric": "divergenceMrad",
+    "expected": 0.8467042972488832,
+    "actual": 0.8467042972488833,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.3112287586498615e-16,
+    "passed": true
+  },
+  {
+    "case": "G08",
+    "implementation": "网页计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 55796.15179540595,
+    "actual": 55796.15179540595,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G08",
+    "implementation": "网页计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.999982077617043,
+    "actual": 0.999982077617043,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G08",
+    "implementation": "后台计算",
+    "metric": "radiusMm",
+    "expected": 0.20000179226238693,
+    "actual": 0.20000179226238693,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G08",
+    "implementation": "后台计算",
+    "metric": "rayleighMm",
+    "expected": 236.2099739541198,
+    "actual": 236.2099739541198,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G08",
+    "implementation": "后台计算",
+    "metric": "divergenceMrad",
+    "expected": 0.8467042972488832,
+    "actual": 0.8467042972488833,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.3112287586498615e-16,
+    "passed": true
+  },
+  {
+    "case": "G08",
+    "implementation": "后台计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 55796.15179540595,
+    "actual": 55796.15179540595,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G08",
+    "implementation": "后台计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.999982077617043,
+    "actual": 0.9999820776170433,
+    "absolute_error": 2.220446049250313e-16,
+    "relative_error": 2.2204858456479894e-16,
+    "passed": true
+  },
+  {
+    "case": "G09",
+    "implementation": "网页计算",
+    "metric": "radiusMm",
+    "expected": 0.5459733877330479,
+    "actual": 0.5459733877330478,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 2.033474615374471e-16,
+    "passed": true
+  },
+  {
+    "case": "G09",
+    "implementation": "网页计算",
+    "metric": "rayleighMm",
+    "expected": 236.2099739541198,
+    "actual": 236.2099739541198,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G09",
+    "implementation": "网页计算",
+    "metric": "divergenceMrad",
+    "expected": 0.8467042972488832,
+    "actual": 0.8467042972488833,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.3112287586498615e-16,
+    "passed": true
+  },
+  {
+    "case": "G09",
+    "implementation": "网页计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 692.9919196590099,
+    "actual": 692.9919196590099,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G09",
+    "implementation": "网页计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.13418903889206538,
+    "actual": 0.13418903889206543,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 4.1367873031647604e-16,
+    "passed": true
+  },
+  {
+    "case": "G09",
+    "implementation": "后台计算",
+    "metric": "radiusMm",
+    "expected": 0.5459733877330479,
+    "actual": 0.5459733877330479,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G09",
+    "implementation": "后台计算",
+    "metric": "rayleighMm",
+    "expected": 236.2099739541198,
+    "actual": 236.2099739541198,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G09",
+    "implementation": "后台计算",
+    "metric": "divergenceMrad",
+    "expected": 0.8467042972488832,
+    "actual": 0.8467042972488833,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.3112287586498615e-16,
+    "passed": true
+  },
+  {
+    "case": "G09",
+    "implementation": "后台计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 692.9919196590099,
+    "actual": 692.9919196590099,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G09",
+    "implementation": "后台计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.13418903889206538,
+    "actual": 0.13418903889206535,
+    "absolute_error": 2.7755575615628914e-17,
+    "relative_error": 2.0683936515823802e-16,
+    "passed": true
+  },
+  {
+    "case": "G10",
+    "implementation": "网页计算",
+    "metric": "radiusMm",
+    "expected": 0.1879635494200523,
+    "actual": 0.18796354942005233,
+    "absolute_error": 2.7755575615628914e-17,
+    "relative_error": 1.476646706303786e-16,
+    "passed": true
+  },
+  {
+    "case": "G10",
+    "implementation": "网页计算",
+    "metric": "rayleighMm",
+    "expected": 62.83185307179586,
+    "actual": 62.83185307179587,
+    "absolute_error": 7.105427357601002e-15,
+    "relative_error": 1.1308638867425837e-16,
+    "passed": true
+  },
+  {
+    "case": "G10",
+    "implementation": "网页计算",
+    "metric": "divergenceMrad",
+    "expected": 1.5915494309189533,
+    "actual": 1.5915494309189535,
+    "absolute_error": 2.220446049250313e-16,
+    "relative_error": 1.3951473992034527e-16,
+    "passed": true
+  },
+  {
+    "case": "G10",
+    "implementation": "网页计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 139.47841760435745,
+    "actual": 139.47841760435745,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G10",
+    "implementation": "网页计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.2830431996751022,
+    "actual": 0.28304319967510216,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.961225399337543e-16,
+    "passed": true
+  },
+  {
+    "case": "G10",
+    "implementation": "后台计算",
+    "metric": "radiusMm",
+    "expected": 0.1879635494200523,
+    "actual": 0.1879635494200523,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G10",
+    "implementation": "后台计算",
+    "metric": "rayleighMm",
+    "expected": 62.83185307179586,
+    "actual": 62.83185307179587,
+    "absolute_error": 7.105427357601002e-15,
+    "relative_error": 1.1308638867425837e-16,
+    "passed": true
+  },
+  {
+    "case": "G10",
+    "implementation": "后台计算",
+    "metric": "divergenceMrad",
+    "expected": 1.5915494309189533,
+    "actual": 1.5915494309189535,
+    "absolute_error": 2.220446049250313e-16,
+    "relative_error": 1.3951473992034527e-16,
+    "passed": true
+  },
+  {
+    "case": "G10",
+    "implementation": "后台计算",
+    "metric": "wavefrontRadiusMm",
+    "expected": 139.47841760435745,
+    "actual": 139.47841760435745,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "G10",
+    "implementation": "后台计算",
+    "metric": "peakRelativeToWaist",
+    "expected": 0.2830431996751022,
+    "actual": 0.2830431996751023,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.961225399337543e-16,
+    "passed": true
+  },
+  {
+    "case": "F01",
+    "implementation": "网页计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.10360556916974704,
+    "actual": 0.10360556916974696,
+    "absolute_error": 8.326672684688674e-17,
+    "relative_error": 8.036896811064547e-16,
+    "passed": true
+  },
+  {
+    "case": "F01",
+    "implementation": "网页计算",
+    "metric": "outputWaistMm",
+    "expected": 0.03379074105923441,
+    "actual": 0.03379074105923441,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F01",
+    "implementation": "网页计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 300.4567256725329,
+    "actual": 300.4567256725329,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F01",
+    "implementation": "网页计算",
+    "metric": "outputRayleighMm",
+    "expected": 6.742697450823266,
+    "actual": 6.7426974508232655,
+    "absolute_error": 8.881784197001252e-16,
+    "relative_error": 1.3172449545273322e-16,
+    "passed": true
+  },
+  {
+    "case": "F01",
+    "implementation": "网页计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.5045673515683216,
+    "actual": 0.5045673515683216,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F01",
+    "implementation": "网页计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.03379074105923441,
+    "actual": 0.03379074105923441,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F01",
+    "implementation": "后台计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.10360556916974704,
+    "actual": 0.10360556916974707,
+    "absolute_error": 2.7755575615628914e-17,
+    "relative_error": 2.6789656036881826e-16,
+    "passed": true
+  },
+  {
+    "case": "F01",
+    "implementation": "后台计算",
+    "metric": "outputWaistMm",
+    "expected": 0.03379074105923441,
+    "actual": 0.03379074105923441,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F01",
+    "implementation": "后台计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 300.4567256725329,
+    "actual": 300.4567256725329,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F01",
+    "implementation": "后台计算",
+    "metric": "outputRayleighMm",
+    "expected": 6.742697450823266,
+    "actual": 6.742697450823266,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F01",
+    "implementation": "后台计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.5045673515683216,
+    "actual": 0.5045673515683216,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F01",
+    "implementation": "后台计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.03379074105923441,
+    "actual": 0.03379074105923441,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F02",
+    "implementation": "网页计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.015915494309189534,
+    "actual": 0.015915494309189537,
+    "absolute_error": 3.469446951953614e-18,
+    "relative_error": 2.1799178112553949e-16,
+    "passed": true
+  },
+  {
+    "case": "F02",
+    "implementation": "网页计算",
+    "metric": "outputWaistMm",
+    "expected": 0.015915494309189534,
+    "actual": 0.015915494309189537,
+    "absolute_error": 3.469446951953614e-18,
+    "relative_error": 2.1799178112553949e-16,
+    "passed": true
+  },
+  {
+    "case": "F02",
+    "implementation": "网页计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 200.0,
+    "actual": 200,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F02",
+    "implementation": "网页计算",
+    "metric": "outputRayleighMm",
+    "expected": 1.5915494309189533,
+    "actual": 1.5915494309189537,
+    "absolute_error": 4.440892098500626e-16,
+    "relative_error": 2.7902947984069054e-16,
+    "passed": true
+  },
+  {
+    "case": "F02",
+    "implementation": "网页计算",
+    "metric": "lensRadiusMm",
+    "expected": 1.0001266434602698,
+    "actual": 1.00012664346027,
+    "absolute_error": 2.220446049250313e-16,
+    "relative_error": 2.2201648798875546e-16,
+    "passed": true
+  },
+  {
+    "case": "F02",
+    "implementation": "网页计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.015915494309189534,
+    "actual": 0.015915494309189537,
+    "absolute_error": 3.469446951953614e-18,
+    "relative_error": 2.1799178112553949e-16,
+    "passed": true
+  },
+  {
+    "case": "F02",
+    "implementation": "后台计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.015915494309189534,
+    "actual": 0.015915494309189534,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F02",
+    "implementation": "后台计算",
+    "metric": "outputWaistMm",
+    "expected": 0.015915494309189534,
+    "actual": 0.015915494309189534,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F02",
+    "implementation": "后台计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 200.0,
+    "actual": 200.0,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F02",
+    "implementation": "后台计算",
+    "metric": "outputRayleighMm",
+    "expected": 1.5915494309189533,
+    "actual": 1.5915494309189533,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F02",
+    "implementation": "后台计算",
+    "metric": "lensRadiusMm",
+    "expected": 1.0001266434602698,
+    "actual": 1.0001266434602698,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F02",
+    "implementation": "后台计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.015915494309189534,
+    "actual": 0.015915494309189534,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F03",
+    "implementation": "网页计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.30239439187460115,
+    "actual": 0.3023943918746012,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.8357202621098062e-16,
+    "passed": true
+  },
+  {
+    "case": "F03",
+    "implementation": "网页计算",
+    "metric": "outputWaistMm",
+    "expected": 0.01995639959121905,
+    "actual": 0.019956399591219046,
+    "absolute_error": 3.469446951953614e-18,
+    "relative_error": 1.7385134708768783e-16,
+    "passed": true
+  },
+  {
+    "case": "F03",
+    "implementation": "网页计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 199.78223558055097,
+    "actual": 199.78223558055097,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F03",
+    "implementation": "网页计算",
+    "metric": "outputRayleighMm",
+    "expected": 3.292536959560744,
+    "actual": 3.2925369595607443,
+    "absolute_error": 4.440892098500626e-16,
+    "relative_error": 1.3487751703455697e-16,
+    "passed": true
+  },
+  {
+    "case": "F03",
+    "implementation": "网页计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.6051193873516526,
+    "actual": 0.6051193873516525,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.8347173265826523e-16,
+    "passed": true
+  },
+  {
+    "case": "F03",
+    "implementation": "网页计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.01995639959121905,
+    "actual": 0.019956399591219046,
+    "absolute_error": 3.469446951953614e-18,
+    "relative_error": 1.7385134708768783e-16,
+    "passed": true
+  },
+  {
+    "case": "F03",
+    "implementation": "后台计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.30239439187460115,
+    "actual": 0.30239439187460115,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F03",
+    "implementation": "后台计算",
+    "metric": "outputWaistMm",
+    "expected": 0.01995639959121905,
+    "actual": 0.019956399591219046,
+    "absolute_error": 3.469446951953614e-18,
+    "relative_error": 1.7385134708768783e-16,
+    "passed": true
+  },
+  {
+    "case": "F03",
+    "implementation": "后台计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 199.78223558055097,
+    "actual": 199.78223558055097,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F03",
+    "implementation": "后台计算",
+    "metric": "outputRayleighMm",
+    "expected": 3.292536959560744,
+    "actual": 3.292536959560744,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F03",
+    "implementation": "后台计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.6051193873516526,
+    "actual": 0.6051193873516525,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.8347173265826523e-16,
+    "passed": true
+  },
+  {
+    "case": "F03",
+    "implementation": "后台计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.01995639959121905,
+    "actual": 0.019956399591219046,
+    "absolute_error": 3.469446951953614e-18,
+    "relative_error": 1.7385134708768783e-16,
+    "passed": true
+  },
+  {
+    "case": "F04",
+    "implementation": "网页计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.5620026000529398,
+    "actual": 0.5620026000529398,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F04",
+    "implementation": "网页计算",
+    "metric": "outputWaistMm",
+    "expected": 0.26346187364156454,
+    "actual": 0.26346187364156454,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F04",
+    "implementation": "网页计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 126.46960284319069,
+    "actual": 126.4696028431907,
+    "absolute_error": 1.4210854715202004e-14,
+    "relative_error": 1.1236577324293494e-16,
+    "passed": true
+  },
+  {
+    "case": "F04",
+    "implementation": "网页计算",
+    "metric": "outputRayleighMm",
+    "expected": 198.24066213903683,
+    "actual": 198.24066213903683,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F04",
+    "implementation": "网页计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.2658000339574982,
+    "actual": 0.2658000339574982,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F04",
+    "implementation": "网页计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.26346187364156454,
+    "actual": 0.26346187364156454,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F04",
+    "implementation": "后台计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.5620026000529398,
+    "actual": 0.5620026000529397,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.975476669539563e-16,
+    "passed": true
+  },
+  {
+    "case": "F04",
+    "implementation": "后台计算",
+    "metric": "outputWaistMm",
+    "expected": 0.26346187364156454,
+    "actual": 0.26346187364156454,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F04",
+    "implementation": "后台计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 126.46960284319069,
+    "actual": 126.46960284319073,
+    "absolute_error": 4.263256414560601e-14,
+    "relative_error": 3.370973197288048e-16,
+    "passed": true
+  },
+  {
+    "case": "F04",
+    "implementation": "后台计算",
+    "metric": "outputRayleighMm",
+    "expected": 198.24066213903683,
+    "actual": 198.24066213903686,
+    "absolute_error": 2.842170943040401e-14,
+    "relative_error": 1.433697260881339e-16,
+    "passed": true
+  },
+  {
+    "case": "F04",
+    "implementation": "后台计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.2658000339574982,
+    "actual": 0.2658000339574981,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 2.0884553852289628e-16,
+    "passed": true
+  },
+  {
+    "case": "F04",
+    "implementation": "后台计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.26346187364156454,
+    "actual": 0.26346187364156454,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F05",
+    "implementation": "网页计算",
+    "metric": "observationRadiusMm",
+    "expected": 1.5579474606438297,
+    "actual": 1.55794746064383,
+    "absolute_error": 2.220446049250313e-16,
+    "relative_error": 1.4252380810920945e-16,
+    "passed": true
+  },
+  {
+    "case": "F05",
+    "implementation": "网页计算",
+    "metric": "outputWaistMm",
+    "expected": 0.011111051317406756,
+    "actual": 0.011111051317406754,
+    "absolute_error": 1.734723475976807e-18,
+    "relative_error": 1.5612595301932957e-16,
+    "passed": true
+  },
+  {
+    "case": "F05",
+    "implementation": "网页计算",
+    "metric": "outputWaistPositionMm",
+    "expected": -2.2198304804834863,
+    "actual": -2.219830480483484,
+    "absolute_error": 2.220446049250313e-15,
+    "relative_error": 1.000277304403304e-15,
+    "passed": true
+  },
+  {
+    "case": "F05",
+    "implementation": "网页计算",
+    "metric": "outputRayleighMm",
+    "expected": 0.7290352829150545,
+    "actual": 0.7290352829150544,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 1.5228659718442147e-16,
+    "passed": true
+  },
+  {
+    "case": "F05",
+    "implementation": "网页计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.33882931797109295,
+    "actual": 0.338829317971093,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.6383219599666914e-16,
+    "passed": true
+  },
+  {
+    "case": "F05",
+    "implementation": "网页计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.33882931797109295,
+    "actual": 0.338829317971093,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.6383219599666914e-16,
+    "passed": true
+  },
+  {
+    "case": "F05",
+    "implementation": "后台计算",
+    "metric": "observationRadiusMm",
+    "expected": 1.5579474606438297,
+    "actual": 1.55794746064383,
+    "absolute_error": 2.220446049250313e-16,
+    "relative_error": 1.4252380810920945e-16,
+    "passed": true
+  },
+  {
+    "case": "F05",
+    "implementation": "后台计算",
+    "metric": "outputWaistMm",
+    "expected": 0.011111051317406756,
+    "actual": 0.011111051317406754,
+    "absolute_error": 1.734723475976807e-18,
+    "relative_error": 1.5612595301932957e-16,
+    "passed": true
+  },
+  {
+    "case": "F05",
+    "implementation": "后台计算",
+    "metric": "outputWaistPositionMm",
+    "expected": -2.2198304804834863,
+    "actual": -2.219830480483484,
+    "absolute_error": 2.220446049250313e-15,
+    "relative_error": 1.000277304403304e-15,
+    "passed": true
+  },
+  {
+    "case": "F05",
+    "implementation": "后台计算",
+    "metric": "outputRayleighMm",
+    "expected": 0.7290352829150545,
+    "actual": 0.7290352829150543,
+    "absolute_error": 2.220446049250313e-16,
+    "relative_error": 3.0457319436884294e-16,
+    "passed": true
+  },
+  {
+    "case": "F05",
+    "implementation": "后台计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.33882931797109295,
+    "actual": 0.338829317971093,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.6383219599666914e-16,
+    "passed": true
+  },
+  {
+    "case": "F05",
+    "implementation": "后台计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.33882931797109295,
+    "actual": 0.338829317971093,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.6383219599666914e-16,
+    "passed": true
+  },
+  {
+    "case": "F06",
+    "implementation": "网页计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.14194918435171147,
+    "actual": 0.14194918435171147,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F06",
+    "implementation": "网页计算",
+    "metric": "outputWaistMm",
+    "expected": 0.08957482001797755,
+    "actual": 0.08957482001797755,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F06",
+    "implementation": "网页计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 380.2364838125307,
+    "actual": 380.2364838125307,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F06",
+    "implementation": "网页计算",
+    "metric": "outputRayleighMm",
+    "expected": 39.821539983463325,
+    "actual": 39.821539983463325,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F06",
+    "implementation": "网页计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.41520252288474685,
+    "actual": 0.41520252288474685,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F06",
+    "implementation": "网页计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.08957482001797755,
+    "actual": 0.08957482001797755,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F06",
+    "implementation": "后台计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.14194918435171147,
+    "actual": 0.1419491843517115,
+    "absolute_error": 2.7755575615628914e-17,
+    "relative_error": 1.9553177246061624e-16,
+    "passed": true
+  },
+  {
+    "case": "F06",
+    "implementation": "后台计算",
+    "metric": "outputWaistMm",
+    "expected": 0.08957482001797755,
+    "actual": 0.08957482001797754,
+    "absolute_error": 1.3877787807814457e-17,
+    "relative_error": 1.5492956396707472e-16,
+    "passed": true
+  },
+  {
+    "case": "F06",
+    "implementation": "后台计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 380.2364838125307,
+    "actual": 380.23648381253065,
+    "absolute_error": 5.684341886080802e-14,
+    "relative_error": 1.4949490982783682e-16,
+    "passed": true
+  },
+  {
+    "case": "F06",
+    "implementation": "后台计算",
+    "metric": "outputRayleighMm",
+    "expected": 39.821539983463325,
+    "actual": 39.82153998346331,
+    "absolute_error": 1.4210854715202004e-14,
+    "relative_error": 3.568635145979623e-16,
+    "passed": true
+  },
+  {
+    "case": "F06",
+    "implementation": "后台计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.41520252288474685,
+    "actual": 0.41520252288474685,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F06",
+    "implementation": "后台计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.08957482001797755,
+    "actual": 0.08957482001797754,
+    "absolute_error": 1.3877787807814457e-17,
+    "relative_error": 1.5492956396707472e-16,
+    "passed": true
+  },
+  {
+    "case": "F07",
+    "implementation": "网页计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.5102190486492131,
+    "actual": 0.5102190486492131,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F07",
+    "implementation": "网页计算",
+    "metric": "outputWaistMm",
+    "expected": 0.033561596667605005,
+    "actual": 0.033561596667605005,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F07",
+    "implementation": "网页计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 299.0988953832968,
+    "actual": 299.0988953832968,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F07",
+    "implementation": "网页计算",
+    "metric": "outputRayleighMm",
+    "expected": 6.651559313793721,
+    "actual": 6.651559313793721,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F07",
+    "implementation": "网页计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.5011457403462266,
+    "actual": 0.5011457403462266,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F07",
+    "implementation": "网页计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.033561596667605005,
+    "actual": 0.033561596667605005,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F07",
+    "implementation": "后台计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.5102190486492131,
+    "actual": 0.5102190486492132,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 2.1759732953217503e-16,
+    "passed": true
+  },
+  {
+    "case": "F07",
+    "implementation": "后台计算",
+    "metric": "outputWaistMm",
+    "expected": 0.033561596667605005,
+    "actual": 0.033561596667605005,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F07",
+    "implementation": "后台计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 299.0988953832968,
+    "actual": 299.0988953832968,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F07",
+    "implementation": "后台计算",
+    "metric": "outputRayleighMm",
+    "expected": 6.651559313793721,
+    "actual": 6.651559313793721,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F07",
+    "implementation": "后台计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.5011457403462266,
+    "actual": 0.5011457403462266,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F07",
+    "implementation": "后台计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.033561596667605005,
+    "actual": 0.033561596667605005,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F08",
+    "implementation": "网页计算",
+    "metric": "observationRadiusMm",
+    "expected": 3.2274639935810723,
+    "actual": 3.2274639935810723,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F08",
+    "implementation": "网页计算",
+    "metric": "outputWaistMm",
+    "expected": 0.23247046863344492,
+    "actual": 0.23247046863344495,
+    "absolute_error": 2.7755575615628914e-17,
+    "relative_error": 1.1939398487380942e-16,
+    "passed": true
+  },
+  {
+    "case": "F08",
+    "implementation": "网页计算",
+    "metric": "outputWaistPositionMm",
+    "expected": -209.57076956525086,
+    "actual": -209.570769565251,
+    "absolute_error": 1.4210854715202004e-13,
+    "relative_error": 6.780933593306955e-16,
+    "passed": true
+  },
+  {
+    "case": "F08",
+    "implementation": "网页计算",
+    "metric": "outputRayleighMm",
+    "expected": 159.56727443763066,
+    "actual": 159.5672744376307,
+    "absolute_error": 2.842170943040401e-14,
+    "relative_error": 1.7811740866397434e-16,
+    "passed": true
+  },
+  {
+    "case": "F08",
+    "implementation": "网页计算",
+    "metric": "lensRadiusMm",
+    "expected": 1.202139761957927,
+    "actual": 1.202139761957927,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F08",
+    "implementation": "网页计算",
+    "metric": "minimumForwardMm",
+    "expected": 1.202139761957927,
+    "actual": 1.202139761957927,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F08",
+    "implementation": "后台计算",
+    "metric": "observationRadiusMm",
+    "expected": 3.2274639935810723,
+    "actual": 3.227463993581072,
+    "absolute_error": 4.440892098500626e-16,
+    "relative_error": 1.375969525092418e-16,
+    "passed": true
+  },
+  {
+    "case": "F08",
+    "implementation": "后台计算",
+    "metric": "outputWaistMm",
+    "expected": 0.23247046863344492,
+    "actual": 0.23247046863344495,
+    "absolute_error": 2.7755575615628914e-17,
+    "relative_error": 1.1939398487380942e-16,
+    "passed": true
+  },
+  {
+    "case": "F08",
+    "implementation": "后台计算",
+    "metric": "outputWaistPositionMm",
+    "expected": -209.57076956525086,
+    "actual": -209.57076956525088,
+    "absolute_error": 2.842170943040401e-14,
+    "relative_error": 1.356186718661391e-16,
+    "passed": true
+  },
+  {
+    "case": "F08",
+    "implementation": "后台计算",
+    "metric": "outputRayleighMm",
+    "expected": 159.56727443763066,
+    "actual": 159.5672744376307,
+    "absolute_error": 2.842170943040401e-14,
+    "relative_error": 1.7811740866397434e-16,
+    "passed": true
+  },
+  {
+    "case": "F08",
+    "implementation": "后台计算",
+    "metric": "lensRadiusMm",
+    "expected": 1.202139761957927,
+    "actual": 1.2021397619579268,
+    "absolute_error": 2.220446049250313e-16,
+    "relative_error": 1.8470781181331768e-16,
+    "passed": true
+  },
+  {
+    "case": "F08",
+    "implementation": "后台计算",
+    "metric": "minimumForwardMm",
+    "expected": 1.202139761957927,
+    "actual": 1.2021397619579268,
+    "absolute_error": 2.220446049250313e-16,
+    "relative_error": 1.8470781181331768e-16,
+    "passed": true
+  },
+  {
+    "case": "F09",
+    "implementation": "网页计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.3205386623788768,
+    "actual": 0.3205386623788767,
+    "absolute_error": 1.1102230246251565e-16,
+    "relative_error": 3.4636165771256406e-16,
+    "passed": true
+  },
+  {
+    "case": "F09",
+    "implementation": "网页计算",
+    "metric": "outputWaistMm",
+    "expected": 0.05547353249190532,
+    "actual": 0.05547353249190532,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F09",
+    "implementation": "网页计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 303.4192364523672,
+    "actual": 303.41923645236716,
+    "absolute_error": 5.684341886080802e-14,
+    "relative_error": 1.87342831408554e-16,
+    "passed": true
+  },
+  {
+    "case": "F09",
+    "implementation": "网页计算",
+    "metric": "outputRayleighMm",
+    "expected": 18.17229945052422,
+    "actual": 18.17229945052422,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F09",
+    "implementation": "网页计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.3205386623788768,
+    "actual": 0.3205386623788768,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F09",
+    "implementation": "网页计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.05547353249190532,
+    "actual": 0.05547353249190532,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F09",
+    "implementation": "后台计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.3205386623788768,
+    "actual": 0.32053866237887685,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.7318082885628203e-16,
+    "passed": true
+  },
+  {
+    "case": "F09",
+    "implementation": "后台计算",
+    "metric": "outputWaistMm",
+    "expected": 0.05547353249190532,
+    "actual": 0.055473532491905314,
+    "absolute_error": 6.938893903907228e-18,
+    "relative_error": 1.2508476731529128e-16,
+    "passed": true
+  },
+  {
+    "case": "F09",
+    "implementation": "后台计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 303.4192364523672,
+    "actual": 303.41923645236716,
+    "absolute_error": 5.684341886080802e-14,
+    "relative_error": 1.87342831408554e-16,
+    "passed": true
+  },
+  {
+    "case": "F09",
+    "implementation": "后台计算",
+    "metric": "outputRayleighMm",
+    "expected": 18.17229945052422,
+    "actual": 18.172299450524218,
+    "absolute_error": 3.552713678800501e-15,
+    "relative_error": 1.9550160333165844e-16,
+    "passed": true
+  },
+  {
+    "case": "F09",
+    "implementation": "后台计算",
+    "metric": "lensRadiusMm",
+    "expected": 0.3205386623788768,
+    "actual": 0.32053866237887674,
+    "absolute_error": 5.551115123125783e-17,
+    "relative_error": 1.7318082885628203e-16,
+    "passed": true
+  },
+  {
+    "case": "F09",
+    "implementation": "后台计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.05547353249190532,
+    "actual": 0.055473532491905314,
+    "absolute_error": 6.938893903907228e-18,
+    "relative_error": 1.2508476731529128e-16,
+    "passed": true
+  },
+  {
+    "case": "F10",
+    "implementation": "网页计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.0003386817188995533,
+    "actual": 0.00033868171889955156,
+    "absolute_error": 1.734723475976807e-18,
+    "relative_error": 5.121987338476022e-15,
+    "passed": true
+  },
+  {
+    "case": "F10",
+    "implementation": "网页计算",
+    "metric": "outputWaistMm",
+    "expected": 0.0003386816559648543,
+    "actual": 0.0003386816559648543,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F10",
+    "implementation": "网页计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 110.00000041293895,
+    "actual": 110.00000041293895,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F10",
+    "implementation": "网页计算",
+    "metric": "outputRayleighMm",
+    "expected": 0.000677363186060334,
+    "actual": 0.000677363186060334,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F10",
+    "implementation": "网页计算",
+    "metric": "lensRadiusMm",
+    "expected": 5.000001147052935,
+    "actual": 5.000001147052934,
+    "absolute_error": 8.881784197001252e-16,
+    "relative_error": 1.7763564318852786e-16,
+    "passed": true
+  },
+  {
+    "case": "F10",
+    "implementation": "网页计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.0003386816559648543,
+    "actual": 0.0003386816559648543,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F10",
+    "implementation": "后台计算",
+    "metric": "observationRadiusMm",
+    "expected": 0.0003386817188995533,
+    "actual": 0.0003386817188995516,
+    "absolute_error": 1.6805133673525319e-18,
+    "relative_error": 4.961925234148646e-15,
+    "passed": true
+  },
+  {
+    "case": "F10",
+    "implementation": "后台计算",
+    "metric": "outputWaistMm",
+    "expected": 0.0003386816559648543,
+    "actual": 0.0003386816559648543,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F10",
+    "implementation": "后台计算",
+    "metric": "outputWaistPositionMm",
+    "expected": 110.00000041293895,
+    "actual": 110.00000041293895,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F10",
+    "implementation": "后台计算",
+    "metric": "outputRayleighMm",
+    "expected": 0.000677363186060334,
+    "actual": 0.000677363186060334,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F10",
+    "implementation": "后台计算",
+    "metric": "lensRadiusMm",
+    "expected": 5.000001147052935,
+    "actual": 5.000001147052935,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  },
+  {
+    "case": "F10",
+    "implementation": "后台计算",
+    "metric": "minimumForwardMm",
+    "expected": 0.0003386816559648543,
+    "actual": 0.0003386816559648543,
+    "absolute_error": 0.0,
+    "relative_error": 0.0,
+    "passed": true
+  }
+]

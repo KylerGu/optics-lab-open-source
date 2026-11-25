@@ -1,0 +1,7 @@
+{
+  "home": 200,
+  "health": 200,
+  "microscope_api": 200,
+  "camera_magnification": -10,
+  "python": "3.13.5"
+}

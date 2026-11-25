@@ -1,0 +1,28 @@
+{
+  "model": "deepseek-flash",
+  "repeats": 2,
+  "planned_runs": 40,
+  "completed_runs": 40,
+  "groups": {
+    "ordinary": {
+      "attempts": 20,
+      "responses": 12,
+      "complete": 12,
+      "correct": 12,
+      "errors": 8,
+      "median_seconds": 8.380916399999478,
+      "total_model_calls": 20,
+      "successful_tool_steps": 0
+    },
+    "platform": {
+      "attempts": 20,
+      "responses": 11,
+      "complete": 11,
+      "correct": 11,
+      "errors": 9,
+      "median_seconds": 5.955378099999507,
+      "total_model_calls": 32,
+      "successful_tool_steps": 15
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "date": "2026-10-08T06:57:49.909946-07:00",
+  "total_cases": 20,
+  "passed_cases": 20,
+  "numeric_checks": 220,
+  "passed_numeric_checks": 220,
+  "max_relative_error": 5.121987338476022e-15,
+  "max_absolute_error": 1.9073486328125e-06,
+  "absolute_tolerance": 1e-09,
+  "relative_tolerance": 1e-09,
+  "cases": [
+    {
+      "id": "G01",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "G02",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "G03",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "G04",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "G05",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "G06",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "G07",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "G08",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "G09",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "G10",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "F01",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "F02",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "F03",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "F04",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "F05",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "F06",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "F07",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "F08",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "F09",
+      "passed": true,
+      "expected_warning": false,
+      "warning_check": true
+    },
+    {
+      "id": "F10",
+      "passed": true,
+      "expected_warning": true,
+      "warning_check": true
+    }
+  ],
+  "scope": "理想高斯光束自由传播与单薄透镜聚焦；验证网页计算函数与后台请求校验及计算入口，不验证HTTP网络传输，不调用大模型，不操作浏览器，不验证真实实验或教学效果。"
+}

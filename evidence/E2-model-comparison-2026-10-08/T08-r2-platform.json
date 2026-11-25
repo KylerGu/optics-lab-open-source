@@ -1,0 +1,120 @@
+{
+  "task_id": "T08",
+  "repeat": 2,
+  "arm": "platform",
+  "started_at": "2026-10-08T07:22:11.319265-07:00",
+  "requestId": "evaluation-T08-2",
+  "inputSnapshot": {
+    "version": 1,
+    "sceneId": "radiometric-quantities-0",
+    "parameters": {
+      "intensityCd": 137.0,
+      "distanceM": 3.7
+    }
+  },
+  "state": {
+    "version": 1,
+    "sceneId": "radiometric-quantities-0",
+    "parameters": {
+      "intensityCd": 137.0,
+      "distanceM": 3.7
+    }
+  },
+  "changed": false,
+  "answer": "当前中心照度约 \\(10.00730\\ \\mathrm{lx}\\)；光强保持 137 cd 时，要在中心得到 80 lx，距离需缩短到约 \\(1.30863\\ \\mathrm{m}\\)（本次未应用该修改）。\n\n```json\n{\"illuminance_lx\": 10.0073046, \"target_distance_m\": 1.30862523}\n```",
+  "evidence": {
+    "input": {
+      "version": 1,
+      "sceneId": "radiometric-quantities-0",
+      "parameters": {
+        "intensityCd": 137.0,
+        "distanceM": 3.7
+      }
+    },
+    "modelVersion": "point-source-illuminance-1",
+    "scope": "理想点光源，接收面中心垂直于入射光；只计算中心照度，不计算整面照度分布。不含环境光、介质吸收、遮挡和反射。I 是沿接收方向的发光强度（cd），E 是照度（lx），不是辐照度（W/m²）。距离须远大于真实光源尺寸，近处有限光源不适用。",
+    "status": "垂直接收",
+    "metrics": [
+      {
+        "key": "illuminance",
+        "label": "照度",
+        "value": 10.007304601899195,
+        "unit": "lx",
+        "note": "接收面中心，入射角为零"
+      },
+      {
+        "key": "doubleDistanceIlluminance",
+        "label": "距离加倍后的照度",
+        "value": 2.5018261504747987,
+        "unit": "lx",
+        "note": "理论比较，不改变当前距离"
+      }
+    ],
+    "warnings": []
+  },
+  "scans": [],
+  "trace": [
+    {
+      "name": "calculate_scene",
+      "status": "ok"
+    },
+    {
+      "name": "solve_target",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "seconds": 4.160275499998534,
+  "model_calls": [
+    {
+      "seconds": 1.9854464999989432,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1518,
+        "completion_tokens": 185,
+        "total_tokens": 1703,
+        "prompt_tokens_details": {
+          "cached_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 100
+        },
+        "prompt_cache_hit_tokens": 0,
+        "prompt_cache_miss_tokens": 1518
+      }
+    },
+    {
+      "seconds": 1.2544540999988385,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 2306,
+        "completion_tokens": 87,
+        "total_tokens": 2393,
+        "prompt_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 1664,
+        "prompt_cache_miss_tokens": 642
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "illuminance_lx": {
+        "expected": 10.007304601899195,
+        "actual": 10.0073046,
+        "passed": true
+      },
+      "target_distance_m": {
+        "expected": 1.3086252328302401,
+        "actual": 1.30862523,
+        "passed": true
+      }
+    }
+  }
+}

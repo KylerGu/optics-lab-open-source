@@ -1,0 +1,57 @@
+{
+  "three_point_comparison": [
+    {
+      "screenZMm": 300,
+      "platformRadiusMm": 0.020142649597710272,
+      "independentRadiusMm": 0.020142649597710276,
+      "passed": true
+    },
+    {
+      "screenZMm": 350,
+      "platformRadiusMm": 0.5001014212969245,
+      "independentRadiusMm": 0.5001014212969245,
+      "passed": true
+    },
+    {
+      "screenZMm": 400,
+      "platformRadiusMm": 0.9999999999999999,
+      "independentRadiusMm": 0.9999999999999997,
+      "passed": true
+    }
+  ],
+  "independent_waist": {
+    "zMm": 300.04055617857205,
+    "rayleighMm": 2.013448050877029,
+    "radiusMm": 0.020138564639022496
+  },
+  "final_positions": [
+    {
+      "id": "laser",
+      "position": [
+        0,
+        60,
+        0
+      ]
+    },
+    {
+      "id": "lens",
+      "position": [
+        0,
+        60,
+        200
+      ]
+    },
+    {
+      "id": "screen",
+      "position": [
+        0,
+        60,
+        400
+      ]
+    }
+  ],
+  "only_screen_changed": true,
+  "screen_final_z": 400,
+  "frontend_tests": 58,
+  "backend_tests": 64
+}

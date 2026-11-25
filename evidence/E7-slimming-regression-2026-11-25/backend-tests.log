@@ -1,0 +1,1102 @@
+python.exe : test_chat_history_cannot_inject_system_role 
+(test_agent.AgentConfigurationTests.test_chat_history_cannot_inject_system_role) ... ok
+At line:1 char:740
++ ... STEXITCODE; & $py -m unittest discover -s backend/tests -v > "$ev\bac ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_chat_histo...em_role) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_custom_provider_model_and_endpoint_are_configurable 
+(test_agent.AgentConfigurationTests.test_custom_provider_model_and_endpoint_are_configurable) ... ok
+test_dotenv_is_private_and_environment_takes_precedence 
+(test_agent.AgentConfigurationTests.test_dotenv_is_private_and_environment_takes_precedence) ... ok
+test_incomplete_or_malformed_custom_configuration_is_not_connected 
+(test_agent.AgentConfigurationTests.test_incomplete_or_malformed_custom_configuration_is_not_connected) ... ok
+test_missing_key_makes_no_provider_request 
+(test_agent.AgentConfigurationTests.test_missing_key_makes_no_provider_request) ... ok
+test_status_and_missing_configuration_endpoint 
+(test_agent.AgentConfigurationTests.test_status_and_missing_configuration_endpoint) ... ok
+test_edit_is_verified_even_when_model_forgets_calculation 
+(test_agent.AgentLoopTests.test_edit_is_verified_even_when_model_forgets_calculation) ... ok
+test_failed_physical_plan_is_not_returned_as_applied 
+(test_agent.AgentLoopTests.test_failed_physical_plan_is_not_returned_as_applied) ... ok
+test_model_truncation_and_malformed_response_are_not_success 
+(test_agent.AgentLoopTests.test_model_truncation_and_malformed_response_are_not_success) ... ok
+test_read_only_reply_has_actual_current_calculation 
+(test_agent.AgentLoopTests.test_read_only_reply_has_actual_current_calculation) ... ok
+test_real_tools_complete_multi_round_edit_simulation_and_scan 
+(test_agent.AgentLoopTests.test_real_tools_complete_multi_round_edit_simulation_and_scan) ... ok
+test_tool_error_is_returned_to_model_for_correction 
+(test_agent.AgentLoopTests.test_tool_error_is_returned_to_model_for_correction) ... ok
+test_tool_loop_is_bounded (test_agent.AgentLoopTests.test_tool_loop_is_bounded) ... ok
+test_two_lens_reference_distinguishes_equal_focal_sum_and_absolute_position 
+(test_agent.AgentLoopTests.test_two_lens_reference_distinguishes_equal_focal_sum_and_absolute_position) ... ok
+test_upstream_error_body_and_credential_are_not_exposed 
+(test_agent.AgentLoopTests.test_upstream_error_body_and_credential_are_not_exposed) ... ok
+test_invalid_edits_are_atomic (test_agent.AgentToolTests.test_invalid_edits_are_atomic) ... ok
+test_parameter_scan_runs_physics_and_preserves_original 
+(test_agent.AgentToolTests.test_parameter_scan_runs_physics_and_preserves_original) ... ok
+test_scan_bounds_and_invalid_points_are_reported 
+(test_agent.AgentToolTests.test_scan_bounds_and_invalid_points_are_reported) ... ok
+test_tools_cannot_execute_arbitrary_commands_or_unknown_fields 
+(test_agent.AgentToolTests.test_tools_cannot_execute_arbitrary_commands_or_unknown_fields) ... ok
+test_api_rejects_impossible_coupled_parameters_and_preserves_old_documents (test_amplitude_grating.AmplitudeGratingTest
+s.test_api_rejects_impossible_coupled_parameters_and_preserves_old_documents) ... ok
+test_builder_assistant_catalog_and_comparison_keep_grating_scope 
+(test_amplitude_grating.AmplitudeGratingTests.test_builder_assistant_catalog_and_comparison_keep_grating_scope) ... ok
+test_direct_profile_coordinates_stay_on_screen_and_do_not_depend_on_ray_count (test_amplitude_grating.AmplitudeGratingT
+ests.test_direct_profile_coordinates_stay_on_screen_and_do_not_depend_on_ray_count) ... ok
+test_far_field_limit_has_single_slit_envelope_times_finite_array 
+(test_amplitude_grating.AmplitudeGratingTests.test_far_field_limit_has_single_slit_envelope_times_finite_array) ... ok
+test_fresnel_field_matches_independent_complex_quadrature 
+(test_amplitude_grating.AmplitudeGratingTests.test_fresnel_field_matches_independent_complex_quadrature) ... ok
+test_fully_open_mask_has_only_zero_order_and_subwavelength_mask_excludes_evanescent_orders (test_amplitude_grating.Ampl
+itudeGratingTests.test_fully_open_mask_has_only_zero_order_and_subwavelength_mask_excludes_evanescent_orders) ... ok
+test_incomplete_edge_periods_are_opaque_without_changing_other_rays 
+(test_amplitude_grating.AmplitudeGratingTests.test_incomplete_edge_periods_are_opaque_without_changing_other_rays) ... 
+ok
+test_intervening_lens_does_not_claim_full_wave_grating_image 
+(test_amplitude_grating.AmplitudeGratingTests.test_intervening_lens_does_not_claim_full_wave_grating_image) ... ok
+test_normal_incidence_orders_satisfy_grating_equation_and_missing_even_orders (test_amplitude_grating.AmplitudeGratingT
+ests.test_normal_incidence_orders_satisfy_grating_equation_and_missing_even_orders) ... ok
+test_oblique_reverse_incidence_and_roll_preserve_tangential_components 
+(test_amplitude_grating.AmplitudeGratingTests.test_oblique_reverse_incidence_and_roll_preserve_tangential_components) 
+... ok
+test_opaque_mount_blocks_outside_clear_rectangle_but_has_finite_extent 
+(test_amplitude_grating.AmplitudeGratingTests.test_opaque_mount_blocks_outside_clear_rectangle_but_has_finite_extent) 
+... ok
+test_open_strips_telescope_to_one_finite_aperture_and_nearfield_can_exceed_one (test_amplitude_grating.AmplitudeGrating
+Tests.test_open_strips_telescope_to_one_finite_aperture_and_nearfield_can_exceed_one) ... ok
+test_paraxial_section_limits_aperture_to_observation_angle_and_rejects_wide_near_screen (test_amplitude_grating.Amplitu
+deGratingTests.test_paraxial_section_limits_aperture_to_observation_angle_and_rejects_wide_near_screen) ... ok
+test_profile_rejects_unsupported_beams_incidence_and_resolution 
+(test_amplitude_grating.AmplitudeGratingTests.test_profile_rejects_unsupported_beams_incidence_and_resolution) ... ok
+test_trace_and_api_expose_real_orders_profile_and_bounded_power 
+(test_amplitude_grating.AmplitudeGratingTests.test_trace_and_api_expose_real_orders_profile_and_bounded_power) ... ok
+test_key_in_json_body_is_not_echoed (test_byok.ByokHttpTests.test_key_in_json_body_is_not_echoed) ... ok
+test_rejected_address_is_not_called_and_does_not_echo_the_key 
+(test_byok.ByokHttpTests.test_rejected_address_is_not_called_and_does_not_echo_the_key) ... ok
+test_research_debug_file_omits_browser_and_server_keys 
+(test_byok.ByokHttpTests.test_research_debug_file_omits_browser_and_server_keys) ... INFO optics.assistant 
+assistant_turn route=research elapsed_s=0.033 timed_out=False cancelled=False reason=ok
+ok
+test_user_key_reaches_the_provider_but_not_the_response_or_logs 
+(test_byok.ByokHttpTests.test_user_key_reaches_the_provider_but_not_the_response_or_logs) ... INFO optics.assistant 
+assistant_turn route=agent elapsed_s=0.056 timed_out=False cancelled=False reason=ok
+ok
+test_non_deepseek_addresses_and_unknown_models_are_rejected 
+(test_byok.ByokSettingsTests.test_non_deepseek_addresses_and_unknown_models_are_rejected) ... ok
+test_open_cloud_providers_and_local_dev_endpoints 
+(test_byok.ByokSettingsTests.test_open_cloud_providers_and_local_dev_endpoints) ... ok
+test_server_key_is_ignored_unless_the_switch_is_explicit 
+(test_byok.ByokSettingsTests.test_server_key_is_ignored_unless_the_switch_is_explicit) ... ok
+test_user_key_wins_over_an_enabled_server_key 
+(test_byok.ByokSettingsTests.test_user_key_wins_over_an_enabled_server_key) ... ok
+test_api_identity_and_validation 
+(test_circular_diffraction_scene.CircularDiffractionTests.test_api_identity_and_validation) ... ok
+test_assistant_target_read_only_and_comparison 
+(test_circular_diffraction_scene.CircularDiffractionTests.test_assistant_target_read_only_and_comparison) ... ok
+test_existing_builder_geometric_focus 
+(test_circular_diffraction_scene.CircularDiffractionTests.test_existing_builder_geometric_focus) ... ok
+test_formula_units_inverse_and_limits 
+(test_circular_diffraction_scene.CircularDiffractionTests.test_formula_units_inverse_and_limits) ... ok
+test_independent_disk_area_integration 
+(test_circular_diffraction_scene.CircularDiffractionTests.test_independent_disk_area_integration) ... ok
+test_parameter_corners_and_targets 
+(test_circular_diffraction_scene.CircularDiffractionTests.test_parameter_corners_and_targets) ... ok
+test_builder_comparison_is_reused_at_matching_parameters 
+(test_direct_research_edit.DirectResearchEditTests.test_builder_comparison_is_reused_at_matching_parameters) ... ok
+test_cache_refreshes_when_parameters_change 
+(test_direct_research_edit.DirectResearchEditTests.test_cache_refreshes_when_parameters_change) ... ok
+test_comparison_supplies_real_adjustment_button_without_model_call 
+(test_direct_research_edit.DirectResearchEditTests.test_comparison_supplies_real_adjustment_button_without_model_call) 
+... ok
+test_complex_handoff_keeps_original_user_words 
+(test_direct_research_edit.DirectResearchEditTests.test_complex_handoff_keeps_original_user_words) ... ok
+test_direct_edits_keep_other_parameters_and_reuse_real_calculation 
+(test_direct_research_edit.DirectResearchEditTests.test_direct_edits_keep_other_parameters_and_reuse_real_calculation) 
+... ok
+test_handoff_reuses_only_matching_evidence 
+(test_direct_research_edit.DirectResearchEditTests.test_handoff_reuses_only_matching_evidence) ... ok
+test_invalid_changes_and_cancellation_do_not_replace_original 
+(test_direct_research_edit.DirectResearchEditTests.test_invalid_changes_and_cancellation_do_not_replace_original) ... 
+ok
+test_model_direct_path_has_two_calls_and_incomplete_turn_does_not_apply (test_direct_research_edit.DirectResearchEditTe
+sts.test_model_direct_path_has_two_calls_and_incomplete_turn_does_not_apply) ... ok
+test_new_build_can_be_corrected_in_same_turn_with_history 
+(test_direct_research_edit.DirectResearchEditTests.test_new_build_can_be_corrected_in_same_turn_with_history) ... ok
+test_ai_targets_and_readonly_compare (test_fiber_coupling_scene.CouplingTests.test_ai_targets_and_readonly_compare) 
+... ok
+test_api_and_formula_units (test_fiber_coupling_scene.CouplingTests.test_api_and_formula_units) ... ok
+test_reference_factors_and_units (test_fiber_coupling_scene.CouplingTests.test_reference_factors_and_units) ... ok
+test_ai_comparisons_are_readonly_and_targets_modify_only_requested_field 
+(test_fiber_modes_scene.FiberModesTests.test_ai_comparisons_are_readonly_and_targets_modify_only_requested_field) ... 
+ok
+test_api_units_invalid_parameters_and_formula_inverses 
+(test_fiber_modes_scene.FiberModesTests.test_api_units_invalid_parameters_and_formula_inverses) ... ok
+test_reference_values_and_physical_boundaries 
+(test_fiber_modes_scene.FiberModesTests.test_reference_values_and_physical_boundaries) ... ok
+test_api_state_and_full_curves (test_film_interference_scene.FilmTests.test_api_state_and_full_curves) ... ok
+test_applied_feedback_uses_measured_values_and_correct_phase_signs 
+(test_film_interference_scene.FilmTests.test_applied_feedback_uses_measured_values_and_correct_phase_signs) ... ok
+test_assistant_identity_and_readonly (test_film_interference_scene.FilmTests.test_assistant_identity_and_readonly) ... 
+ok
+test_complex_multiple_bounce_reference_and_energy 
+(test_film_interference_scene.FilmTests.test_complex_multiple_bounce_reference_and_energy) ... ok
+test_formulas_units_and_no_imaginary_ring 
+(test_film_interference_scene.FilmTests.test_formulas_units_and_no_imaginary_ring) ... ok
+test_newton_contact_order_and_center_lift 
+(test_film_interference_scene.FilmTests.test_newton_contact_order_and_center_lift) ... ok
+test_quarter_wave_cancellation_and_interface_phase 
+(test_film_interference_scene.FilmTests.test_quarter_wave_cancellation_and_interface_phase) ... ok
+test_targets_keep_other_settings_and_cover_boundaries 
+(test_film_interference_scene.FilmTests.test_targets_keep_other_settings_and_cover_boundaries) ... ok
+test_existing_gaussian_builder_matches_equal_size_output 
+(test_four_f_scene.FourFTests.test_existing_gaussian_builder_matches_equal_size_output) ... ok
+test_formula_inverse_api_and_assistant (test_four_f_scene.FourFTests.test_formula_inverse_api_and_assistant) ... ok
+test_independent_power_integral_and_no_stripe_invariance 
+(test_four_f_scene.FourFTests.test_independent_power_integral_and_no_stripe_invariance) ... ok
+test_independent_spatial_convolution (test_four_f_scene.FourFTests.test_independent_spatial_convolution) ... ok
+test_power_complement_all_pass_and_common_intensity_scale 
+(test_four_f_scene.FourFTests.test_power_complement_all_pass_and_common_intensity_scale) ... ok
+test_api_identity_and_validation (test_fourier_lens_scene.FourierLensTests.test_api_identity_and_validation) ... ok
+test_assistant_targets_comparison_and_read_only 
+(test_fourier_lens_scene.FourierLensTests.test_assistant_targets_comparison_and_read_only) ... ok
+test_gaussian_builder_copy_matches_focal_spectrum_radius 
+(test_fourier_lens_scene.FourierLensTests.test_gaussian_builder_copy_matches_focal_spectrum_radius) ... ok
+test_independent_input_field_quadrature 
+(test_fourier_lens_scene.FourierLensTests.test_independent_input_field_quadrature) ... ok
+test_units_inverse_formula_and_unmodulated_limit 
+(test_fourier_lens_scene.FourierLensTests.test_units_inverse_formula_and_unmodulated_limit) ... ok
+test_comparison_uses_real_free_propagation_and_preserves_scene 
+(test_gaussian_agent.GaussianAgentTests.test_comparison_uses_real_free_propagation_and_preserves_scene) ... ok
+test_definition_question_does_not_run_physics_or_add_evidence 
+(test_gaussian_agent.GaussianAgentTests.test_definition_question_does_not_run_physics_or_add_evidence) ... ok
+test_invalid_scene_requests_never_reach_provider 
+(test_gaussian_agent.GaussianAgentTests.test_invalid_scene_requests_never_reach_provider) ... ok
+test_old_tools_and_non_scene_fields_are_rejected_without_mutation 
+(test_gaussian_agent.GaussianAgentTests.test_old_tools_and_non_scene_fields_are_rejected_without_mutation) ... ok
+test_out_of_scene_provider_call_is_returned_as_error 
+(test_gaussian_agent.GaussianAgentTests.test_out_of_scene_provider_call_is_returned_as_error) ... ok
+test_position_comparison_marks_invalid_planes_and_preserves_original 
+(test_gaussian_agent.GaussianAgentTests.test_position_comparison_marks_invalid_planes_and_preserves_original) ... ok
+test_requested_parameter_edit_is_verified_before_returning 
+(test_gaussian_agent.GaussianAgentTests.test_requested_parameter_edit_is_verified_before_returning) ... ok
+test_scene_context_contains_current_readings_and_only_scene_tools 
+(test_gaussian_agent.GaussianAgentTests.test_scene_context_contains_current_readings_and_only_scene_tools) ... ok
+test_exact_waist_wins_over_previous_target_context 
+(test_gaussian_commands.GaussianCommandTests.test_exact_waist_wins_over_previous_target_context) ... ok
+test_explicit_target_applies_every_time_without_provider_decision 
+(test_gaussian_commands.GaussianCommandTests.test_explicit_target_applies_every_time_without_provider_decision) ... ok
+test_followup_edit_intent_overrides_model_false_flag 
+(test_gaussian_commands.GaussianCommandTests.test_followup_edit_intent_overrides_model_false_flag) ... ok
+test_impossible_target_and_invalid_waist_never_apply 
+(test_gaussian_commands.GaussianCommandTests.test_impossible_target_and_invalid_waist_never_apply) ... ok
+test_missing_definition_units_and_compound_edits_stay_with_the_assistant 
+(test_gaussian_commands.GaussianCommandTests.test_missing_definition_units_and_compound_edits_stay_with_the_assistant) 
+... ok
+test_model_apply_flag_cannot_override_readonly_question_or_clear_edit_request (test_gaussian_commands.GaussianCommandTe
+sts.test_model_apply_flag_cannot_override_readonly_question_or_clear_edit_request) ... ok
+test_queries_previews_and_quoted_commands_are_not_edits 
+(test_gaussian_commands.GaussianCommandTests.test_queries_previews_and_quoted_commands_are_not_edits) ... ok
+test_reported_target_and_exact_waist_command_are_different_operations 
+(test_gaussian_commands.GaussianCommandTests.test_reported_target_and_exact_waist_command_are_different_operations) 
+... ok
+test_units_diameter_and_branch_selection 
+(test_gaussian_commands.GaussianCommandTests.test_units_diameter_and_branch_selection) ... ok
+test_agent_collimation_has_real_evidence 
+(test_gaussian_expander_scene.GaussianExpanderSceneTests.test_agent_collimation_has_real_evidence) ... ok
+test_comparison_and_solver_preview_are_readonly 
+(test_gaussian_expander_scene.GaussianExpanderSceneTests.test_comparison_and_solver_preview_are_readonly) ... ok
+test_defaults_and_collimation (test_gaussian_expander_scene.GaussianExpanderSceneTests.test_defaults_and_collimation) 
+... ok
+test_invalid_order_or_unsolvable_collimation_preserves_state 
+(test_gaussian_expander_scene.GaussianExpanderSceneTests.test_invalid_order_or_unsolvable_collimation_preserves_state) 
+... ok
+test_negated_question_cannot_change_scene 
+(test_gaussian_expander_scene.GaussianExpanderSceneTests.test_negated_question_cannot_change_scene) ... ok
+test_agent_changes_only_requested_parameter_with_calculation_evidence (test_gaussian_focus_scene.GaussianFocusAssistant
+Tests.test_agent_changes_only_requested_parameter_with_calculation_evidence) ... ok
+test_comparison_preserves_scene_and_changes_real_results 
+(test_gaussian_focus_scene.GaussianFocusAssistantTests.test_comparison_preserves_scene_and_changes_real_results) ... ok
+test_default_and_virtual_readings 
+(test_gaussian_focus_scene.GaussianFocusAssistantTests.test_default_and_virtual_readings) ... ok
+test_invalid_edit_leaves_scene_unchanged 
+(test_gaussian_focus_scene.GaussianFocusAssistantTests.test_invalid_edit_leaves_scene_unchanged) ... ok
+test_questions_and_negations_cannot_apply_parameters 
+(test_gaussian_focus_scene.GaussianFocusAssistantTests.test_questions_and_negations_cannot_apply_parameters) ... ok
+test_explicit_spot_command_changes_only_the_waist 
+(test_gaussian_propagation_scene.GaussianPropagationSceneTests.test_explicit_spot_command_changes_only_the_waist) ... 
+ok
+test_observation_must_stay_to_the_right_of_the_waist 
+(test_gaussian_propagation_scene.GaussianPropagationSceneTests.test_observation_must_stay_to_the_right_of_the_waist) 
+... ok
+test_readings_match_the_free_space_formula 
+(test_gaussian_propagation_scene.GaussianPropagationSceneTests.test_readings_match_the_free_space_formula) ... ok
+test_agent_returns_verified_answer_for_readonly_unreachable_and_applied_target (test_gaussian_target.GaussianTargetAgen
+tTests.test_agent_returns_verified_answer_for_readonly_unreachable_and_applied_target) ... ok
+test_apply_both_branches_verifies_target_and_rejects_changes_to_fixed_parameters (test_gaussian_target.GaussianTargetAg
+entTests.test_apply_both_branches_verifies_target_and_rejects_changes_to_fixed_parameters) ... ok
+test_combined_operation_applies_closest_or_requested_branch_and_keeps_impossible_goal_unchanged (test_gaussian_target.G
+aussianTargetAgentTests.test_combined_operation_applies_closest_or_requested_branch_and_keeps_impossible_goal_unchanged
+) ... ok
+test_failed_target_cannot_return_an_earlier_unverified_edit 
+(test_gaussian_target.GaussianTargetAgentTests.test_failed_target_cannot_return_an_earlier_unverified_edit) ... ok
+test_read_only_solve_including_failure_never_changes_experiment 
+(test_gaussian_target.GaussianTargetAgentTests.test_read_only_solve_including_failure_never_changes_experiment) ... ok
+test_target_tools_are_scene_only_and_cannot_use_stale_or_prior_edited_conditions (test_gaussian_target.GaussianTargetAg
+entTests.test_target_tools_are_scene_only_and_cannot_use_stale_or_prior_edited_conditions) ... ok
+test_bad_targets_are_rejected (test_gaussian_target.GaussianTargetPhysicsTests.test_bad_targets_are_rejected) ... ok
+test_both_roots_reproduce_target_and_preserve_every_fixed_parameter 
+(test_gaussian_target.GaussianTargetPhysicsTests.test_both_roots_reproduce_target_and_preserve_every_fixed_parameter) 
+... ok
+test_boundaries_large_targets_and_small_root_are_stable 
+(test_gaussian_target.GaussianTargetPhysicsTests.test_boundaries_large_targets_and_small_root_are_stable) ... ok
+test_minimum_is_one_double_root_and_below_it_is_impossible 
+(test_gaussian_target.GaussianTargetPhysicsTests.test_minimum_is_one_double_root_and_below_it_is_impossible) ... ok
+test_recommendation_tracks_current_waist_not_smallest_waist 
+(test_gaussian_target.GaussianTargetPhysicsTests.test_recommendation_tracks_current_waist_not_smallest_waist) ... ok
+test_recover_known_solutions_for_different_wavelengths_and_distances 
+(test_gaussian_target.GaussianTargetPhysicsTests.test_recover_known_solutions_for_different_wavelengths_and_distances) 
+... ok
+test_applicability_and_out_of_range_promises_are_checked 
+(test_gaussian_verification.GaussianVerificationTests.test_applicability_and_out_of_range_promises_are_checked) ... ok
+test_concept_answer_has_no_check_or_extra_request 
+(test_gaussian_verification.GaussianVerificationTests.test_concept_answer_has_no_check_or_extra_request) ... ok
+test_conflict_gets_one_tool_free_rewrite 
+(test_gaussian_verification.GaussianVerificationTests.test_conflict_gets_one_tool_free_rewrite) ... ok
+test_correct_answer_costs_no_extra_model_request_or_simulation 
+(test_gaussian_verification.GaussianVerificationTests.test_correct_answer_costs_no_extra_model_request_or_simulation) 
+... ok
+test_correct_rounding_units_and_region_mapping_pass 
+(test_gaussian_verification.GaussianVerificationTests.test_correct_rounding_units_and_region_mapping_pass) ... ok
+test_edit_explanation_checked_without_reapplying_edit 
+(test_gaussian_verification.GaussianVerificationTests.test_edit_explanation_checked_without_reapplying_edit) ... ok
+test_monotonic_claim_does_not_pass_a_u_shaped_comparison 
+(test_gaussian_verification.GaussianVerificationTests.test_monotonic_claim_does_not_pass_a_u_shaped_comparison) ... ok
+test_numbers_are_checked_against_corresponding_case 
+(test_gaussian_verification.GaussianVerificationTests.test_numbers_are_checked_against_corresponding_case) ... ok
+test_quotes_conditions_questions_and_partial_trends_are_not_claims (test_gaussian_verification.GaussianVerificationTest
+s.test_quotes_conditions_questions_and_partial_trends_are_not_claims) ... ok
+test_screenshot_conflict_is_detected_from_real_rows 
+(test_gaussian_verification.GaussianVerificationTests.test_screenshot_conflict_is_detected_from_real_rows) ... ok
+test_second_conflict_or_provider_failure_returns_existing_facts 
+(test_gaussian_verification.GaussianVerificationTests.test_second_conflict_or_provider_failure_returns_existing_facts) 
+... ok
+test_each_imaging_scene_recalculates_recent_change 
+(test_geometrical_interaction.GeometricalInteractionTests.test_each_imaging_scene_recalculates_recent_change) ... ok
+test_api_invalid_parameters_and_read_only_comparison 
+(test_illumination_scene.IlluminationTests.test_api_invalid_parameters_and_read_only_comparison) ... ok
+test_area_zero_light_and_direction_changes_real_distribution 
+(test_illumination_scene.IlluminationTests.test_area_zero_light_and_direction_changes_real_distribution) ... ok
+test_direction_target_maximizes_observed_reading_and_preserves_other_parameters (test_illumination_scene.IlluminationTe
+sts.test_direction_target_maximizes_observed_reading_and_preserves_other_parameters) ... ok
+test_illuminance_target_limits_and_formula_agree_with_geometry 
+(test_illumination_scene.IlluminationTests.test_illuminance_target_limits_and_formula_agree_with_geometry) ... ok
+test_known_axis_and_half_power_angle_with_receiver_cosine 
+(test_illumination_scene.IlluminationTests.test_known_axis_and_half_power_angle_with_receiver_cosine) ... ok
+test_symmetry_spatial_scaling_and_back_hemisphere 
+(test_illumination_scene.IlluminationTests.test_symmetry_spatial_scaling_and_back_hemisphere) ... ok
+test_imaging_checks_use_image_not_laser_power_and_react_to_geometry 
+(test_imaging_builder.ImagingBuilderTests.test_imaging_checks_use_image_not_laser_power_and_react_to_geometry) ... ok
+test_real_calculation_finishes_delegated_imaging_in_one_model_round 
+(test_imaging_builder.ImagingBuilderTests.test_real_calculation_finishes_delegated_imaging_in_one_model_round) ... ok
+test_unsupported_lens_and_ambiguous_objects_cannot_pass 
+(test_imaging_builder.ImagingBuilderTests.test_unsupported_lens_and_ambiguous_objects_cannot_pass) ... ok
+test_agent_authorization_and_negative_instruction 
+(test_laser_gain_scene.LaserGainSceneTests.test_agent_authorization_and_negative_instruction) ... ok
+test_comparison_preview_denied_mutations_and_invalid_ranges 
+(test_laser_gain_scene.LaserGainSceneTests.test_comparison_preview_denied_mutations_and_invalid_ranges) ... ok
+test_known_threshold_saturation_and_limits 
+(test_laser_gain_scene.LaserGainSceneTests.test_known_threshold_saturation_and_limits) ... ok
+test_target_changes_gain_only_and_has_verifiable_balance 
+(test_laser_gain_scene.LaserGainSceneTests.test_target_changes_gain_only_and_has_verifiable_balance) ... ok
+test_agent_catalog_shares_all_thirty_valid_teaching_specifications 
+(test_lens_apertures.LensApertureTests.test_agent_catalog_shares_all_thirty_valid_teaching_specifications) ... ok
+test_agent_modification_and_scan_are_atomic_and_resize_uses_explicit_opening 
+(test_lens_apertures.LensApertureTests.test_agent_modification_and_scan_are_atomic_and_resize_uses_explicit_opening) 
+... ok
+test_legacy_defaults_and_api_reject_oversized_apertures 
+(test_lens_apertures.LensApertureTests.test_legacy_defaults_and_api_reject_oversized_apertures) ... ok
+test_real_surface_clipping_blocks_entrance_and_exit_without_changing_outer_shape (test_lens_apertures.LensApertureTests
+.test_real_surface_clipping_blocks_entrance_and_exit_without_changing_outer_shape) ... ok
+test_sampling_power_matches_aperture_area_and_rotated_rectangular_bounds 
+(test_lens_apertures.LensApertureTests.test_sampling_power_matches_aperture_area_and_rotated_rectangular_bounds) ... ok
+test_agent_errors_are_recorded_and_storage_failure_is_nonfatal 
+(test_local_debug.LocalDebugTests.test_agent_errors_are_recorded_and_storage_failure_is_nonfatal) ... INFO 
+optics.assistant assistant_turn route=research elapsed_s=0.035 timed_out=False cancelled=False reason=error
+ok
+test_failed_builder_keeps_its_actual_candidate_for_diagnosis 
+(test_local_debug.LocalDebugTests.test_failed_builder_keeps_its_actual_candidate_for_diagnosis) ... ok
+test_only_twenty_recent_run_files_are_retained 
+(test_local_debug.LocalDebugTests.test_only_twenty_recent_run_files_are_retained) ... ok
+test_research_request_tool_and_reply_are_saved_without_secrets_or_reasoning 
+(test_local_debug.LocalDebugTests.test_research_request_tool_and_reply_are_saved_without_secrets_or_reasoning) ... 
+INFO optics.assistant assistant_turn route=research elapsed_s=0.039 timed_out=False cancelled=False reason=ok
+ok
+test_snapshots_keep_previous_and_current_and_reject_other_paths 
+(test_local_debug.LocalDebugTests.test_snapshots_keep_previous_and_current_and_reject_other_paths) ... ok
+test_ai_preserves_source_and_comparison_is_readonly 
+(test_malus_scene.MalusTests.test_ai_preserves_source_and_comparison_is_readonly) ... ok
+test_api_formula_roundtrips_and_degenerate_cases 
+(test_malus_scene.MalusTests.test_api_formula_roundtrips_and_degenerate_cases) ... ok
+test_projection_boundaries_and_curve (test_malus_scene.MalusTests.test_projection_boundaries_and_curve) ... ok
+test_api_identity_and_curve (test_michelson_scene.MichelsonTests.test_api_identity_and_curve) ... ok
+test_assistant_only_mirror_and_read_only_comparison 
+(test_michelson_scene.MichelsonTests.test_assistant_only_mirror_and_read_only_comparison) ... ok
+test_both_mirrors_change_difference_and_targets_keep_first_mirror 
+(test_michelson_scene.MichelsonTests.test_both_mirrors_change_difference_and_targets_keep_first_mirror) ... ok
+test_equal_arms_and_time_average (test_michelson_scene.MichelsonTests.test_equal_arms_and_time_average) ... ok
+test_exact_target_corners (test_michelson_scene.MichelsonTests.test_exact_target_corners) ... ok
+test_formula_units_and_degenerate_inverse 
+(test_michelson_scene.MichelsonTests.test_formula_units_and_degenerate_inverse) ... ok
+test_half_and_quarter_wave_steps (test_michelson_scene.MichelsonTests.test_half_and_quarter_wave_steps) ... ok
+test_aperture_clips_rays_and_marks_gaussian_as_reference 
+(test_optics.AnalyticOpticsTests.test_aperture_clips_rays_and_marks_gaussian_as_reference) ... ok
+test_free_space_matches_closed_form_and_nm_conversion 
+(test_optics.AnalyticOpticsTests.test_free_space_matches_closed_form_and_nm_conversion) ... ok
+test_galilean_two_times_expander_matches_hand_matrix 
+(test_optics.AnalyticOpticsTests.test_galilean_two_times_expander_matches_hand_matrix) ... ok
+test_gaussian_focus_is_finite_and_exact_minimum_is_sampled 
+(test_optics.AnalyticOpticsTests.test_gaussian_focus_is_finite_and_exact_minimum_is_sampled) ... ok
+test_invalid_geometry_is_not_silently_ignored 
+(test_optics.AnalyticOpticsTests.test_invalid_geometry_is_not_silently_ignored) ... ok
+test_large_angle_is_reported (test_optics.AnalyticOpticsTests.test_large_angle_is_reported) ... ok
+test_lens_radius_is_continuous_across_thin_lens 
+(test_optics.AnalyticOpticsTests.test_lens_radius_is_continuous_across_thin_lens) ... ok
+test_parallel_rays_focus_one_focal_length_after_positive_lens 
+(test_optics.AnalyticOpticsTests.test_parallel_rays_focus_one_focal_length_after_positive_lens) ... ok
+test_sampling_screens_do_not_change_downstream_propagation 
+(test_optics.AnalyticOpticsTests.test_sampling_screens_do_not_change_downstream_propagation) ... ok
+test_square_capture_fraction_matches_independent_quadrature 
+(test_optics.AnalyticOpticsTests.test_square_capture_fraction_matches_independent_quadrature) ... ok
+test_wavelength_affects_diffraction_but_not_geometrical_rays 
+(test_optics.AnalyticOpticsTests.test_wavelength_affects_diffraction_but_not_geometrical_rays) ... ok
+test_api_echoes_snapshot_revision_and_finite_results 
+(test_optics.ServiceContractTests.test_api_echoes_snapshot_revision_and_finite_results) ... ok
+test_invalid_parameters_and_unsupported_geometry_return_422 
+(test_optics.ServiceContractTests.test_invalid_parameters_and_unsupported_geometry_return_422) ... ok
+test_api_validation_and_comparison_identity 
+(test_point_source_scene.PointSourceTests.test_api_validation_and_comparison_identity) ... ok
+test_formula_forward_inverse_and_degenerate_case 
+(test_point_source_scene.PointSourceTests.test_formula_forward_inverse_and_degenerate_case) ... ok
+test_goal_solver_preserves_light_and_requires_edit_authorization 
+(test_point_source_scene.PointSourceTests.test_goal_solver_preserves_light_and_requires_edit_authorization) ... ok
+test_photometric_units_and_inverse_square_scaling 
+(test_point_source_scene.PointSourceTests.test_photometric_units_and_inverse_square_scaling) ... ok
+test_ai_targets_keep_mode_and_indices_and_readonly 
+(test_polarization_refraction_scene.PolarizationRefractionTests.test_ai_targets_keep_mode_and_indices_and_readonly) 
+... ok
+test_api_formula_domains_and_models 
+(test_polarization_refraction_scene.PolarizationRefractionTests.test_api_formula_domains_and_models) ... ok
+test_independent_physics_edges 
+(test_polarization_refraction_scene.PolarizationRefractionTests.test_independent_physics_edges) ... ok
+test_development_passthrough_does_not_touch_the_response 
+(test_production.ProductionGuardTests.test_development_passthrough_does_not_touch_the_response) ... ok
+test_headers_are_added_without_merging_stream_chunks 
+(test_production.ProductionGuardTests.test_headers_are_added_without_merging_stream_chunks) ... ok
+test_production_docs_paths_never_reach_the_app 
+(test_production.ProductionGuardTests.test_production_docs_paths_never_reach_the_app) ... ok
+test_development_keeps_docs_snapshots_and_omits_production_headers 
+(test_production.ProductionHttpTests.test_development_keeps_docs_snapshots_and_omits_production_headers) ... ok
+test_development_still_writes_conversation_records 
+(test_production.ProductionHttpTests.test_development_still_writes_conversation_records) ... ok
+test_production_does_not_write_conversation_records 
+(test_production.ProductionHttpTests.test_production_does_not_write_conversation_records) ... ok
+test_production_hides_docs_snapshot_and_sets_headers 
+(test_production.ProductionHttpTests.test_production_hides_docs_snapshot_and_sets_headers) ... ok
+test_app_started_in_production_does_not_register_docs 
+(test_production.ProductionModeTests.test_app_started_in_production_does_not_register_docs) ... ok
+test_dev_process_keeps_docs_and_tracebacks_off 
+(test_production.ProductionModeTests.test_dev_process_keeps_docs_and_tracebacks_off) ... ok
+test_only_production_value_enables_the_switch 
+(test_production.ProductionModeTests.test_only_production_value_enables_the_switch) ... ok
+test_cylinder_rectangle_blocks_and_rim_absorbs 
+(test_profile_lenses.ProfileLensTests.test_cylinder_rectangle_blocks_and_rim_absorbs) ... ok
+test_cylindrical_focus_rotation_and_divergence 
+(test_profile_lenses.ProfileLensTests.test_cylindrical_focus_rotation_and_divergence) ... ok
+test_exact_hyperbolic_focus_from_constant_optical_path 
+(test_profile_lenses.ProfileLensTests.test_exact_hyperbolic_focus_from_constant_optical_path) ... ok
+test_invalid_profiles_api_restore_and_agent_scans 
+(test_profile_lenses.ProfileLensTests.test_invalid_profiles_api_restore_and_agent_scans) ... ok
+test_polynomial_intersection_normal_and_reciprocity 
+(test_profile_lenses.ProfileLensTests.test_polynomial_intersection_normal_and_reciprocity) ... ok
+test_pose_material_gaussian_and_old_cylinder_preserved 
+(test_profile_lenses.ProfileLensTests.test_pose_material_gaussian_and_old_cylinder_preserved) ... ok
+test_zero_conic_asphere_equals_existing_sphere 
+(test_profile_lenses.ProfileLensTests.test_zero_conic_asphere_equals_existing_sphere) ... ok
+test_domain_elements_and_keywords_inject_matching_modules_and_tools 
+(test_prompt_modules.PromptModuleSlimmingTests.test_domain_elements_and_keywords_inject_matching_modules_and_tools) 
+... ok
+test_ordinary_qa_and_basic_setup_omit_unrelated_modules_and_stay_compact (test_prompt_modules.PromptModuleSlimmingTests
+.test_ordinary_qa_and_basic_setup_omit_unrelated_modules_and_stay_compact) ... ok
+test_research_lazy_guidance_for_build_and_run_model_experiment_without_duplication (test_prompt_modules.PromptModuleSli
+mmingTests.test_research_lazy_guidance_for_build_and_run_model_experiment_without_duplication) ... ok
+test_spatial_lazy_guidance_attached_once_on_add_apparatus 
+(test_prompt_modules.PromptModuleSlimmingTests.test_spatial_lazy_guidance_attached_once_on_add_apparatus) ... ok
+test_update_apparatus_unknown_field_reports_applicable_fields_hint 
+(test_prompt_modules.PromptModuleSlimmingTests.test_update_apparatus_unknown_field_reports_applicable_fields_hint) ... 
+ok
+test_global_daily_cap_covers_streaming_endpoints_and_releases_slots 
+(test_rate_limit.ServerKeyEndpointRateLimitTests.test_global_daily_cap_covers_streaming_endpoints_and_releases_slots) 
+... INFO optics.assistant assistant_turn route=research elapsed_s=0.046 timed_out=False cancelled=False reason=ok
+INFO optics.assistant assistant_turn route=research elapsed_s=0.042 timed_out=False cancelled=False reason=ok
+ok
+test_server_key_requests_are_limited_and_byok_is_exempt 
+(test_rate_limit.ServerKeyEndpointRateLimitTests.test_server_key_requests_are_limited_and_byok_is_exempt) ... INFO 
+optics.assistant assistant_turn route=agent elapsed_s=0.000 timed_out=False cancelled=False reason=ok
+INFO optics.assistant assistant_turn route=agent elapsed_s=0.000 timed_out=False cancelled=False reason=ok
+INFO optics.assistant assistant_turn route=agent elapsed_s=0.000 timed_out=False cancelled=False reason=ok
+ok
+test_ip_daily_and_global_daily_limits 
+(test_rate_limit.ServerKeyRateLimiterTests.test_ip_daily_and_global_daily_limits) ... ok
+test_minute_limit_resets_after_sixty_seconds 
+(test_rate_limit.ServerKeyRateLimiterTests.test_minute_limit_resets_after_sixty_seconds) ... ok
+test_agent_search_returns_full_grid_without_modifying_device 
+(test_research.ResearchAgentTests.test_agent_search_returns_full_grid_without_modifying_device) ... ok
+test_search_apply_runs_real_calculation_and_stale_design_cannot_apply 
+(test_research.ResearchAgentTests.test_search_apply_runs_real_calculation_and_stale_design_cannot_apply) ... ok
+test_api_echoes_request_and_returns_reproducible_record 
+(test_research.ResearchTests.test_api_echoes_request_and_returns_reproducible_record) ... ok
+test_bounds_and_unsupported_devices_fail_before_search 
+(test_research.ResearchTests.test_bounds_and_unsupported_devices_fail_before_search) ... ok
+test_collision_combinations_are_not_silently_removed 
+(test_research.ResearchTests.test_collision_combinations_are_not_silently_removed) ... ok
+test_every_grid_radius_agrees_with_independent_abcd_formula 
+(test_research.ResearchTests.test_every_grid_radius_agrees_with_independent_abcd_formula) ... ok
+test_recommendation_minimizes_screen_radius_and_is_recomputed 
+(test_research.ResearchTests.test_recommendation_minimizes_screen_radius_and_is_recomputed) ... ok
+test_search_keeps_inputs_and_baseline_uses_fixed_screen 
+(test_research.ResearchTests.test_search_keeps_inputs_and_baseline_uses_fixed_screen) ... ok
+test_warned_cases_are_recorded_but_never_recommended 
+(test_research.ResearchTests.test_warned_cases_are_recorded_but_never_recommended) ... ok
+test_apparatus_edits_are_unavailable_and_rejected 
+(test_research_agent.ResearchAgentTests.test_apparatus_edits_are_unavailable_and_rejected) ... ok
+test_calculation_guidance_distinguishes_analytic_radius_from_sampled_metrics 
+(test_research_agent.ResearchAgentTests.test_calculation_guidance_distinguishes_analytic_radius_from_sampled_metrics) 
+... ok
+test_cancellation_does_not_return_partial_results 
+(test_research_agent.ResearchAgentTests.test_cancellation_does_not_return_partial_results) ... ok
+test_direct_computation_needs_no_method_or_plan_registration 
+(test_research_agent.ResearchAgentTests.test_direct_computation_needs_no_method_or_plan_registration) ... ok
+test_existing_focus_and_error_tools_use_compatible_snapshot_without_edits 
+(test_research_agent.ResearchAgentTests.test_existing_focus_and_error_tools_use_compatible_snapshot_without_edits) ... 
+ok
+test_failed_calculation_can_be_corrected_without_a_forced_phase 
+(test_research_agent.ResearchAgentTests.test_failed_calculation_can_be_corrected_without_a_forced_phase) ... ok
+test_folded_or_parallel_apparatus_is_not_misrepresented_as_legacy_gaussian 
+(test_research_agent.ResearchAgentTests.test_folded_or_parallel_apparatus_is_not_misrepresented_as_legacy_gaussian) 
+... ok
+test_generic_comparison_computes_values_and_preserves_apparatus 
+(test_research_agent.ResearchAgentTests.test_generic_comparison_computes_values_and_preserves_apparatus) ... ok
+test_model_uses_real_tools_then_returns_evidence_and_progress 
+(test_research_agent.ResearchAgentTests.test_model_uses_real_tools_then_returns_evidence_and_progress) ... ok
+test_new_endpoint_streams_research_without_changing_old_routes 
+(test_research_agent.ResearchAgentTests.test_new_endpoint_streams_research_without_changing_old_routes) ... INFO 
+optics.assistant assistant_turn route=research elapsed_s=0.044 timed_out=False cancelled=False reason=ok
+ok
+test_no_device_or_failed_scan_cannot_complete_calculation 
+(test_research_agent.ResearchAgentTests.test_no_device_or_failed_scan_cannot_complete_calculation) ... ok
+test_object_comparison_runs_each_snapshot_and_keeps_attribution_after_same_element_ids (test_research_agent.ResearchAge
+ntTests.test_object_comparison_runs_each_snapshot_and_keeps_attribution_after_same_element_ids) ... ok
+test_object_selection_and_request_snapshot_must_be_consistent 
+(test_research_agent.ResearchAgentTests.test_object_selection_and_request_snapshot_must_be_consistent) ... ok
+test_ordinary_answers_finish_in_one_max_request_without_rewriting 
+(test_research_agent.ResearchAgentTests.test_ordinary_answers_finish_in_one_max_request_without_rewriting) ... ok
+test_parameter_scan_budget_is_shared_across_objects 
+(test_research_agent.ResearchAgentTests.test_parameter_scan_budget_is_shared_across_objects) ... ok
+test_plan_completion_requires_real_current_calculation_and_does_not_complete_other_steps (test_research_agent.ResearchA
+gentTests.test_plan_completion_requires_real_current_calculation_and_does_not_complete_other_steps) ... ok
+test_plan_progress_survives_followup_without_recomputation_and_keeps_original_reference (test_research_agent.ResearchAg
+entTests.test_plan_progress_survives_followup_without_recomputation_and_keeps_original_reference) ... ok
+test_plan_without_device_is_allowed_but_cannot_fabricate_computation 
+(test_research_agent.ResearchAgentTests.test_plan_without_device_is_allowed_but_cannot_fabricate_computation) ... ok
+test_research_title_requires_permission_and_a_question_beyond_small_talk 
+(test_research_agent.ResearchAgentTests.test_research_title_requires_permission_and_a_question_beyond_small_talk) ... 
+ok
+test_uncompleted_calculation_still_cannot_be_reported_as_success 
+(test_research_agent.ResearchAgentTests.test_uncompleted_calculation_still_cannot_be_reported_as_success) ... ok
+test_autonomous_build_and_calculation_need_no_forced_method_or_plan 
+(test_research_builder.ResearchBuilderTests.test_autonomous_build_and_calculation_need_no_forced_method_or_plan) ... ok
+test_builder_errors_and_cancellation_leave_no_partial_object 
+(test_research_builder.ResearchBuilderTests.test_builder_errors_and_cancellation_leave_no_partial_object) ... ok
+test_context_capacity_and_one_attempt_bounds 
+(test_research_builder.ResearchBuilderTests.test_context_capacity_and_one_attempt_bounds) ... ok
+test_delegated_materials_keep_all_kinds_and_actual_parameters_without_duplicate_catalog (test_research_builder.Research
+BuilderTests.test_delegated_materials_keep_all_kinds_and_actual_parameters_without_duplicate_catalog) ... ok
+test_delegated_repair_keeps_goal_and_fixes_actual_layout 
+(test_research_builder.ResearchBuilderTests.test_delegated_repair_keeps_goal_and_fixes_actual_layout) ... ok
+test_delegated_scan_reference_can_be_corrected_without_rebuilding_or_rescanning (test_research_builder.ResearchBuilderT
+ests.test_delegated_scan_reference_can_be_corrected_without_rebuilding_or_rescanning) ... ok
+test_design_based_on_existing_object_adds_copy_and_preserves_original 
+(test_research_builder.ResearchBuilderTests.test_design_based_on_existing_object_adds_copy_and_preserves_original) ... 
+ok
+test_existing_builder_generates_and_research_continues_in_same_turn 
+(test_research_builder.ResearchBuilderTests.test_existing_builder_generates_and_research_continues_in_same_turn) ... ok
+test_failed_generation_does_not_add_object_or_assume_success 
+(test_research_builder.ResearchBuilderTests.test_failed_generation_does_not_add_object_or_assume_success) ... ok
+test_generated_folded_structure_uses_same_handoff_and_general_research_tools (test_research_builder.ResearchBuilderTest
+s.test_generated_folded_structure_uses_same_handoff_and_general_research_tools) ... ok
+test_generated_object_can_be_sent_back_through_the_research_endpoint 
+(test_research_builder.ResearchBuilderTests.test_generated_object_can_be_sent_back_through_the_research_endpoint) ... 
+INFO optics.assistant assistant_turn route=research elapsed_s=0.050 timed_out=False cancelled=False reason=ok
+ok
+test_handoff_accepts_calculated_design_without_mandatory_goals 
+(test_research_builder.ResearchBuilderTests.test_handoff_accepts_calculated_design_without_mandatory_goals) ... ok
+test_handoff_recalculates_readings_without_turning_missed_goals_into_rejection (test_research_builder.ResearchBuilderTe
+sts.test_handoff_recalculates_readings_without_turning_missed_goals_into_rejection) ... ok
+test_max_is_retained_when_research_delegates_to_builder_and_continues 
+(test_research_builder.ResearchBuilderTests.test_max_is_retained_when_research_delegates_to_builder_and_continues) ... 
+ok
+test_preloaded_context_builds_and_computes_without_metadata_or_trace_rounds (test_research_builder.ResearchBuilderTests
+.test_preloaded_context_builds_and_computes_without_metadata_or_trace_rounds) ... ok
+test_research_max_and_existing_builder_configuration_are_independent 
+(test_research_builder.ResearchBuilderTests.test_research_max_and_existing_builder_configuration_are_independent) ... 
+ok
+test_timeout_with_unverified_draft_stays_timeout_and_preserves_original_object (test_research_builder.ResearchBuilderTe
+sts.test_timeout_with_unverified_draft_stays_timeout_and_preserves_original_object) ... ok
+test_unchanged_research_does_not_invoke_builder 
+(test_research_builder.ResearchBuilderTests.test_unchanged_research_does_not_invoke_builder) ... ok
+test_verified_object_is_retained_if_model_fails_during_followup 
+(test_research_builder.ResearchBuilderTests.test_verified_object_is_retained_if_model_fails_during_followup) ... ok
+test_silent_research_keeps_connection_alive_then_returns_reply 
+(test_research_http.BrowserStreamKeepaliveTests.test_silent_research_keeps_connection_alive_then_returns_reply) ... 
+INFO optics.assistant assistant_turn route=research elapsed_s=0.093 timed_out=False cancelled=False reason=ok
+ok
+test_research_and_spatial_agents_emit_pre_tool_phases_excluded_from_finished_steps (test_research_http.FineGrainedProgr
+essTests.test_research_and_spatial_agents_emit_pre_tool_phases_excluded_from_finished_steps) ... ok
+test_research_client_emits_thinking_preparing_and_writing_phases_without_leaking_reasoning (test_research_http.FineGrai
+nedProgressTests.test_research_client_emits_thinking_preparing_and_writing_phases_without_leaking_reasoning) ... ok
+test_research_client_streams_answer_deltas_and_resets_before_tools 
+(test_research_http.FineGrainedProgressTests.test_research_client_streams_answer_deltas_and_resets_before_tools) ... ok
+test_scene_chat_streams_progress_deltas_and_supports_cancel 
+(test_research_http.FineGrainedProgressTests.test_scene_chat_streams_progress_deltas_and_supports_cancel) ... INFO 
+optics.assistant assistant_turn route=scene elapsed_s=0.001 timed_out=False cancelled=False reason=ok
+ok
+test_cancel_endpoint_stops_only_the_named_running_research 
+(test_research_http.ResearchHTTPTests.test_cancel_endpoint_stops_only_the_named_running_research) ... INFO 
+optics.assistant assistant_turn route=research elapsed_s=0.038 timed_out=False cancelled=True reason=cancel
+INFO optics.assistant assistant_turn route=research elapsed_s=0.070 timed_out=False cancelled=True reason=cancel
+ok
+test_incomplete_stream_never_becomes_a_successful_message 
+(test_research_http.ResearchHTTPTests.test_incomplete_stream_never_becomes_a_successful_message) ... ok
+test_provider_can_keep_working_beyond_the_previous_total_deadline 
+(test_research_http.ResearchHTTPTests.test_provider_can_keep_working_beyond_the_previous_total_deadline) ... ok
+test_stop_interrupts_wait_and_closes_provider_request 
+(test_research_http.ResearchHTTPTests.test_stop_interrupts_wait_and_closes_provider_request) ... ok
+test_stream_preserves_reasoning_and_reassembles_multiple_fragmented_tools 
+(test_research_http.ResearchHTTPTests.test_stream_preserves_reasoning_and_reassembles_multiple_fragmented_tools) ... ok
+test_success_and_provider_errors_are_passed_through 
+(test_research_http.ResearchHTTPTests.test_success_and_provider_errors_are_passed_through) ... ok
+test_calculation_requires_preflight_and_blocked_attempt_cannot_be_reported_completed (test_research_method.ResearchMeth
+odTests.test_calculation_requires_preflight_and_blocked_attempt_cannot_be_reported_completed) ... ok
+test_declared_capability_is_not_verified_if_actual_readings_do_not_contain_it (test_research_method.ResearchMethodTests
+.test_declared_capability_is_not_verified_if_actual_readings_do_not_contain_it) ... ok
+test_no_supported_method_blocks_building_and_scans_without_consuming_builder (test_research_method.ResearchMethodTests.
+test_no_supported_method_blocks_building_and_scans_without_consuming_builder) ... ok
+test_partial_validation_stays_partial_without_changing_calculation_data 
+(test_research_method.ResearchMethodTests.test_partial_validation_stays_partial_without_changing_calculation_data) ... 
+ok
+test_pure_knowledge_or_planning_is_allowed_without_artificial_experiments 
+(test_research_method.ResearchMethodTests.test_pure_knowledge_or_planning_is_allowed_without_artificial_experiments) 
+... ok
+test_unknown_empty_or_unsupported_physics_cannot_be_declared_supported 
+(test_research_method.ResearchMethodTests.test_unknown_empty_or_unsupported_physics_cannot_be_declared_supported) ... 
+ok
+test_all_registered_models_reuse_existing_calculators_exactly 
+(test_research_models.ResearchModelsTests.test_all_registered_models_reuse_existing_calculators_exactly) ... ok
+test_camera_and_telescope_scans_match_scenes_across_studies 
+(test_research_models.ResearchModelsTests.test_camera_and_telescope_scans_match_scenes_across_studies) ... ok
+test_computed_records_survive_failure_of_the_final_ai_explanation 
+(test_research_models.ResearchModelsTests.test_computed_records_survive_failure_of_the_final_ai_explanation) ... ok
+test_invalid_scan_cannot_leave_partial_evidence_and_preflight_is_required 
+(test_research_models.ResearchModelsTests.test_invalid_scan_cannot_leave_partial_evidence_and_preflight_is_required) 
+... ok
+test_local_interference_never_upgrades_to_arbitrary_path_or_global_energy_validation (test_research_models.ResearchMode
+lsTests.test_local_interference_never_upgrades_to_arbitrary_path_or_global_energy_validation) ... ok
+test_microscope_pages_and_na_scans_match_scene_calculator 
+(test_research_models.ResearchModelsTests.test_microscope_pages_and_na_scans_match_scene_calculator) ... ok
+test_microscope_uses_scene_defocus_link_and_rejects_invalid_na 
+(test_research_models.ResearchModelsTests.test_microscope_uses_scene_defocus_link_and_rejects_invalid_na) ... ok
+test_phase_sweep_and_unequal_amplitudes_are_actual_readings 
+(test_research_models.ResearchModelsTests.test_phase_sweep_and_unequal_amplitudes_are_actual_readings) ... ok
+test_production_agent_returns_model_records_and_valid_plan_evidence_without_builder (test_research_models.ResearchModel
+sTests.test_production_agent_returns_model_records_and_valid_plan_evidence_without_builder) ... ok
+test_default_reading_keeps_actual_layout_without_duplicate_snapshots_or_catalogues (test_research_reading.ResearchReadi
+ngTests.test_default_reading_keeps_actual_layout_without_duplicate_snapshots_or_catalogues) ... ok
+test_full_capabilities_and_history_are_still_readable_on_demand 
+(test_research_reading.ResearchReadingTests.test_full_capabilities_and_history_are_still_readable_on_demand) ... ok
+test_reading_tool_reply_is_compact_without_discarding_required_private_context (test_research_reading.ResearchReadingTe
+sts.test_reading_tool_reply_is_compact_without_discarding_required_private_context) ... ok
+test_automatic_and_model_links_share_identity_not_explanation 
+(test_research_visual.ResearchVisualTests.test_automatic_and_model_links_share_identity_not_explanation) ... ok
+test_compare_parameter_emits_adjust_link_for_expanded_devices 
+(test_research_visual.ResearchVisualTests.test_compare_parameter_emits_adjust_link_for_expanded_devices) ... 
+D:\ai+开源\materials\开源成果\optics-lab\.venv\Lib\site-packages\pydantic\main.py:463: UserWarning: Pydantic serializer 
+warnings:
+  PydanticSerializationUnexpectedValue(Expected `tuple[float, float, float]` - serialized value may not be as expected 
+[input_value=[150, 60, 0], input_type=list])
+  return self.__pydantic_serializer__.to_python(
+ok
+test_compare_supports_geometric_power_meter_and_rejects_missing_source 
+(test_research_visual.ResearchVisualTests.test_compare_supports_geometric_power_meter_and_rejects_missing_source) ... 
+ok
+test_locate_without_field_and_deduplication 
+(test_research_visual.ResearchVisualTests.test_locate_without_field_and_deduplication) ... ok
+test_offer_is_optional_and_does_not_compute_change_or_plan 
+(test_research_visual.ResearchVisualTests.test_offer_is_optional_and_does_not_compute_change_or_plan) ... ok
+test_reject_invalid_targets_and_fields 
+(test_research_visual.ResearchVisualTests.test_reject_invalid_targets_and_fields) ... ok
+test_supports_physical_lenses_polarizers_slits_lasers_and_power_meters 
+(test_research_visual.ResearchVisualTests.test_supports_physical_lenses_polarizers_slits_lasers_and_power_meters) ... 
+ok
+test_targets_resolve_within_correct_object_and_support_lens_focus 
+(test_research_visual.ResearchVisualTests.test_targets_resolve_within_correct_object_and_support_lens_focus) ... ok
+test_visual_link_does_not_discard_its_explanation 
+(test_research_visual.ResearchVisualTests.test_visual_link_does_not_discard_its_explanation) ... ok
+test_agent_authorized_and_negated_requests 
+(test_resonator_scene.ResonatorSceneTests.test_agent_authorized_and_negated_requests) ... ok
+test_known_modes_and_boundaries_are_serializable 
+(test_resonator_scene.ResonatorSceneTests.test_known_modes_and_boundaries_are_serializable) ... ok
+test_readonly_comparison_and_unsolvable_target_preserve_state 
+(test_resonator_scene.ResonatorSceneTests.test_readonly_comparison_and_unsolvable_target_preserve_state) ... ok
+test_solver_changes_only_distance_and_returns_verified_evidence 
+(test_resonator_scene.ResonatorSceneTests.test_solver_changes_only_distance_and_returns_verified_evidence) ... ok
+test_compact_context_preserves_physics_without_catalog_examples 
+(test_scene_agent.SceneAgentTests.test_compact_context_preserves_physics_without_catalog_examples) ... ok
+test_compare_is_readonly_and_target_applies_verified_state 
+(test_scene_agent.SceneAgentTests.test_compare_is_readonly_and_target_applies_verified_state) ... ok
+test_concept_questions_use_no_calculation_or_edits 
+(test_scene_agent.SceneAgentTests.test_concept_questions_use_no_calculation_or_edits) ... ok
+test_each_instrument_comparison_uses_physics_without_applying 
+(test_scene_agent.SceneAgentTests.test_each_instrument_comparison_uses_physics_without_applying) ... ok
+test_eye_formula_distinguishes_signed_rate_from_magnitude 
+(test_scene_agent.SceneAgentTests.test_eye_formula_distinguishes_signed_rate_from_magnitude) ... ok
+test_eye_magnification_sign_and_magnitude_use_actual_results 
+(test_scene_agent.SceneAgentTests.test_eye_magnification_sign_and_magnitude_use_actual_results) ... ok
+test_focus_edits_and_comparisons_share_sample_position 
+(test_scene_agent.SceneAgentTests.test_focus_edits_and_comparisons_share_sample_position) ... ok
+test_geometrical_targets_are_scene_specific_and_verified 
+(test_scene_agent.SceneAgentTests.test_geometrical_targets_are_scene_specific_and_verified) ... ok
+test_intent_and_direct_mutation_are_checked 
+(test_scene_agent.SceneAgentTests.test_intent_and_direct_mutation_are_checked) ... ok
+test_microscope_background_is_page_scoped_and_retrievable 
+(test_scene_agent.SceneAgentTests.test_microscope_background_is_page_scoped_and_retrievable) ... ok
+test_off_page_read_preserves_applied_evidence_and_full_ui_inputs 
+(test_scene_agent.SceneAgentTests.test_off_page_read_preserves_applied_evidence_and_full_ui_inputs) ... ok
+test_recent_change_recalculates_both_sides_on_all_microscope_pages 
+(test_scene_agent.SceneAgentTests.test_recent_change_recalculates_both_sides_on_all_microscope_pages) ... ok
+test_recent_change_rejects_foreign_or_stale_snapshots 
+(test_scene_agent.SceneAgentTests.test_recent_change_rejects_foreign_or_stale_snapshots) ... ok
+test_resolution_comparison_does_not_claim_to_verify_magnification 
+(test_scene_agent.SceneAgentTests.test_resolution_comparison_does_not_claim_to_verify_magnification) ... ok
+test_sampling_depth_retains_its_dependencies 
+(test_scene_agent.SceneAgentTests.test_sampling_depth_retains_its_dependencies) ... ok
+test_actual_stop_and_real_virtual_infinite_pupils 
+(test_scene_aperture.ApertureSceneTests.test_actual_stop_and_real_virtual_infinite_pupils) ... ok
+test_assistant_targets_and_comparison_preserve_snapshot 
+(test_scene_aperture.ApertureSceneTests.test_assistant_targets_and_comparison_preserve_snapshot) ... ok
+test_blocked_rays_stop_and_transmitted_rays_obey_both_apertures 
+(test_scene_aperture.ApertureSceneTests.test_blocked_rays_stop_and_transmitted_rays_obey_both_apertures) ... ok
+test_circular_overlap_agrees_with_independent_area_integration 
+(test_scene_aperture.ApertureSceneTests.test_circular_overlap_agrees_with_independent_area_integration) ... ok
+test_exact_surface_intersections_snell_and_paraxial_limit 
+(test_scene_aperture.ApertureSceneTests.test_exact_surface_intersections_snell_and_paraxial_limit) ... ok
+test_spherical_chromatic_trends_and_rms_sampling_convergence 
+(test_scene_aperture.ApertureSceneTests.test_spherical_chromatic_trends_and_rms_sampling_convergence) ... ok
+test_valid_ranges_presets_random_drawings_and_inverse_boundaries 
+(test_scene_aperture.ApertureSceneTests.test_valid_ranges_presets_random_drawings_and_inverse_boundaries) ... ok
+test_full_precision_scene_parameters_survive_api_identity 
+(test_scene_api.SceneApiTests.test_full_precision_scene_parameters_survive_api_identity) ... ok
+test_scene_request_response_identity_and_validation 
+(test_scene_api.SceneApiTests.test_scene_request_response_identity_and_validation) ... ok
+test_aperture_does_not_change_focus_or_field_but_changes_depth_and_diffraction 
+(test_scene_camera.CameraTests.test_aperture_does_not_change_focus_or_field_but_changes_depth_and_diffraction) ... ok
+test_depth_boundaries_are_actual_ray_bundle_limits 
+(test_scene_camera.CameraTests.test_depth_boundaries_are_actual_ray_bundle_limits) ... ok
+test_focal_estimate_and_sampling_do_not_require_unused_inputs 
+(test_scene_camera.CameraTests.test_focal_estimate_and_sampling_do_not_require_unused_inputs) ... ok
+test_infinite_depth_and_invalid_focus_have_different_meanings 
+(test_scene_camera.CameraTests.test_infinite_depth_and_invalid_focus_have_different_meanings) ... ok
+test_camera_best_focus_and_aperture_scaling 
+(test_scene_geometrical.GeometricalSceneTests.test_camera_best_focus_and_aperture_scaling) ... ok
+test_matrix_determinant_and_sequential_conjugates 
+(test_scene_geometrical.GeometricalSceneTests.test_matrix_determinant_and_sequential_conjugates) ... ok
+test_microscope_camera_assistant_focus_uses_objective_focal_plane 
+(test_scene_geometrical.GeometricalSceneTests.test_microscope_camera_assistant_focus_uses_objective_focal_plane) ... ok
+test_microscope_camera_field_and_real_ray_focus 
+(test_scene_geometrical.GeometricalSceneTests.test_microscope_camera_field_and_real_ray_focus) ... ok
+test_microscope_performance_formula_reverses_and_defined_depth 
+(test_scene_geometrical.GeometricalSceneTests.test_microscope_performance_formula_reverses_and_defined_depth) ... ok
+test_microscope_relaxed_eye_finite_virtual_and_projection 
+(test_scene_geometrical.GeometricalSceneTests.test_microscope_relaxed_eye_finite_virtual_and_projection) ... ok
+test_microscope_view_field_and_camera_formulas 
+(test_scene_geometrical.GeometricalSceneTests.test_microscope_view_field_and_camera_formulas) ... ok
+test_random_valid_geometry_states_produce_finite_drawings 
+(test_scene_geometrical.GeometricalSceneTests.test_random_valid_geometry_states_produce_finite_drawings) ... ok
+test_spherical_mirrors_real_virtual_and_infinite 
+(test_scene_geometrical.GeometricalSceneTests.test_spherical_mirrors_real_virtual_and_infinite) ... ok
+test_telescopes_afocal_magnification_and_misalignment 
+(test_scene_geometrical.GeometricalSceneTests.test_telescopes_afocal_magnification_and_misalignment) ... ok
+test_critical_grazing_and_tir_boundaries 
+(test_scene_physics.ScenePhysicsTests.test_critical_grazing_and_tir_boundaries) ... ok
+test_formula_inverse_roundtrips_and_impossible_inputs 
+(test_scene_physics.ScenePhysicsTests.test_formula_inverse_roundtrips_and_impossible_inputs) ... ok
+test_lens_real_virtual_infinite_and_ray_intersections 
+(test_scene_physics.ScenePhysicsTests.test_lens_real_virtual_infinite_and_ray_intersections) ... ok
+test_prism_symmetric_path_and_ray_geometry 
+(test_scene_physics.ScenePhysicsTests.test_prism_symmetric_path_and_ray_geometry) ... ok
+test_snell_normal_incidence_energy_conservation 
+(test_scene_physics.ScenePhysicsTests.test_snell_normal_incidence_energy_conservation) ... ok
+test_validation_ranges_serialization_and_all_preset_boundaries 
+(test_scene_physics.ScenePhysicsTests.test_validation_ranges_serialization_and_all_preset_boundaries) ... ok
+test_actual_stop_and_real_virtual_infinite_pupils 
+(test_scene_telescope.TelescopeStudyTests.test_actual_stop_and_real_virtual_infinite_pupils) ... ok
+test_resolution_is_an_objective_limit_and_formulas_handle_infinity 
+(test_scene_telescope.TelescopeStudyTests.test_resolution_is_an_objective_limit_and_formulas_handle_infinity) ... ok
+test_visible_field_and_pupil_symmetry (test_scene_telescope.TelescopeStudyTests.test_visible_field_and_pupil_symmetry) 
+... ok
+test_api_preserves_precision_and_rejects_invalid 
+(test_single_slit_scene.SingleSlitTests.test_api_preserves_precision_and_rejects_invalid) ... ok
+test_assistant_edits_comparisons_and_read_only 
+(test_single_slit_scene.SingleSlitTests.test_assistant_edits_comparisons_and_read_only) ... ok
+test_builder_copy_has_same_diffraction_profile 
+(test_single_slit_scene.SingleSlitTests.test_builder_copy_has_same_diffraction_profile) ... ok
+test_formula_units_and_inverse (test_single_slit_scene.SingleSlitTests.test_formula_units_and_inverse) ... ok
+test_independent_aperture_integration (test_single_slit_scene.SingleSlitTests.test_independent_aperture_integration) 
+... ok
+test_parameter_corners_and_dark_targets 
+(test_single_slit_scene.SingleSlitTests.test_parameter_corners_and_dark_targets) ... ok
+test_aperture_blocks_peripheral_rays (test_spatial.SpatialOpticsTests.test_aperture_blocks_peripheral_rays) ... ok
+test_aperture_power_tracks_uniform_beam_area_instead_of_one_jump 
+(test_spatial.SpatialOpticsTests.test_aperture_power_tracks_uniform_beam_area_instead_of_one_jump) ... ok
+test_api_preserves_revision_and_rejects_invalid_data 
+(test_spatial.SpatialOpticsTests.test_api_preserves_revision_and_rejects_invalid_data) ... ok
+test_api_rejects_invalid_source_controls (test_spatial.SpatialOpticsTests.test_api_rejects_invalid_source_controls) 
+... ok
+test_api_requires_a_source (test_spatial.SpatialOpticsTests.test_api_requires_a_source) ... ok
+test_disk_samples_keep_count_balance_and_boundary 
+(test_spatial.SpatialOpticsTests.test_disk_samples_keep_count_balance_and_boundary) ... ok
+test_divergence_matches_half_angle_at_screen 
+(test_spatial.SpatialOpticsTests.test_divergence_matches_half_angle_at_screen) ... ok
+test_gaussian_focus_is_finite_and_mirror_adds_optical_path 
+(test_spatial.SpatialOpticsTests.test_gaussian_focus_is_finite_and_mirror_adds_optical_path) ... ok
+test_gaussian_scene_copy_keeps_original_free_propagation_reading 
+(test_spatial.SpatialOpticsTests.test_gaussian_scene_copy_keeps_original_free_propagation_reading) ... ok
+test_mirrors_fold_light_horizontally_then_vertically 
+(test_spatial.SpatialOpticsTests.test_mirrors_fold_light_horizontally_then_vertically) ... ok
+test_negative_lens_diverges_and_filter_attenuates 
+(test_spatial.SpatialOpticsTests.test_negative_lens_diverges_and_filter_attenuates) ... ok
+test_off_axis_screen_reports_no_hits (test_spatial.SpatialOpticsTests.test_off_axis_screen_reports_no_hits) ... ok
+test_positive_lens_focuses_parallel_rays_at_focal_plane 
+(test_spatial.SpatialOpticsTests.test_positive_lens_focuses_parallel_rays_at_focal_plane) ... ok
+test_ray_count_changes_sampling_without_changing_emitted_power 
+(test_spatial.SpatialOpticsTests.test_ray_count_changes_sampling_without_changing_emitted_power) ... ok
+test_reflection_loop_has_finite_limit (test_spatial.SpatialOpticsTests.test_reflection_loop_has_finite_limit) ... ok
+test_source_power_weights_multiple_sources_and_split_branches 
+(test_spatial.SpatialOpticsTests.test_source_power_weights_multiple_sources_and_split_branches) ... ok
+test_splitter_conserves_sampled_power_across_branches 
+(test_spatial.SpatialOpticsTests.test_splitter_conserves_sampled_power_across_branches) ... ok
+test_tilted_optical_axis_focuses_in_space (test_spatial.SpatialOpticsTests.test_tilted_optical_axis_focuses_in_space) 
+... ok
+test_zero_power_emits_no_rays_and_gaussian_envelope_keeps_full_power 
+(test_spatial.SpatialOpticsTests.test_zero_power_emits_no_rays_and_gaussian_envelope_keeps_full_power) ... ok
+test_edit_after_simulation_requires_fresh_independent_verification 
+(test_spatial_agent.SpatialLoopTests.test_edit_after_simulation_requires_fresh_independent_verification) ... ok
+test_edit_without_goal_applies_with_current_calculation 
+(test_spatial_agent.SpatialLoopTests.test_edit_without_goal_applies_with_current_calculation) ... ok
+test_endpoint_rejects_invalid_payload_before_model_call 
+(test_spatial_agent.SpatialLoopTests.test_endpoint_rejects_invalid_payload_before_model_call) ... ok
+test_failure_and_cancel_discard_all_private_changes 
+(test_spatial_agent.SpatialLoopTests.test_failure_and_cancel_discard_all_private_changes) ... ok
+test_knowledge_answer_does_not_edit_or_run 
+(test_spatial_agent.SpatialLoopTests.test_knowledge_answer_does_not_edit_or_run) ... ok
+test_last_tool_round_can_commit_only_after_independent_physical_verification 
+(test_spatial_agent.SpatialLoopTests.test_last_tool_round_can_commit_only_after_independent_physical_verification) ... 
+ok
+test_model_can_repair_failed_design_and_edits_commit_once 
+(test_spatial_agent.SpatialLoopTests.test_model_can_repair_failed_design_and_edits_commit_once) ... ok
+test_redundant_mobility_suffixes_are_stripped_from_agent_element_names 
+(test_spatial_agent.SpatialLoopTests.test_redundant_mobility_suffixes_are_stripped_from_agent_element_names) ... ok
+test_stream_endpoint_sends_real_progress_and_reply 
+(test_spatial_agent.SpatialLoopTests.test_stream_endpoint_sends_real_progress_and_reply) ... INFO optics.assistant 
+assistant_turn route=builder elapsed_s=0.039 timed_out=False cancelled=False reason=ok
+ok
+test_arbitrary_oblique_3d_reflection_reaches_screen 
+(test_spatial_agent.SpatialToolTests.test_arbitrary_oblique_3d_reflection_reaches_screen) ... ok
+test_catalog_is_serializable_and_only_available_physics 
+(test_spatial_agent.SpatialToolTests.test_catalog_is_serializable_and_only_available_physics) ... ok
+test_comparison_goal_checks_real_rows_and_invalidates_changed_conditions 
+(test_spatial_agent.SpatialToolTests.test_comparison_goal_checks_real_rows_and_invalidates_changed_conditions) ... ok
+test_comparison_trend_and_zero_span_are_distinct 
+(test_spatial_agent.SpatialToolTests.test_comparison_trend_and_zero_span_are_distinct) ... ok
+test_failed_mutations_are_atomic_and_unknown_tools_rejected 
+(test_spatial_agent.SpatialToolTests.test_failed_mutations_are_atomic_and_unknown_tools_rejected) ... ok
+test_gaussian_radius_not_substituted_by_geometric_samples 
+(test_spatial_agent.SpatialToolTests.test_gaussian_radius_not_substituted_by_geometric_samples) ... ok
+test_general_scan_uses_calculation_and_keeps_layout 
+(test_spatial_agent.SpatialToolTests.test_general_scan_uses_calculation_and_keeps_layout) ... ok
+test_ideal_lens_focal_checks_do_not_require_replacing_the_optical_model 
+(test_spatial_agent.SpatialToolTests.test_ideal_lens_focal_checks_do_not_require_replacing_the_optical_model) ... ok
+test_identical_scan_reuses_record_but_changed_conditions_do_not 
+(test_spatial_agent.SpatialToolTests.test_identical_scan_reuses_record_but_changed_conditions_do_not) ... ok
+test_power_ratio_and_vertical_branch_are_verified 
+(test_spatial_agent.SpatialToolTests.test_power_ratio_and_vertical_branch_are_verified) ... ok
+test_unlit_radius_is_not_zero_and_missing_goals_do_not_pass 
+(test_spatial_agent.SpatialToolTests.test_unlit_radius_is_not_zero_and_missing_goals_do_not_pass) ... ok
+test_agent_catalog_edits_and_scan_use_new_physics_not_templates 
+(test_spatial_components.NewComponentsTests.test_agent_catalog_edits_and_scan_use_new_physics_not_templates) ... ok
+test_agent_prism_deflection_uses_actual_unique_chief_path 
+(test_spatial_components.NewComponentsTests.test_agent_prism_deflection_uses_actual_unique_chief_path) ... ok
+test_agent_single_slit_goals_and_comparisons_use_diffraction_evidence 
+(test_spatial_components.NewComponentsTests.test_agent_single_slit_goals_and_comparisons_use_diffraction_evidence) ... 
+ok
+test_api_accepts_new_components_and_preserves_extended_parameters 
+(test_spatial_components.NewComponentsTests.test_api_accepts_new_components_and_preserves_extended_parameters) ... ok
+test_bk7_matches_independent_vendor_indices_and_custom_abbe 
+(test_spatial_components.NewComponentsTests.test_bk7_matches_independent_vendor_indices_and_custom_abbe) ... ok
+test_diffraction_does_not_claim_near_field_gaussian_or_obstructed_results 
+(test_spatial_components.NewComponentsTests.test_diffraction_does_not_claim_near_field_gaussian_or_obstructed_results) 
+... ok
+test_malus_law_for_linear_and_unpolarized_sources 
+(test_spatial_components.NewComponentsTests.test_malus_law_for_linear_and_unpolarized_sources) ... ok
+test_monotonic_decrease_is_distinct_from_not_monotonic_increase 
+(test_spatial_components.NewComponentsTests.test_monotonic_decrease_is_distinct_from_not_monotonic_increase) ... ok
+test_power_meter_is_finite_absorbing_and_reports_overload 
+(test_spatial_components.NewComponentsTests.test_power_meter_is_finite_absorbing_and_reports_overload) ... ok
+test_prism_dispersion_and_finite_height 
+(test_spatial_components.NewComponentsTests.test_prism_dispersion_and_finite_height) ... ok
+test_prism_rotation_in_3d_rotates_actual_exit 
+(test_spatial_components.NewComponentsTests.test_prism_rotation_in_3d_rotates_actual_exit) ... ok
+test_right_prism_traces_real_faces_turns_90_degrees_and_surface_loss 
+(test_spatial_components.NewComponentsTests.test_right_prism_traces_real_faces_turns_90_degrees_and_surface_loss) ... 
+ok
+test_single_slit_width_and_profile_against_analytic_reference 
+(test_spatial_components.NewComponentsTests.test_single_slit_width_and_profile_against_analytic_reference) ... ok
+test_slit_clips_rectangle_and_rotation 
+(test_spatial_components.NewComponentsTests.test_slit_clips_rectangle_and_rotation) ... ok
+test_snell_and_total_internal_reflection_with_power_conservation 
+(test_spatial_components.NewComponentsTests.test_snell_and_total_internal_reflection_with_power_conservation) ... ok
+test_three_prism_minimum_deviation_matches_analytic_geometry 
+(test_spatial_components.NewComponentsTests.test_three_prism_minimum_deviation_matches_analytic_geometry) ... ok
+test_two_crossed_and_three_polarizers 
+(test_spatial_components.NewComponentsTests.test_two_crossed_and_three_polarizers) ... ok
+test_weak_source_power_is_not_silently_removed_beside_a_bright_source 
+(test_spatial_components.NewComponentsTests.test_weak_source_power_is_not_silently_removed_beside_a_bright_source) ... 
+ok
+test_agent_select_add_adjust_calculate_and_verify 
+(test_spatial_extensions.CylindricalTests.test_agent_select_add_adjust_calculate_and_verify) ... ok
+test_focus_in_one_axis_and_rotation (test_spatial_extensions.CylindricalTests.test_focus_in_one_axis_and_rotation) ... 
+ok
+test_gaussian_limit_and_legacy_restore 
+(test_spatial_extensions.CylindricalTests.test_gaussian_limit_and_legacy_restore) ... ok
+test_agent_adds_plate_adjusts_axis_and_verifies_polarization 
+(test_spatial_extensions.HalfWaveTests.test_agent_adds_plate_adjusts_axis_and_verifies_polarization) ... ok
+test_halfwave_rotates_linear_polarization_without_losing_power 
+(test_spatial_extensions.HalfWaveTests.test_halfwave_rotates_linear_polarization_without_losing_power) ... ok
+test_three_dimensional_pose_and_off_design_delay 
+(test_spatial_extensions.HalfWaveTests.test_three_dimensional_pose_and_off_design_delay) ... ok
+test_unpolarized_incoherent_modes_remain_unpolarized 
+(test_spatial_extensions.HalfWaveTests.test_unpolarized_incoherent_modes_remain_unpolarized) ... ok
+test_actual_linear_polarization_controls_both_powers_and_output_state (test_spatial_extensions.PolarizingSplitterTests.
+test_actual_linear_polarization_controls_both_powers_and_output_state) ... ok
+test_agent_selects_aims_adjusts_plate_and_verifies_both_outputs 
+(test_spatial_extensions.PolarizingSplitterTests.test_agent_selects_aims_adjusts_plate_and_verifies_both_outputs) ... 
+ok
+test_circular_unpolarized_and_leakage_are_not_fixed_ratio 
+(test_spatial_extensions.PolarizingSplitterTests.test_circular_unpolarized_and_leakage_are_not_fixed_ratio) ... ok
+test_incidence_plane_in_three_dimensions_determines_ps 
+(test_spatial_extensions.PolarizingSplitterTests.test_incidence_plane_in_three_dimensions_determines_ps) ... ok
+test_agent_creates_circular_polarization_and_restores_plate_parameters 
+(test_spatial_extensions.QuarterWaveTests.test_agent_creates_circular_polarization_and_restores_plate_parameters) ... 
+ok
+test_no_light_has_no_polarization_claim_and_unpolarized_stays_mixed 
+(test_spatial_extensions.QuarterWaveTests.test_no_light_has_no_polarization_claim_and_unpolarized_stays_mixed) ... ok
+test_quarterwave_phase_circular_and_linear_analyzer 
+(test_spatial_extensions.QuarterWaveTests.test_quarterwave_phase_circular_and_linear_analyzer) ... ok
+test_two_quarterplates_equal_halfwave_and_inverse_restore 
+(test_spatial_extensions.QuarterWaveTests.test_two_quarterplates_equal_halfwave_and_inverse_restore) ... ok
+test_actual_apparatus_reproduces_low_high_all_and_selected_order 
+(test_spatial_four_f.SpatialFourFTests.test_actual_apparatus_reproduces_low_high_all_and_selected_order) ... ok
+test_analytic_field_matches_independent_frequency_quadrature 
+(test_spatial_four_f.SpatialFourFTests.test_analytic_field_matches_independent_frequency_quadrature) ... ok
+test_edits_recompute_or_invalidate_instead_of_replaying_scene 
+(test_spatial_four_f.SpatialFourFTests.test_edits_recompute_or_invalidate_instead_of_replaying_scene) ... ok
+test_finite_screen_power_is_integral_not_infinite_plane_transmission 
+(test_spatial_four_f.SpatialFourFTests.test_finite_screen_power_is_integral_not_infinite_plane_transmission) ... ok
+test_stop_mask_geometry_and_builder_assistant_keep_wave_evidence 
+(test_spatial_four_f.SpatialFourFTests.test_stop_mask_geometry_and_builder_assistant_keep_wave_evidence) ... ok
+test_assistant_keeps_real_evidence_and_readonly_comparisons 
+(test_spatial_fourier.SpatialFourierTests.test_assistant_keeps_real_evidence_and_readonly_comparisons) ... ok
+test_copy_reproduces_spectrum_and_selected_observer 
+(test_spatial_fourier.SpatialFourierTests.test_copy_reproduces_spectrum_and_selected_observer) ... ok
+test_device_edits_recalculate_or_invalidate_wave_result 
+(test_spatial_fourier.SpatialFourierTests.test_device_edits_recalculate_or_invalidate_wave_result) ... ok
+test_finite_screen_resolves_narrow_orders_and_clipping 
+(test_spatial_fourier.SpatialFourierTests.test_finite_screen_resolves_narrow_orders_and_clipping) ... ok
+test_spectrum_matches_independent_input_field_transform 
+(test_spatial_fourier.SpatialFourierTests.test_spectrum_matches_independent_input_field_transform) ... ok
+test_actual_focus_divergence_and_fresnel_losses 
+(test_spherical_lenses.SphericalLensTests.test_actual_focus_divergence_and_fresnel_losses) ... ok
+test_agent_select_update_verify_scan_and_atomic_invalid_update 
+(test_spherical_lenses.SphericalLensTests.test_agent_select_update_verify_scan_and_atomic_invalid_update) ... ok
+test_arbitrary_3d_pose_and_material_dispersion 
+(test_spherical_lenses.SphericalLensTests.test_arbitrary_3d_pose_and_material_dispersion) ... ok
+test_edmund_72433_manufacturer_focal_and_edge_thickness 
+(test_spherical_lenses.SphericalLensTests.test_edmund_72433_manufacturer_focal_and_edge_thickness) ... ok
+test_gaussian_and_old_models_remain_separate 
+(test_spherical_lenses.SphericalLensTests.test_gaussian_and_old_models_remain_separate) ... ok
+test_internal_total_reflection_and_zero_paraxial_power 
+(test_spherical_lenses.SphericalLensTests.test_internal_total_reflection_and_zero_paraxial_power) ... ok
+test_invalid_solids_api_and_absorbing_edge 
+(test_spherical_lenses.SphericalLensTests.test_invalid_solids_api_and_absorbing_edge) ... ok
+test_meniscus_sign_constraints_and_back_surface_updates 
+(test_spherical_lenses.SphericalLensTests.test_meniscus_sign_constraints_and_back_surface_updates) ... ok
+test_reversal_reciprocity_and_spherical_aberration 
+(test_spherical_lenses.SphericalLensTests.test_reversal_reciprocity_and_spherical_aberration) ... ok
+test_shapes_thickness_and_independent_thick_lens_formula 
+(test_spherical_lenses.SphericalLensTests.test_shapes_thickness_and_independent_thick_lens_formula) ... ok
+test_html_revalidates_and_hashed_assets_are_immutable 
+(test_static_cache.StaticCacheTests.test_html_revalidates_and_hashed_assets_are_immutable) ... ok
+test_index_html_fallback_for_any_path_is_revalidated 
+(test_static_cache.StaticCacheTests.test_index_html_fallback_for_any_path_is_revalidated) ... ok
+test_mount_still_requires_a_build (test_static_cache.StaticCacheTests.test_mount_still_requires_a_build) ... ok
+test_production_security_headers_and_api_cache_stay_intact 
+(test_static_cache.StaticCacheTests.test_production_security_headers_and_api_cache_stay_intact) ... ok
+test_real_api_is_not_given_static_cache_headers 
+(test_static_cache.StaticCacheTests.test_real_api_is_not_given_static_cache_headers) ... ok
+test_curated_lessons_and_plain_learner_text 
+(test_teaching.TeachingContextTests.test_curated_lessons_and_plain_learner_text) ... ok
+test_research_and_previous_clients_do_not_get_unrequested_course_context 
+(test_teaching.TeachingContextTests.test_research_and_previous_clients_do_not_get_unrequested_course_context) ... ok
+test_teaching_receives_current_lesson_without_forced_calculation 
+(test_teaching.TeachingContextTests.test_teaching_receives_current_lesson_without_forced_calculation) ... ok
+test_unknown_context_is_rejected_before_provider_is_called 
+(test_teaching.TeachingContextTests.test_unknown_context_is_rejected_before_provider_is_called) ... ok
+test_answer_before_automatic_verification_keeps_its_thought 
+(test_thinking.ThinkingTests.test_answer_before_automatic_verification_keeps_its_thought) ... ok
+test_default_enables_high_with_room_for_reasoning 
+(test_thinking.ThinkingTests.test_default_enables_high_with_room_for_reasoning) ... ok
+test_disabled_mode_and_custom_providers_remain_supported 
+(test_thinking.ThinkingTests.test_disabled_mode_and_custom_providers_remain_supported) ... ok
+test_effort_configuration_works_with_legacy_and_generic_keys 
+(test_thinking.ThinkingTests.test_effort_configuration_works_with_legacy_and_generic_keys) ... ok
+test_evidence_rewrite_keeps_context_but_has_no_operations 
+(test_thinking.ThinkingTests.test_evidence_rewrite_keeps_context_but_has_no_operations) ... ok
+test_malformed_reasoning_or_truncated_response_is_not_applied 
+(test_thinking.ThinkingTests.test_malformed_reasoning_or_truncated_response_is_not_applied) ... ok
+test_max_is_sent_as_max_with_a_larger_generation_allowance 
+(test_thinking.ThinkingTests.test_max_is_sent_as_max_with_a_larger_generation_allowance) ... ok
+test_research_defaults_to_high_without_changing_other_modules 
+(test_thinking.ThinkingTests.test_research_defaults_to_high_without_changing_other_modules) ... ok
+test_research_endpoint_loads_its_own_effort_setting 
+(test_thinking.ThinkingTests.test_research_endpoint_loads_its_own_effort_setting) ... INFO optics.assistant 
+assistant_turn route=research elapsed_s=0.040 timed_out=False cancelled=False reason=ok
+ok
+test_tool_rounds_replay_full_reasoning_without_exposing_it 
+(test_thinking.ThinkingTests.test_tool_rounds_replay_full_reasoning_without_exposing_it) ... ok
+test_visible_history_has_no_invented_private_reasoning 
+(test_thinking.ThinkingTests.test_visible_history_has_no_invented_private_reasoning) ... ok
+test_real_analysis_tool_is_read_only_and_model_receives_compact_evidence 
+(test_tolerance.ToleranceAgentTests.test_real_analysis_tool_is_read_only_and_model_receives_compact_evidence) ... ok
+test_record_bounds_and_apply_verification 
+(test_tolerance.ToleranceAgentTests.test_record_bounds_and_apply_verification) ... ok
+test_all_candidate_maxima_match_independent_formula_and_recommendation_is_minimax 
+(test_tolerance.ToleranceTests.test_all_candidate_maxima_match_independent_formula_and_recommendation_is_minimax) ... 
+ok
+test_api_echoes_settings_and_rejects_ambiguous_modes 
+(test_tolerance.ToleranceTests.test_api_echoes_settings_and_rejects_ambiguous_modes) ... ok
+test_bounds_unknown_devices_and_unresolvable_error_are_rejected 
+(test_tolerance.ToleranceTests.test_bounds_unknown_devices_and_unresolvable_error_are_rejected) ... ok
+test_input_is_unchanged_and_error_ranges_are_not_clipped_at_nominal_bounds 
+(test_tolerance.ToleranceTests.test_input_is_unchanged_and_error_ranges_are_not_clipped_at_nominal_bounds) ... ok
+test_invalid_deviations_are_counted_and_never_treated_as_stable 
+(test_tolerance.ToleranceTests.test_invalid_deviations_are_counted_and_never_treated_as_stable) ... ok
+test_joint_error_grid_matches_independent_formula_and_units 
+(test_tolerance.ToleranceTests.test_joint_error_grid_matches_independent_formula_and_units) ... ok
+test_model_warnings_exclude_every_candidate_from_recommendation 
+(test_tolerance.ToleranceTests.test_model_warnings_exclude_every_candidate_from_recommendation) ... ok
+test_single_error_has_nine_points_and_other_parameter_is_fixed 
+(test_tolerance.ToleranceTests.test_single_error_has_nine_points_and_other_parameter_is_fixed) ... ok
+test_summary_calculation_preserves_physics_metrics_and_model_warnings 
+(test_tolerance.ToleranceTests.test_summary_calculation_preserves_physics_metrics_and_model_warnings) ... ok
+test_budget_keeps_the_original_apparatus_and_says_progress_remains 
+(test_turn_limits.TurnLimitTests.test_budget_keeps_the_original_apparatus_and_says_progress_remains) ... ok
+test_builder_budget_cancels_and_releases_its_slot 
+(test_turn_limits.TurnLimitTests.test_builder_budget_cancels_and_releases_its_slot) ... INFO optics.assistant 
+assistant_turn route=builder elapsed_s=0.312 timed_out=True cancelled=False reason=budget
+ok
+test_disconnect_aborts_scene_and_legacy_upstream 
+(test_turn_limits.TurnLimitTests.test_disconnect_aborts_scene_and_legacy_upstream) ... INFO optics.assistant 
+assistant_turn route=agent elapsed_s=0.491 timed_out=False cancelled=True reason=cancel
+INFO optics.assistant assistant_turn route=scene elapsed_s=0.281 timed_out=False cancelled=True reason=cancel
+ok
+test_provider_timeout_bounds_connect_and_read 
+(test_turn_limits.TurnLimitTests.test_provider_timeout_bounds_connect_and_read) ... ok
+test_research_silent_upstream_times_out_and_releases_its_slot 
+(test_turn_limits.TurnLimitTests.test_research_silent_upstream_times_out_and_releases_its_slot) ... INFO 
+optics.assistant assistant_turn route=research elapsed_s=0.869 timed_out=True cancelled=False reason=stall
+ok
+test_silent_upstream_times_out_releases_slot_and_logs_without_secrets 
+(test_turn_limits.TurnLimitTests.test_silent_upstream_times_out_releases_slot_and_logs_without_secrets) ... ok
+test_spatial_stop_returns_the_finished_reply_and_frees_the_slot 
+(test_turn_limits.TurnLimitTests.test_spatial_stop_returns_the_finished_reply_and_frees_the_slot) ... INFO 
+optics.assistant assistant_turn route=builder elapsed_s=0.038 timed_out=False cancelled=True reason=cancel
+ok
+test_turn_budget_aborts_an_upstream_that_keeps_sending 
+(test_turn_limits.TurnLimitTests.test_turn_budget_aborts_an_upstream_that_keeps_sending) ... INFO optics.assistant 
+assistant_turn route=agent elapsed_s=0.506 timed_out=True cancelled=False reason=budget
+ok
+test_user_stop_keeps_finished_steps_and_drops_the_one_still_running 
+(test_turn_limits.TurnLimitTests.test_user_stop_keeps_finished_steps_and_drops_the_one_still_running) ... ok
+test_calculate_edit_calculate_and_repeat_retains_each_stage_and_references (test_unified_conversation.UnifiedConversati
+onTests.test_calculate_edit_calculate_and_repeat_retains_each_stage_and_references) ... ok
+test_computation_failure_after_edit_disallows_partial_application 
+(test_unified_conversation.UnifiedConversationTests.test_computation_failure_after_edit_disallows_partial_application) 
+... ok
+test_failed_edit_keeps_original_and_edit_after_computation_preserves_evidence (test_unified_conversation.UnifiedConvers
+ationTests.test_failed_edit_keeps_original_and_edit_after_computation_preserves_evidence) ... ok
+test_greeting_and_concept_use_same_rules_without_builder 
+(test_unified_conversation.UnifiedConversationTests.test_greeting_and_concept_use_same_rules_without_builder) ... ok
+test_later_failure_or_incomplete_turn_keeps_candidate_readings_but_disallows_application (test_unified_conversation.Uni
+fiedConversationTests.test_later_failure_or_incomplete_turn_keeps_candidate_readings_but_disallows_application) ... ok
+test_modify_delegates_and_recomputes_then_keeps_same_object 
+(test_unified_conversation.UnifiedConversationTests.test_modify_delegates_and_recomputes_then_keeps_same_object) ... ok
+test_object_comparison_keeps_its_original_versions 
+(test_unified_conversation.UnifiedConversationTests.test_object_comparison_keeps_its_original_versions) ... ok
+test_api_identity_and_input_validation 
+(test_wave_superposition_scene.WaveSuperpositionTests.test_api_identity_and_input_validation) ... ok
+test_comparisons_do_not_change_parameters 
+(test_wave_superposition_scene.WaveSuperpositionTests.test_comparisons_do_not_change_parameters) ... ok
+test_formula_forward_inverse_and_degenerate_targets 
+(test_wave_superposition_scene.WaveSuperpositionTests.test_formula_forward_inverse_and_degenerate_targets) ... ok
+test_inverse_phase_reachable_ranges_and_no_unintended_edit 
+(test_wave_superposition_scene.WaveSuperpositionTests.test_inverse_phase_reachable_ranges_and_no_unintended_edit) ... 
+ok
+test_limits_and_undefined_phase (test_wave_superposition_scene.WaveSuperpositionTests.test_limits_and_undefined_phase) 
+... ok
+test_numerical_period_average_and_position_invariance 
+(test_wave_superposition_scene.WaveSuperpositionTests.test_numerical_period_average_and_position_invariance) ... ok
+test_ai_targets_do_not_change_source_or_plate 
+(test_waveplate_scene.WaveplateTests.test_ai_targets_do_not_change_source_or_plate) ... ok
+test_api_formula_and_input_domains (test_waveplate_scene.WaveplateTests.test_api_formula_and_input_domains) ... ok
+test_independent_rotation_ellipse_power_and_degeneracy 
+(test_waveplate_scene.WaveplateTests.test_independent_rotation_ellipse_power_and_degeneracy) ... ok
+test_api_snapshot_curve_and_validation 
+(test_young_double_slit_scene.YoungDoubleSlitTests.test_api_snapshot_curve_and_validation) ... ok
+test_assistant_targets_preserve_apparatus_and_read_only_turns 
+(test_young_double_slit_scene.YoungDoubleSlitTests.test_assistant_targets_preserve_apparatus_and_read_only_turns) ... 
+ok
+test_comparison_monotonic_spacing_and_no_mutation 
+(test_young_double_slit_scene.YoungDoubleSlitTests.test_comparison_monotonic_spacing_and_no_mutation) ... ok
+test_exact_targets_and_parameter_corners 
+(test_young_double_slit_scene.YoungDoubleSlitTests.test_exact_targets_and_parameter_corners) ... ok
+test_formula_units_and_inverse_spacing 
+(test_young_double_slit_scene.YoungDoubleSlitTests.test_formula_units_and_inverse_spacing) ... ok
+test_geometry_and_independent_time_average 
+(test_young_double_slit_scene.YoungDoubleSlitTests.test_geometry_and_independent_time_average) ... ok
+
+----------------------------------------------------------------------
+Ran 511 tests in 19.924s
+
+OK

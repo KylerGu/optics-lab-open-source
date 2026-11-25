@@ -1,0 +1,143 @@
+{
+  "task_id": "T04",
+  "repeat": 2,
+  "arm": "platform",
+  "started_at": "2026-10-08T07:21:01.752655-07:00",
+  "requestId": "evaluation-T04-2",
+  "inputSnapshot": {
+    "version": 1,
+    "sceneId": "diffraction-0",
+    "parameters": {
+      "wavelengthNm": 532.0,
+      "slitWidthMm": 0.05,
+      "screenDistanceM": 0.5,
+      "observationMm": 7.0
+    }
+  },
+  "state": {
+    "version": 1,
+    "sceneId": "diffraction-0",
+    "parameters": {
+      "wavelengthNm": 532.0,
+      "slitWidthMm": 0.05,
+      "screenDistanceM": 0.5,
+      "observationMm": 7.0
+    }
+  },
+  "changed": false,
+  "answer": "当前参数（λ=532 nm，a=0.05 mm，L=0.5 m，y=7 mm）：\n\n- 中央亮纹宽度 w = 10.6406023262 mm（两第一暗纹位置 ±5.3203011631 mm）。\n- 该宽度由 a sinθ₁=λ 精确解 w=2Lλ/√(a²−λ²) 给出，未用近轴 w≈2λL/a 近似。\n- 观察点相对光强 I/I₀ = 0.0410021150152，其中 sinθ=y/√(L²+y²)，β=πa sinθ/λ。\n- 远场指标 a²/(λL)=0.00939850≤0.1，一维标量远场模型适用；忽略有限缝高与偏振。\n\n```json\n{\"width_mm\": 10.640602326214315, \"intensity\": 0.04100211501522241}\n```",
+  "evidence": {
+    "input": {
+      "version": 1,
+      "sceneId": "diffraction-0",
+      "parameters": {
+        "wavelengthNm": 532.0,
+        "slitWidthMm": 0.05,
+        "screenDistanceM": 0.5,
+        "observationMm": 7.0
+      }
+    },
+    "modelVersion": "single-slit-1",
+    "scope": "单色平行光均匀正入射长狭缝，采用一维标量远场衍射。θ=atan(y/L)，β=πa sinθ/λ，I/I₀=(sinβ/β)²；中央光强为1。忽略有限缝高、偏振及近场效应。缝宽局部放大，屏上坐标按毫米标尺。所有参数满足a²/(λL)≤0.1。",
+    "status": "旁侧条纹",
+    "metrics": [
+      {
+        "key": "centralWidthMm",
+        "label": "中央亮纹宽度",
+        "value": 10.640602326214315,
+        "unit": "mm",
+        "note": "两侧第一暗纹之间的距离 w"
+      },
+      {
+        "key": "intensity",
+        "label": "观察点相对光强",
+        "value": 0.04100211501522241,
+        "unit": "",
+        "note": "I/I₀；中央峰为1，不代表总功率"
+      },
+      {
+        "key": "firstMinimumMm",
+        "label": "第一暗纹位置",
+        "value": 5.320301163107158,
+        "unit": "mm",
+        "note": "上方第一暗纹 y₁；下方为 −y₁"
+      },
+      {
+        "key": "thetaDeg",
+        "label": "衍射角",
+        "value": 0.8020885128056375,
+        "unit": "°",
+        "note": "θ=atan(y/L)，上方为正"
+      },
+      {
+        "key": "fresnelNumber",
+        "label": "远场条件指标",
+        "value": 0.009398496240601505,
+        "unit": "",
+        "note": "a²/(λL)≤0.1；所有可调参数均满足"
+      }
+    ],
+    "warnings": []
+  },
+  "scans": [],
+  "trace": [
+    {
+      "name": "calculate_scene",
+      "status": "ok"
+    }
+  ],
+  "error": null,
+  "seconds": 4.810696900000039,
+  "model_calls": [
+    {
+      "seconds": 1.9672964999990654,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 2675,
+        "completion_tokens": 30,
+        "total_tokens": 2705,
+        "prompt_tokens_details": {
+          "cached_tokens": 2432
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 7
+        },
+        "prompt_cache_hit_tokens": 2432,
+        "prompt_cache_miss_tokens": 243
+      }
+    },
+    {
+      "seconds": 1.8073163999979442,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 3165,
+        "completion_tokens": 214,
+        "total_tokens": 3379,
+        "prompt_tokens_details": {
+          "cached_tokens": 2688
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "prompt_cache_hit_tokens": 2688,
+        "prompt_cache_miss_tokens": 477
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "width_mm": {
+        "expected": 10.640602326214315,
+        "actual": 10.640602326214315,
+        "passed": true
+      },
+      "intensity": {
+        "expected": 0.04100211501522241,
+        "actual": 0.04100211501522241,
+        "passed": true
+      }
+    }
+  }
+}

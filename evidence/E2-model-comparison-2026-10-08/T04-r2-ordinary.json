@@ -1,0 +1,45 @@
+{
+  "task_id": "T04",
+  "repeat": 2,
+  "arm": "ordinary",
+  "started_at": "2026-10-08T07:21:01.752259-07:00",
+  "answer": "按当前参数计算：\n\n- 波长 λ = 532 nm = 5.32×10⁻⁷ m  \n- 缝宽 a = 0.05 mm = 5.0×10⁻⁵ m  \n- 屏幕距离 L = 0.5 m  \n- 观察位置 y = 7.0 mm = 7.0×10⁻³ m  \n\n中央亮纹完整宽度由第一暗纹 \\(a\\sin\\theta_1=\\lambda\\) 给出，因此  \n\\[\nw=2L\\tan\\theta_1\n=2L\\frac{\\lambda/a}{\\sqrt{1-(\\lambda/a)^2}}\n=2L\\frac{\\lambda}{\\sqrt{a^2-\\lambda^2}}\n\\]\n计算得：\n\\[\nw \\approx 10.640602326214315\\ \\text{mm}\n\\]\n\n观察点方向采用精确关系：\n\\[\n\\sin\\theta=\\frac{y}{\\sqrt{L^2+y^2}}\n\\]\n\\[\n\\beta=\\frac{\\pi a\\sin\\theta}{\\lambda}\\approx 4.133269503631754\n\\]\n\\[\n\\frac{I}{I_0}=\\left(\\frac{\\sin\\beta}{\\beta}\\right)^2\n\\approx 0.04100211501524\n\\]\n\n{\"width_mm\": 10.640602326214315, \"intensity\": 0.04100211501524}",
+  "trace": [],
+  "error": null,
+  "seconds": 98.60734020000018,
+  "model_calls": [
+    {
+      "seconds": 97.57485139999699,
+      "status": 200,
+      "usage": {
+        "prompt_tokens": 1909,
+        "completion_tokens": 26137,
+        "total_tokens": 28046,
+        "prompt_tokens_details": {
+          "cached_tokens": 1664
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 25849
+        },
+        "prompt_cache_hit_tokens": 1664,
+        "prompt_cache_miss_tokens": 245
+      }
+    }
+  ],
+  "score": {
+    "format_complete": true,
+    "correct": true,
+    "items": {
+      "width_mm": {
+        "expected": 10.640602326214315,
+        "actual": 10.640602326214315,
+        "passed": true
+      },
+      "intensity": {
+        "expected": 0.04100211501522241,
+        "actual": 0.04100211501524,
+        "passed": true
+      }
+    }
+  }
+}
