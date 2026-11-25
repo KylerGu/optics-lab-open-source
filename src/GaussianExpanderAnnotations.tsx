@@ -4,8 +4,8 @@ import { type ExpanderParameters, type gaussianExpander } from './gaussianExpand
 export type ExpanderAnnotation = Exclude<keyof ExpanderParameters, 'firstKind' | 'wavelengthNm'> | 'spacing' | 'firstRadius' | 'secondRadius' | 'observationRadius';
 const KEYS: ExpanderAnnotation[] = ['waistMm', 'waistPositionMm', 'firstFocalMm', 'firstPositionMm', 'secondFocalMm', 'secondPositionMm', 'observationMm', 'spacing', 'firstRadius', 'secondRadius', 'observationRadius'];
 export const isExpanderAnnotation = (key: string): key is ExpanderAnnotation => (KEYS as string[]).includes(key);
-export const DEFAULT_EXPANDER_ANNOTATIONS: ExpanderAnnotation[] = ['waistPositionMm', 'firstPositionMm', 'secondPositionMm', 'observationMm', 'observationRadius'];
-const STORAGE_KEY = 'optics-expander-annotations:v1';
+export const DEFAULT_EXPANDER_ANNOTATIONS: ExpanderAnnotation[] = [];
+const STORAGE_KEY = 'optics-expander-annotations:v2';
 export function readExpanderAnnotations(): ExpanderAnnotation[] {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? 'null');

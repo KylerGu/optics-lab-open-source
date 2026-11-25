@@ -2,9 +2,9 @@ import type { ResonatorParameters } from './resonator';
 import { resonator } from './resonator';
 export const ANNOTATIONS = ['lengthMm', 'firstRadiusMm', 'secondRadiusMm', 'observationMm', 'waistPosition', 'waistRadius', 'firstSpot', 'secondSpot', 'observationRadius'] as const;
 export type Annotation = typeof ANNOTATIONS[number];
-export const DEFAULT_ANNOTATIONS: Annotation[] = ['lengthMm', 'waistPosition', 'observationMm', 'observationRadius'];
+export const DEFAULT_ANNOTATIONS: Annotation[] = [];
 export function readAnnotations(): Annotation[] {
-  try { const a = JSON.parse(localStorage.getItem('optics-resonator-annotations:v1') ?? 'null'); if (Array.isArray(a)) return a.filter((k): k is Annotation => ANNOTATIONS.includes(k)); } catch { /* Use defaults. */ }
+  try { const a = JSON.parse(localStorage.getItem('optics-resonator-annotations:v2') ?? 'null'); if (Array.isArray(a)) return a.filter((k): k is Annotation => ANNOTATIONS.includes(k)); } catch { /* Use defaults. */ }
   return [...DEFAULT_ANNOTATIONS];
 }
 export default function ResonatorAnnotations({ parameters: p, layers, width, height, margin, x, y }: { parameters: ResonatorParameters; layers: Annotation[]; width: number; height: number; margin: { left: number; right: number; top: number; bottom: number }; x: (z: number) => number; y: (r: number) => number }) {

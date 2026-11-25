@@ -4,7 +4,7 @@ import { laserGain, GAIN_FIELDS, DEFAULT_GAIN, type LaserGainParameters } from '
 export const GAIN_LAYERS = ['lengthMm', 'smallSignalGain', 'probeIntensity', 'thresholdGain', 'steadyIntensity', 'outputIntensity'] as const;
 export type GainLayer = typeof GAIN_LAYERS[number];
 export type GainTab = 'output' | 'saturation';
-export const DEFAULT_GAIN_LAYERS: GainLayer[] = ['lengthMm', 'smallSignalGain', 'thresholdGain', 'probeIntensity'];
+export const DEFAULT_GAIN_LAYERS: GainLayer[] = [];
 type View = { startX: number; spanX: number; startY: number; spanY: number; zoom: number };
 const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const fmt = (v: number) => v !== 0 && (Math.abs(v) < .0001 || Math.abs(v) > 1e5) ? v.toExponential(2) : Number(v.toPrecision(4)).toString();

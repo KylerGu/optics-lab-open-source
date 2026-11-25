@@ -19,8 +19,8 @@ import './four-f.css';
 type Field = keyof FourFParameters;
 type Annotation = keyof FourFParameters | 'transmission' | 'cutoffFrequency' | 'intensity';
 const ANNOTATIONS: Annotation[] = ['wavelengthNm','periodMm','waistMm','modulation','focalLengthMm','filterWidthUm','filterOffsetUm','observationMm','transmission','cutoffFrequency','intensity'];
-const DEFAULT_ANNOTATIONS: Annotation[] = ['filterWidthUm','filterOffsetUm','focalLengthMm','observationMm'];
-const ANNOTATION_KEY = 'optics-fourF-lens-annotations:v1';
+const DEFAULT_ANNOTATIONS: Annotation[] = [];
+const ANNOTATION_KEY = 'optics-fourF-lens-annotations:v2';
 const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
 const fmt = (n: number) => Math.abs(n) < 1e-10 ? '0' : Math.abs(n) < .0001 ? n.toExponential(3) : Number(n.toFixed(4)).toString();
 function readFourF() {

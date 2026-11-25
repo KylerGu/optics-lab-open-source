@@ -14,12 +14,12 @@ import './point-source.css';
 
 type Annotation = keyof PointParameters | 'illuminance';
 const ANNOTATIONS: Annotation[] = ['intensityCd', 'distanceM', 'illuminance'];
-const ANNOTATION_KEY = 'optics-point-source-annotations:v1';
+const ANNOTATION_KEY = 'optics-point-source-annotations:v2';
 const equation = renderToString('E=\\frac{I}{r^2}', { displayMode: true, throwOnError: false });
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 function readAnnotations(): Annotation[] {
   try { const a = JSON.parse(localStorage.getItem(ANNOTATION_KEY) ?? 'null'); if (Array.isArray(a)) return a.filter((k): k is Annotation => ANNOTATIONS.includes(k)); } catch { /* Optional preference. */ }
-  return [...ANNOTATIONS];
+  return [];
 }
 function QuantityLabel({ label, symbol, active, onClick }: { label: string; symbol: string; active: boolean; onClick: () => void }) {
   return <button className="resonator-quantity-label" aria-label={label} aria-pressed={active} title={active ? '点击隐藏图中标注' : '点击显示图中标注'} onClick={onClick}>{label}<i className="gs-quantity-symbol">{symbol}</i></button>;
@@ -118,7 +118,7 @@ export default function PointSourceScene({ onDirectory, assistantOpen, onCloseAs
     if (previous && sceneKey(pointState(previous)) === sceneKey(before)) { dispatch({ type: 'undo' }); return true; }
     return applyAssistant(before);
   };
-  const reset = () => { finish(); dispatch({ type: 'commit', parameters: { ...DEFAULT_POINT } }); setAnnotations([...ANNOTATIONS]); };
+  const reset = () => { finish(); dispatch({ type: 'commit', parameters: { ...DEFAULT_POINT } }); setAnnotations([]); };
 
   return <section ref={root} className={`gaussian-scene gaussian-focus-scene point-source-scene ${layout.resizing ? 'gs-panel-resizing' : ''}`} aria-label="点光源照度与距离场景">
     <div className="gs-heading"><div className="gs-title"><button className="icon-button" aria-label="返回仿真场景库" onClick={onDirectory}><ChevronLeft size={20}/></button><h1>点光源照度与距离</h1></div><div className="gs-heading-actions"><SceneAssistantToggle/><button className={`outline-button${formulaOpen ? " is-formula-open" : ""}`} aria-expanded={formulaOpen} onClick={() => { finish(); setFormulaOpen(open => !open); }}><Sigma size={15}/>实时公式</button><button className="icon-button" aria-label="全屏查看场景" onClick={() => void (document.fullscreenElement ? document.exitFullscreen() : root.current?.requestFullscreen())?.catch(() => setNotice('浏览器未开启全屏。'))}><Maximize size={18}/></button></div></div>

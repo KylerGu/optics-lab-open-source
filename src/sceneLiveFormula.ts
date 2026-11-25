@@ -1,5 +1,6 @@
 import { type FormulaId, type FormulaValues } from './formulaCatalog';
 import { type OpticsFormula } from './opticsKnowledgeModel';
+import { formatCompactNumber, formatSmartUnit } from './smartUnit';
 
 export interface LiveSubstitution {
   latex: string;
@@ -27,91 +28,13 @@ export function formatLiveNumber(value: number | undefined | null, digits = 4): 
 }
 
 /** Plain text formatter for UI chips and tooltips (no LaTeX escapes). */
-export function formatChipNumber(value: number | undefined | null, digits = 4): string {
-  if (value === undefined || value === null || Number.isNaN(value)) return '—';
-  if (!Number.isFinite(value)) return value > 0 ? '∞' : '-∞';
-  if (Object.is(value, -0) || Math.abs(value) < 1e-12) return '0';
-  const abs = Math.abs(value);
-  if (abs >= 1e5 || abs < 1e-3) return value.toExponential(2);
-  const rounded = Number(value.toPrecision(digits));
-  if (Math.abs(rounded) >= 1000) return String(Math.round(rounded * 10) / 10);
-  return String(rounded);
-}
+export const formatChipNumber = formatCompactNumber;
 
 /**
  * Auto-scale physical units for chip previews & tooltips across all scenes so
  * bottom formula dock readouts match the smart units shown in right result panels.
  */
-export function formatSmartQuantity(
-  value: number | undefined | null,
-  rawUnit: string,
-  digits = 4,
-): { valueText: string; unit: string } {
-  const cleanUnit = rawUnit === '无量纲' ? '' : rawUnit;
-  if (value === undefined || value === null || Number.isNaN(value)) {
-    return { valueText: '—', unit: '' };
-  }
-  if (!Number.isFinite(value)) {
-    return { valueText: value > 0 ? '∞' : '-∞', unit: '' };
-  }
-  if (Object.is(value, -0) || Math.abs(value) < 1e-12) {
-    return { valueText: '0', unit: cleanUnit };
-  }
-
-  let scaled = value;
-  let unit = cleanUnit;
-  const abs = Math.abs(value);
-
-  if (unit === 'mm') {
-    if (abs < 0.0001) {
-      scaled = value * 1e6;
-      unit = 'nm';
-    } else if (abs < 0.1) {
-      scaled = value * 1000;
-      unit = 'μm';
-    } else if (abs >= 1e6) {
-      scaled = value / 1e6;
-      unit = 'km';
-    } else if (abs >= 1000) {
-      scaled = value / 1000;
-      unit = 'm';
-    }
-  } else if (unit === 'μm' || unit === 'µm') {
-    if (abs < 1) {
-      scaled = value * 1000;
-      unit = 'nm';
-    } else if (abs >= 1e6) {
-      scaled = value / 1e6;
-      unit = 'm';
-    } else if (abs >= 1000) {
-      scaled = value / 1000;
-      unit = 'mm';
-    } else {
-      unit = 'μm';
-    }
-  } else if (unit === 'm') {
-    if (abs < 0.001) {
-      scaled = value * 1e6;
-      unit = 'μm';
-    } else if (abs < 1) {
-      scaled = value * 1000;
-      unit = 'mm';
-    } else if (abs >= 1000) {
-      scaled = value / 1000;
-      unit = 'km';
-    }
-  } else if (unit === 'mrad') {
-    if (abs < 0.01) {
-      scaled = value * 1000;
-      unit = 'μrad';
-    } else if (abs >= 1000) {
-      scaled = value / 1000;
-      unit = 'rad';
-    }
-  }
-
-  return { valueText: formatChipNumber(scaled, digits), unit };
-}
+export const formatSmartQuantity = formatSmartUnit;
 
 function parenIfNeg(value: number, digits = 4): string {
   const s = formatLiveNumber(value, digits);

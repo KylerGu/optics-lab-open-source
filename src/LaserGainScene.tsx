@@ -49,11 +49,11 @@ export default function LaserGainScene({ onDirectory, assistantOpen, onCloseAssi
   const pending = useRef<LaserGainParameters | null>(null), gesture = useRef(false), raf = useRef<number | null>(null);
   const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false), [formulaTopic, setFormulaTopic] = useState<string>('threshold');
   const openFormulaTopic = (topicId: string) => { finish(); setFormulaTopic(topicId); setFormulaOpen(true); };
-  const [annotations, setAnnotations] = useState<GainLayer[]>(() => { try { const a = JSON.parse(localStorage.getItem('optics-gain-annotations:v1') ?? 'null'); if (Array.isArray(a)) return a.filter((k): k is GainLayer => GAIN_LAYERS.includes(k)); } catch { /* Use defaults. */ } return [...DEFAULT_GAIN_LAYERS]; });
+  const [annotations, setAnnotations] = useState<GainLayer[]>(() => { try { const a = JSON.parse(localStorage.getItem('optics-gain-annotations:v2') ?? 'null'); if (Array.isArray(a)) return a.filter((k): k is GainLayer => GAIN_LAYERS.includes(k)); } catch { /* Use defaults. */ } return [...DEFAULT_GAIN_LAYERS]; });
   const annotated = (key: GainLayer) => annotations.includes(key);
   const toggleAnnotation = (key: GainLayer) => setAnnotations(layers => layers.includes(key) ? layers.filter(k => k !== key) : [...layers, key]);
   const quantityLabel = (key: GainLayer, label: string, symbol?: string) => <QuantityLabel label={label} active={annotated(key)} onClick={() => toggleAnnotation(key)}>{label}{symbol && <i className="gs-quantity-symbol">{symbol}</i>}</QuantityLabel>;
-  useEffect(() => { try { localStorage.setItem('optics-gain-annotations:v1', JSON.stringify(annotations)); } catch { /* Labels remain usable without storage. */ } }, [annotations]);
+  useEffect(() => { try { localStorage.setItem('optics-gain-annotations:v2', JSON.stringify(annotations)); } catch { /* Labels remain usable without storage. */ } }, [annotations]);
   const [tab, setTab] = useState<GainTab>('output'), [resetView, setResetView] = useState(0);
   const [notice, setNotice] = useState(''), [saveFailed, setSaveFailed] = useState(false);
   const root = useRef<HTMLElement>(null), workspace = useRef<HTMLDivElement>(null);

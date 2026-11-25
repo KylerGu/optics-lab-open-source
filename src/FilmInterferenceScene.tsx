@@ -12,7 +12,7 @@ import './gaussian-scene.css';
 import './gaussian-focus.css';
 import './resonator-scene.css';
 import './film-interference.css';
-const ANNOTATION_KEY='optics-film-annotations:v1',DEFAULT_ANNOTATIONS=['thicknessNm','incidentAngleDeg','observationRadiusMm','localThickness','intensity','reflectance'];
+const ANNOTATION_KEY='optics-film-annotations:v2',DEFAULT_ANNOTATIONS:string[]=[];
 function Quantity({name,symbol,quantity,annotations,toggle}:{name:string;symbol:string;quantity:string;annotations:string[];toggle:(key:string)=>void}){return <button type="button" className="resonator-quantity-label" data-quantity={quantity} aria-label={name} aria-pressed={annotations.includes(quantity)} style={{'--quantity-color':FILM_COLORS[quantity]} as CSSProperties} title={FILM_MEANINGS[quantity]+' 点击显示或隐藏图中标注。'} onClick={()=>toggle(quantity)}>{name}<i className="gs-quantity-symbol">{symbol}</i></button>;}
 function Parameter({field,value,onChange,onStart,onFinish,annotations,toggle}:{field:typeof FILM_FIELDS[number];value:number;onChange:(key:keyof FilmParameters,value:number)=>void;onStart:()=>void;onFinish:()=>void;annotations:string[];toggle:(key:string)=>void}){
   const [draft,setDraft]=useState(fmt(value)),[error,setError]=useState(false);useEffect(()=>{setDraft(fmt(value));setError(false);},[value]);
