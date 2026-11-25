@@ -199,7 +199,6 @@ export default function SceneFormulaDock({
                       <span className="sf-sym-pill-math">
                         {q.symbolLatex ? <KatexInline latex={q.symbolLatex} /> : q.symbolText}
                       </span>
-                      <span className="sf-sym-pill-label">{q.label}</span>
                     </button>
                   );
                 })}

@@ -54,6 +54,35 @@ function unitTex(unit: string): string {
   return String.raw`\ \text{${unit}}`;
 }
 
+function formatGaussianLengthResultTex(mm: number): string {
+  if (!Number.isFinite(mm)) return String.raw`\mathbf{\infty}`;
+  const abs = Math.abs(mm);
+  if (abs === 0) return String.raw`\mathbf{0}\ \text{mm}`;
+  if (abs < 0.1) {
+    const um = Number((mm * 1000).toFixed(abs < 0.01 ? 2 : 1));
+    return String.raw`${formatLiveNumber(mm, 3)}\ \text{mm}\ (\mathbf{${um}\ \mu\text{m}})`;
+  }
+  if (abs < 1000) {
+    const digits = abs < 1 ? 3 : abs < 100 ? 2 : 1;
+    return String.raw`\mathbf{${Number(mm.toFixed(digits))}}\ \text{mm}`;
+  }
+  if (abs < 1e6) {
+    const m = mm / 1000;
+    const digits = Math.abs(m) < 100 ? 2 : 1;
+    return String.raw`${Math.round(mm)}\ \text{mm}\ (\mathbf{${Number(m.toFixed(digits))}\ \text{m}})`;
+  }
+  const km = mm / 1e6;
+  return String.raw`\mathbf{${Number(km.toFixed(Math.abs(km) < 10 ? 2 : 1))}}\ \text{km}`;
+}
+
+function formatGaussianAngleResultTex(mrad: number): string {
+  const abs = Math.abs(mrad);
+  if (abs < 0.01) return String.raw`\mathbf{${Number((mrad * 1000).toFixed(2))}}\ \mu\text{rad}`;
+  if (abs >= 1000) return String.raw`\mathbf{${Number((mrad / 1000).toFixed(2))}}\ \text{rad}`;
+  const digits = abs < 1 ? 3 : abs < 10 ? 2 : 1;
+  return String.raw`\mathbf{${Number(mrad.toFixed(digits))}}\ \text{mrad}`;
+}
+
 export function buildGaussianLiveSubstitution(id: FormulaId, values: FormulaValues): LiveSubstitution {
   const lambdaMm = values.wavelengthNm * 1e-6;
   const w0 = values.waistMm;
@@ -67,15 +96,15 @@ export function buildGaussianLiveSubstitution(id: FormulaId, values: FormulaValu
       const farTerm = (lambdaMm * d) / (Math.PI * w0);
       return {
         outputKey: 'w',
-        latex: String.raw`w(z) = \sqrt{${formatLiveNumber(w0)}^2 + ${formatLiveNumber(farTerm)}^2} = \mathbf{${formatLiveNumber(w)}}\ \text{mm}`,
-        note: `其中衍射项 λd/(πw₀) = ${formatChipNumber(farTerm)} mm（λ = ${formatChipNumber(values.wavelengthNm)} nm，d = ${formatChipNumber(d)} mm，z_R = ${formatChipNumber(zR)} mm）。`,
+        latex: String.raw`w(z) = \sqrt{${formatLiveNumber(w0, 3)}^2 + ${formatLiveNumber(farTerm, 3)}^2} = ${formatGaussianLengthResultTex(w)}`,
+        note: `其中衍射项 λd/(πw₀) = ${formatChipNumber(farTerm, 3)} mm（λ = ${formatChipNumber(values.wavelengthNm)} nm，d = ${formatChipNumber(d, 3)} mm，z_R = ${zR >= 1000 ? `${Number((zR / 1000).toFixed(2))} m` : `${formatChipNumber(zR, 3)} mm`}）。`,
       };
     }
     case 'rayleigh':
       return {
         outputKey: 'zR',
-        latex: String.raw`z_R = \frac{\pi \times ${formatLiveNumber(w0)}^2}{${formatLiveNumber(values.wavelengthNm)}\times 10^{-6}} = \mathbf{${formatLiveNumber(zR)}}\ \text{mm}`,
-        note: `从束腰传播 ${formatChipNumber(zR)} mm 后，光斑半径增至 √2 w₀ ≈ ${formatChipNumber(w0 * Math.SQRT2)} mm。`,
+        latex: String.raw`z_R = \frac{\pi \times ${formatLiveNumber(w0, 3)}^2}{${formatLiveNumber(values.wavelengthNm)}\times 10^{-6}} = ${formatGaussianLengthResultTex(zR)}`,
+        note: `传播一个瑞利长度后，光斑半径增至 √2 w₀ ≈ ${formatChipNumber(w0 * Math.SQRT2, 3)} mm。`,
       };
     case 'divergence': {
       const slope = lambdaMm / (Math.PI * w0);
@@ -83,10 +112,10 @@ export function buildGaussianLiveSubstitution(id: FormulaId, values: FormulaValu
       const relErrPct = Math.abs(thetaMrad - exactAtanMrad) / Math.max(exactAtanMrad, 1e-12) * 100;
       return {
         outputKey: 'theta',
-        latex: String.raw`\theta = \arctan\!\left(\frac{${formatLiveNumber(values.wavelengthNm)}\times 10^{-6}}{\pi \times ${formatLiveNumber(w0)}}\right) = ${formatLiveNumber(exactAtanMrad)}\ \text{mrad} \approx \mathbf{${formatLiveNumber(thetaMrad)}}\ \text{mrad}`,
+        latex: String.raw`\theta = \arctan\!\left(\frac{${formatLiveNumber(values.wavelengthNm)}\times 10^{-6}}{\pi \times ${formatLiveNumber(w0, 3)}}\right) \approx ${formatGaussianAngleResultTex(thetaMrad)}`,
         note: relErrPct > 0.5
-          ? `当前发散角较大（tan θ = ${formatChipNumber(slope)}），小角度近似与 arctan 相差约 ${formatChipNumber(relErrPct, 2)}%，近轴模型精度下降。`
-          : `tan θ = w₀/z_R = ${formatChipNumber(slope)} ≪ 1，因此 arctan(tan θ) 与小角度近似 λ/(πw₀) 几乎重合。`,
+          ? `当前发散角较大（tan θ = ${formatChipNumber(slope, 3)}），小角度近似与 arctan 相差约 ${formatChipNumber(relErrPct, 2)}%。`
+          : undefined,
       };
     }
     case 'curvature': {
@@ -100,7 +129,7 @@ export function buildGaussianLiveSubstitution(id: FormulaId, values: FormulaValu
       const R = d + (zR * zR) / d;
       return {
         outputKey: 'R',
-        latex: String.raw`R(z) = ${formatLiveNumber(d)} + \frac{${formatLiveNumber(zR)}^2}{${formatLiveNumber(d)}} = \mathbf{${formatLiveNumber(R)}}\ \text{mm}`,
+        latex: String.raw`R(z) = ${formatLiveNumber(d, 3)} + \frac{${formatLiveNumber(zR, 3)}^2}{${formatLiveNumber(d, 3)}} = ${formatGaussianLengthResultTex(R)}`,
         note: Math.abs(d - zR) / zR < 0.08 ? '当前接近 d = z_R，波前弯曲程度达到最弯（R ≈ 2z_R）。' : undefined,
       };
     }
@@ -110,7 +139,7 @@ export function buildGaussianLiveSubstitution(id: FormulaId, values: FormulaValu
       const pct = Math.exp((-2 * r * r) / (wPlane * wPlane)) * 100;
       return {
         outputKey: 'I',
-        latex: String.raw`\frac{I(${formatLiveNumber(r)})}{I(0)} = \exp\!\left(-\frac{2\times ${formatLiveNumber(r)}^2}{${formatLiveNumber(wPlane)}^2}\right) = \mathbf{${formatLiveNumber(pct)}}\%`,
+        latex: String.raw`\frac{I(${formatLiveNumber(r, 3)})}{I(0)} = \exp\!\left(-\frac{2\times ${formatLiveNumber(r, 3)}^2}{${formatLiveNumber(wPlane, 3)}^2}\right) = \mathbf{${formatLiveNumber(pct, 3)}}\%`,
         note: Math.abs(r - wPlane) / Math.max(wPlane, 1e-9) < 0.02 ? '此处 r = w(z)，光强恰好降为中心峰值的 1/e² ≈ 13.5%。' : undefined,
       };
     }
