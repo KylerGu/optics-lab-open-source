@@ -20,8 +20,8 @@ import Michelson3D from './Michelson3D';
 type Field = keyof MichelsonParameters;
 type Annotation = MichelsonAnnotation;
 const ANNOTATIONS=Object.keys(MICHELSON_QUANTITIES) as Annotation[];
-const DEFAULT_ANNOTATIONS:Annotation[]=['observationRadiusMm','arm1Mm','arm2Mm','intensity'];
-const ANNOTATION_KEY='optics-michelson-annotations:v3';
+const DEFAULT_ANNOTATIONS:Annotation[]=[];
+const ANNOTATION_KEY='optics-michelson-annotations:v4';
 const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
 const fmtMm = (n:number) => Number(n.toFixed(6)).toString();
 const fmt = (n: number) => Math.abs(n) < 1e-10 ? '0' : Math.abs(n) < .0001 ? n.toExponential(3) : Number(n.toFixed(4)).toString();
@@ -33,8 +33,6 @@ function readAnnotations(): Annotation[] {
   try {
     const stored=localStorage.getItem(ANNOTATION_KEY);
     if(stored){const a=JSON.parse(stored);if(Array.isArray(a))return a.filter((k):k is Annotation=>ANNOTATIONS.includes(k));}
-    const legacy=JSON.parse(localStorage.getItem('optics-michelson-annotations:v2')??localStorage.getItem('optics-michelson-annotations:v1')??'null');
-    if(Array.isArray(legacy))return DEFAULT_ANNOTATIONS.filter(k=>legacy.includes(k));
   } catch { /* Optional preferences. */ }
   return [...DEFAULT_ANNOTATIONS];
 }

@@ -8,43 +8,20 @@ import { historyReducer, parseExperiment, type Experiment, type History } from '
 import { GAUSSIAN_DRAFT_KEY, experimentFromGaussianScene, gaussianBeam, gaussianElements, gaussianSceneState, makeGaussianScene } from './gaussianBeam';
 import { experimentKey } from './simulation';
 import { useScenePanelWidth } from './useScenePanelWidth';
+import { formatSmartUnit, snapLogValue } from './smartUnit';
 import './gaussian-clean.css';
 
 const display = (value: number, digits = 3) => Number(value.toFixed(digits)).toString();
 function formatLength(mm: number): { value: string; unit: string } {
-  if (!Number.isFinite(mm)) return { value: '∞', unit: '' };
-  const abs = Math.abs(mm);
-  if (abs === 0) return { value: '0', unit: 'mm' };
-  if (abs < 0.1) {
-    const um = mm * 1000;
-    return { value: Number(um.toFixed(abs < 0.01 ? 2 : 1)).toString(), unit: 'μm' };
-  }
-  if (abs < 1000) {
-    const digits = abs < 1 ? 3 : abs < 100 ? 2 : 1;
-    return { value: Number(mm.toFixed(digits)).toString(), unit: 'mm' };
-  }
-  if (abs < 1e6) {
-    const m = mm / 1000;
-    const digits = Math.abs(m) < 100 ? 2 : 1;
-    return { value: Number(m.toFixed(digits)).toString(), unit: 'm' };
-  }
-  const km = mm / 1e6;
-  return { value: Number(km.toFixed(Math.abs(km) < 10 ? 2 : 1)).toString(), unit: 'km' };
+  const { valueText, unit } = formatSmartUnit(mm, 'mm');
+  return { value: valueText, unit };
 }
 function formatAngle(mrad: number): { value: string; unit: string } {
-  if (!Number.isFinite(mrad)) return { value: '∞', unit: '' };
-  const abs = Math.abs(mrad);
-  if (abs === 0) return { value: '0', unit: 'mrad' };
-  if (abs < 0.01) return { value: Number((mrad * 1000).toFixed(2)).toString(), unit: 'μrad' };
-  if (abs >= 1000) return { value: Number((mrad / 1000).toFixed(2)).toString(), unit: 'rad' };
-  const digits = abs < 1 ? 3 : abs < 10 ? 2 : 1;
-  return { value: Number(mrad.toFixed(digits)).toString(), unit: 'mrad' };
+  const { valueText, unit } = formatSmartUnit(mrad, 'mrad');
+  return { value: valueText, unit };
 }
 function snapWaistMm(mm: number): number {
-  if (mm < 0.1) return Number((Math.round(mm * 1000) / 1000).toFixed(3));
-  if (mm < 1) return Number((Math.round(mm * 100) / 100).toFixed(2));
-  if (mm < 5) return Number((Math.round(mm * 20) / 20).toFixed(2));
-  return Number((Math.round(mm * 10) / 10).toFixed(1));
+  return snapLogValue(mm, 0.01, 20);
 }
 const beamRegions = {
   near: { title: '近场束腰区', condition: <>d ≤ z<sub>R</sub></>, meaning: '光束接近平行，能量集中在较小光斑内' },

@@ -25,8 +25,8 @@ const RESULTS = [
 ] as const;
 type Annotation = FiberAnnotation;
 const KEYS: Annotation[] = ['coreIndex','claddingIndex','radiusUm','angleDeg','acceptanceDeg','criticalDeg','internalDeg','incidenceDeg'];
-const DEFAULT_MARKS: Annotation[] = ['coreIndex', 'claddingIndex', 'radiusUm', 'angleDeg'];
-const MARK_KEY = 'optics-fiber-modes-annotations:v1';
+const DEFAULT_MARKS: Annotation[] = [];
+const MARK_KEY = 'optics-fiber-modes-annotations:v2';
 function readMarks(): Annotation[] {
   try { const a = JSON.parse(localStorage.getItem(MARK_KEY) ?? 'null'); if (Array.isArray(a)) return a.filter((k): k is Annotation => KEYS.includes(k)); } catch { /* Optional preference. */ }
   return DEFAULT_MARKS;

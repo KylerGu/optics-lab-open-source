@@ -13,6 +13,9 @@ test('small signed lengths and angles change unit before rounding and retain non
  }
  assert.equal(sceneDisplayValue(.0001234,'').text,'1.23e-4');assert.equal(sceneDisplayValue(.004,'mm').text,'4');
  assert.equal(sceneDisplayValue(12.3456,'%').text,'12.35');
+ assert.deepEqual(sceneDisplayValue(2500,'mm'),{text:'2.5',unit:'m',value:2.5});
+ assert.deepEqual(sceneDisplayValue(1500,'μm'),{text:'1.5',unit:'mm',value:1.5});
+ assert.deepEqual(sceneDisplayValue(0.25,'mW'),{text:'250',unit:'μW',value:250});
 });
 test('all ticks on a plot axis share one converted unit including signed and zero ticks',()=>{
  const axis=sceneAxisDisplay('像距 / mm',.025);assert.equal(axis.label,'像距 / μm');assert.equal(axis.format(-.01),'-10');assert.equal(axis.format(0),'0');assert.equal(axis.format(.025),'25');

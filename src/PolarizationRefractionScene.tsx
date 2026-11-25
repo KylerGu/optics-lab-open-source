@@ -32,8 +32,8 @@ const CRYSTAL_RESULTS=[
 ] as const;
 type Annotation=RefractionAnnotation;
 const KEYS:Annotation[]=['n1','n2','angleDeg','brewsterDeg','transmissionDeg','ordinaryIndex','extraordinaryIndex','axisAngleDeg','thicknessMm','walkoffDeg','separationMm'];
-const DEFAULT_MARKS:Annotation[]=['n1','n2','angleDeg','transmissionDeg','ordinaryIndex','extraordinaryIndex','axisAngleDeg','thicknessMm','separationMm'];
-const MARK_KEY='optics-polarization-refraction-annotations:v1';
+const DEFAULT_MARKS:Annotation[]=[];
+const MARK_KEY='optics-polarization-refraction-annotations:v2';
 const BREWSTER_FIELDS=['mode','n1','n2','angleDeg','polarization'];
 const CRYSTAL_FIELDS=['mode','ordinaryIndex','extraordinaryIndex','axisAngleDeg','thicknessMm'];
 function readMarks(): Annotation[] {

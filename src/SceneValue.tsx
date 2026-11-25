@@ -7,9 +7,13 @@ export function displayNumber(value:number|null):string {
 
 export function sceneDisplayValue(value:number|null,unit:string){
   if(value===null)return {text:'—',unit:'',value:null};
-  const scales:Record<string,[string,number]>={m:['mm',1000],mm:['μm',1000],'µm':['nm',1000],'μm':['nm',1000],nm:['pm',1000],'°':['角分',60],'角分':['角秒',60],mrad:['μrad',1000]};
-  while(value!==0&&Math.abs(value)<1&&scales[unit]){
-    const next=scales[unit];value*=next[1];unit=next[0];
+  const downScales:Record<string,[string,number]>={m:['mm',1000],mm:['μm',1000],'µm':['nm',1000],'μm':['nm',1000],nm:['pm',1000],'°':['角分',60],'角分':['角秒',60],mrad:['μrad',1000],mW:['μW',1000]};
+  const upScales:Record<string,[string,number]>={'µm':['mm',1000],'μm':['mm',1000],mm:['m',1000],m:['km',1000],mrad:['rad',1000],mW:['W',1000]};
+  while(value!==0&&Math.abs(value)<1&&downScales[unit]){
+    const next=downScales[unit];value*=next[1];unit=next[0];
+  }
+  while(Number.isFinite(value)&&Math.abs(value)>=1000&&upScales[unit]){
+    const next=upScales[unit];value/=next[1];unit=next[0];
   }
   return {text:displayNumber(value),unit,value};
 }

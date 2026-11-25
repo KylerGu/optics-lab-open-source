@@ -14,8 +14,8 @@ import './wave-superposition.css';
 type Field = keyof WaveParameters;
 type Annotation = 'wavelengthNm' | 'amplitude1' | 'amplitude2' | 'observationUm' | 'amplitude' | 'first' | 'second' | 'sum';
 const ANNOTATIONS: Annotation[] = ['wavelengthNm', 'amplitude1', 'amplitude2', 'observationUm', 'amplitude', 'first', 'second', 'sum'];
-const DEFAULT_ANNOTATIONS: Annotation[] = ['wavelengthNm', 'observationUm', 'first', 'second', 'sum'];
-const ANNOTATION_KEY = 'optics-wave-superposition-annotations:v2';
+const DEFAULT_ANNOTATIONS: Annotation[] = [];
+const ANNOTATION_KEY = 'optics-wave-superposition-annotations:v3';
 const clamp = (n: number, a: number, b: number) => Math.min(b, Math.max(a, n));
 const fmt = (n: number) => Math.abs(n) < 1e-10 ? '0' : Math.abs(n) < .0001 ? n.toExponential(3) : Number(n.toFixed(4)).toString();
 function readWave() {
@@ -199,11 +199,11 @@ export default function WaveSuperpositionScene({ onDirectory, assistantOpen, onC
                 <polyline points={paths[1]} fill="none" stroke="transparent" strokeWidth={16}/>
                 <polyline data-testid="wave-curve-second" points={paths[1]} fill="none" stroke={colors[1]} strokeWidth={2.5} strokeDasharray="2 5" strokeLinecap="round"/>
               </g>
-              {marked('observationUm') && visible(p.observationUm) && <g className="gs-drag-handle" data-testid="wave-annotation-observationUm" {...handleProps('observationUm', '图中观察位置')}>
+              {visible(p.observationUm) && <g className="gs-drag-handle" data-testid="wave-annotation-observationUm" {...handleProps('observationUm', '图中观察位置')}>
                 <rect x={x(p.observationUm) - 10} y={margin.top} width={20} height={plotBottom - margin.top} fill="transparent"/>
                 <line x1={x(p.observationUm)} x2={x(p.observationUm)} y1={margin.top} y2={plotBottom} stroke="#26836a" strokeDasharray="4 5"/>
-                <rect x={x(p.observationUm) - 11} y={plotBottom - 12} width={22} height={12} rx={3} fill="#fbfdff"/>
-                <text className="wave-annotation" x={x(p.observationUm)} y={plotBottom - 2} textAnchor="middle" style={{ fill: '#26836a' }}>z</text>
+                {marked('observationUm') && <><rect x={x(p.observationUm) - 11} y={plotBottom - 12} width={22} height={12} rx={3} fill="#fbfdff"/>
+                <text className="wave-annotation" x={x(p.observationUm)} y={plotBottom - 2} textAnchor="middle" style={{ fill: '#26836a' }}>z</text></>}
               </g>}
               {visible(p.observationUm) && [2, 0, 1].filter(row => marked(fieldKeys[row])).map((row, i) => <g key={row} className="gs-drag-handle" tabIndex={-1} data-testid={`wave-annotation-${fieldKeys[row]}`} onPointerDown={e => startDrag(e, 'observationUm')} onKeyDown={e => keyboardMove(e, 'observationUm')}>
                 <circle data-testid={`wave-point-${fieldKeys[row]}`} data-field-value={b.observation[fieldKeys[row]]} cx={observationX} cy={y(b.observation[fieldKeys[row]])} r={[6, 4.5, 3][i]} fill={colors[row]} stroke="#fff" strokeWidth={1.3}/>
