@@ -2,16 +2,25 @@ import { useMemo, useState } from 'react';
 import { gaussianFocus, type FocusParameters } from './gaussianFocus';
 import SceneFormulaDock, { type LiveFormulaTopic } from './SceneFormulaDock';
 import { useOpenFormulaPalette } from './SceneFormulaContext';
-import { formatChipNumber, formatLiveNumber } from './sceneLiveFormula';
+import { formatChipNumber, formatLiveNumber, formatSmartQuantity } from './sceneLiveFormula';
 
 export default function GaussianFocusFormulaSheet({
   parameters,
   onClose,
+  selectedTopicId,
+  onSelectTopicId,
 }: {
   parameters: FocusParameters;
   onClose: () => void;
+  selectedTopicId?: string | null;
+  onSelectTopicId?: (id: string) => void;
 }) {
-  const [selected, setSelected] = useState('transform');
+  const [localSelected, setLocalSelected] = useState('transform');
+  const selected = selectedTopicId ?? localSelected;
+  const setSelected = (id: string) => {
+    setLocalSelected(id);
+    onSelectTopicId?.(id);
+  };
   const openPalette = useOpenFormulaPalette();
   const b = useMemo(() => gaussianFocus(parameters), [parameters]);
 
@@ -39,11 +48,11 @@ export default function GaussianFocusFormulaSheet({
           ? `出射束腰在透镜前（虚束腰），透镜后实际最细在透镜处（${formatChipNumber(b.minimumForwardMm)} mm）。`
           : `出射束腰位于透镜后 ${formatChipNumber(b.waistDistanceMm)} mm 处（f = ${formatChipNumber(f)} mm）。`,
         quantities: [
-          { key: 'z0', symbolLatex: 'z_0', symbolText: 'z₀', label: '入射束腰位置', valueText: formatChipNumber(parameters.waistPositionMm), unit: 'mm', meaning: '未放透镜时入射高斯光束的最细位置。', color: '#c16b37' },
-          { key: 'w0', symbolLatex: 'w_0', symbolText: 'w₀', label: '入射束腰半径', valueText: formatChipNumber(parameters.waistMm), unit: 'mm', meaning: '入射光束在束腰处的 1/e² 半径。', color: '#c16b37' },
-          { key: 'zL', symbolLatex: 'z_L', symbolText: 'z_L', label: '透镜位置', valueText: formatChipNumber(parameters.lensPositionMm), unit: 'mm', meaning: '薄透镜所在的轴向位置，入射面光斑半径为 ' + formatChipNumber(b.lensRadiusMm) + ' mm。', color: '#357fc6' },
-          { key: 'f', symbolLatex: 'f', symbolText: 'f', label: '透镜焦距', valueText: formatChipNumber(f), unit: 'mm', meaning: '薄透镜焦距，决定波前曲率 1/R 的跳变量 −1/f。', color: '#357fc6' },
-          { key: 'zROut', symbolLatex: "z'_R", symbolText: "z'ᵣ", label: '出射瑞利长度', valueText: formatChipNumber(zROut), unit: 'mm', meaning: 'q₊ 的虚部即出射光束的瑞利长度，决定焦深长短。', color: '#8a5eac', isOutput: true },
+          { key: 'z0', symbolLatex: 'z_0', symbolText: 'z₀', label: '入射束腰位置', ...formatSmartQuantity(parameters.waistPositionMm, 'mm'), meaning: '未放透镜时入射高斯光束的最细位置。', color: '#c16b37' },
+          { key: 'w0', symbolLatex: 'w_0', symbolText: 'w₀', label: '入射束腰半径', ...formatSmartQuantity(parameters.waistMm, 'mm'), meaning: '入射光束在束腰处的 1/e² 半径。', color: '#c16b37' },
+          { key: 'zL', symbolLatex: 'z_L', symbolText: 'z_L', label: '透镜位置', ...formatSmartQuantity(parameters.lensPositionMm, 'mm'), meaning: '薄透镜所在的轴向位置，入射面光斑半径为 ' + formatChipNumber(b.lensRadiusMm) + ' mm。', color: '#357fc6' },
+          { key: 'f', symbolLatex: 'f', symbolText: 'f', label: '透镜焦距', ...formatSmartQuantity(f, 'mm'), meaning: '薄透镜焦距，决定波前曲率 1/R 的跳变量 −1/f。', color: '#357fc6' },
+          { key: 'zROut', symbolLatex: "z'_R", symbolText: "z'ᵣ", label: '出射瑞利长度', ...formatSmartQuantity(zROut, 'mm'), meaning: 'q₊ 的虚部即出射光束的瑞利长度，决定焦深长短。', color: '#8a5eac', isOutput: true },
         ],
       },
       {
@@ -62,10 +71,10 @@ export default function GaussianFocusFormulaSheet({
             ? '透镜后 100 mm 内半径变化小于 1%，出射接近准直。'
             : undefined,
         quantities: [
-          { key: 'z0Out', symbolLatex: "z'_0", symbolText: "z'₀", label: '出射束腰位置', valueText: formatChipNumber(z0Out), unit: 'mm', meaning: '出射高斯光束最细处的轴向坐标（相对固定原点）。', color: '#8a5eac', isOutput: true },
-          { key: 'w0Out', symbolLatex: "w'_0", symbolText: "w'₀", label: '出射束腰半径', valueText: formatChipNumber(w0Out), unit: 'mm', meaning: '聚焦后的最小 1/e² 光斑半径。', color: '#8a5eac', isOutput: true },
-          { key: 'zObs', symbolLatex: 'z', symbolText: 'z', label: '观察位置', valueText: formatChipNumber(parameters.observationMm), unit: 'mm', meaning: '当前观察平面的轴向位置。', color: '#26836a' },
-          { key: 'wObs', symbolLatex: 'w(z)', symbolText: 'w(z)', label: '观察光斑半径', valueText: formatChipNumber(wObs), unit: 'mm', meaning: '当前观察平面 z 处的光斑半径。', color: '#26836a', isOutput: true },
+          { key: 'z0Out', symbolLatex: "z'_0", symbolText: "z'₀", label: '出射束腰位置', ...formatSmartQuantity(z0Out, 'mm'), meaning: '出射高斯光束最细处的轴向坐标（相对固定原点）。', color: '#8a5eac', isOutput: true },
+          { key: 'w0Out', symbolLatex: "w'_0", symbolText: "w'₀", label: '出射束腰半径', ...formatSmartQuantity(w0Out, 'mm'), meaning: '聚焦后的最小 1/e² 光斑半径。', color: '#8a5eac', isOutput: true },
+          { key: 'zObs', symbolLatex: 'z', symbolText: 'z', label: '观察位置', ...formatSmartQuantity(parameters.observationMm, 'mm'), meaning: '当前观察平面的轴向位置。', color: '#26836a' },
+          { key: 'wObs', symbolLatex: 'w(z)', symbolText: 'w(z)', label: '观察光斑半径', ...formatSmartQuantity(wObs, 'mm'), meaning: '当前观察平面 z 处的光斑半径。', color: '#26836a', isOutput: true },
         ],
       },
     ];

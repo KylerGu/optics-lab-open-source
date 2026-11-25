@@ -2,16 +2,25 @@ import { useMemo, useState } from 'react';
 import { collimatedPosition, gaussianExpander, type ExpanderParameters } from './gaussianExpander';
 import SceneFormulaDock, { type LiveFormulaTopic } from './SceneFormulaDock';
 import { useOpenFormulaPalette } from './SceneFormulaContext';
-import { formatChipNumber, formatLiveNumber } from './sceneLiveFormula';
+import { formatChipNumber, formatLiveNumber, formatSmartQuantity } from './sceneLiveFormula';
 
 export default function GaussianExpanderFormulaSheet({
   parameters,
   onClose,
+  selectedTopicId,
+  onSelectTopicId,
 }: {
   parameters: ExpanderParameters;
   onClose: () => void;
+  selectedTopicId?: string | null;
+  onSelectTopicId?: (id: string) => void;
 }) {
-  const [selected, setSelected] = useState('ideal');
+  const [localSelected, setLocalSelected] = useState('ideal');
+  const selected = selectedTopicId ?? localSelected;
+  const setSelected = (id: string) => {
+    setLocalSelected(id);
+    onSelectTopicId?.(id);
+  };
   const openPalette = useOpenFormulaPalette();
   const b = useMemo(() => gaussianExpander(parameters), [parameters]);
   const col = useMemo(() => collimatedPosition(parameters), [parameters]);
@@ -34,11 +43,11 @@ export default function GaussianExpanderFormulaSheet({
         liveLatex: String.raw`M_{\rm 实际} = \frac{w_2}{w_1} = \frac{${formatLiveNumber(b.secondRadiusMm)}}{${formatLiveNumber(b.firstRadiusMm)}} = \mathbf{${formatLiveNumber(b.expansion)}\times}\quad (\text{名义 } ${formatLiveNumber(b.nominalExpansion)}\times)`,
         liveNote: `当前镜距 d = ${formatChipNumber(b.spacingMm)} mm（无焦参考 f₁ + f₂ = ${formatChipNumber(idealSpacing)} mm）· 状态：${b.status}。`,
         quantities: [
-          { key: 'f1', symbolLatex: 'f_1', symbolText: 'f₁', label: '第一镜焦距', valueText: formatChipNumber(f1Signed), unit: 'mm', meaning: parameters.firstKind < 0 ? '伽利略式采用负焦距发散镜。' : '开普勒式采用正焦距会聚镜，两镜间会形成中间焦斑。', color: '#357fc6' },
-          { key: 'f2', symbolLatex: 'f_2', symbolText: 'f₂', label: '第二镜焦距', valueText: formatChipNumber(f2), unit: 'mm', meaning: '第二片正焦距准直/扩束透镜。', color: '#8a5eac' },
-          { key: 'd', symbolLatex: 'd', symbolText: 'd', label: '两镜间距', valueText: formatChipNumber(b.spacingMm), unit: 'mm', meaning: '第二镜与第一镜之间的轴向距离 z₂ − z₁。', color: '#62748a' },
+          { key: 'f1', symbolLatex: 'f_1', symbolText: 'f₁', label: '第一镜焦距', ...formatSmartQuantity(f1Signed, 'mm'), meaning: parameters.firstKind < 0 ? '伽利略式采用负焦距发散镜。' : '开普勒式采用正焦距会聚镜，两镜间会形成中间焦斑。', color: '#357fc6' },
+          { key: 'f2', symbolLatex: 'f_2', symbolText: 'f₂', label: '第二镜焦距', ...formatSmartQuantity(f2, 'mm'), meaning: '第二片正焦距准直/扩束透镜。', color: '#8a5eac' },
+          { key: 'd', symbolLatex: 'd', symbolText: 'd', label: '两镜间距', ...formatSmartQuantity(b.spacingMm, 'mm'), meaning: '第二镜与第一镜之间的轴向距离 z₂ − z₁。', color: '#62748a' },
           { key: 'M', symbolLatex: 'M', symbolText: 'M', label: '实际扩束倍率', valueText: formatChipNumber(b.expansion), unit: '×', meaning: '第二镜处光斑半径除以第一镜处光斑半径 w₂ / w₁。', color: '#26836a', isOutput: true },
-          { key: 'thetaOut', symbolLatex: "\\theta'", symbolText: "θ'", label: '出射发散半角', valueText: formatChipNumber(b.divergenceMrad), unit: 'mrad', meaning: '扩束后光束远场发散半角（入射为 ' + formatChipNumber(b.input.divergenceMrad) + ' mrad）。', color: '#8a5eac', isOutput: true },
+          { key: 'thetaOut', symbolLatex: "\\theta'", symbolText: "θ'", label: '出射发散半角', ...formatSmartQuantity(b.divergenceMrad, 'mrad'), meaning: '扩束后光束远场发散半角（入射为 ' + formatChipNumber(b.input.divergenceMrad) + ' mrad）。', color: '#8a5eac', isOutput: true },
         ],
       },
       {
@@ -53,10 +62,10 @@ export default function GaussianExpanderFormulaSheet({
         liveLatex: String.raw`w(z=${formatLiveNumber(parameters.observationMm)}\ \text{mm}) = \mathbf{${formatLiveNumber(b.observationRadiusMm)}}\ \text{mm},\qquad w'_0 = \mathbf{${formatLiveNumber(b.output.waistMm)}}\ \text{mm}`,
         liveNote: b.observationRegion || `出射束腰位于 z′₀ = ${formatChipNumber(b.output.waistPositionMm)} mm。`,
         quantities: [
-          { key: 'w1', symbolLatex: 'w_1', symbolText: 'w₁', label: '第一镜处半径', valueText: formatChipNumber(b.firstRadiusMm), unit: 'mm', meaning: '光束到达第一镜时的 1/e² 半径。', color: '#357fc6' },
-          { key: 'w2', symbolLatex: 'w_2', symbolText: 'w₂', label: '第二镜处半径', valueText: formatChipNumber(b.secondRadiusMm), unit: 'mm', meaning: '光束到达第二镜时的 1/e² 半径。', color: '#8a5eac' },
-          { key: 'wOut', symbolLatex: "w'_0", symbolText: "w'₀", label: '出射束腰半径', valueText: formatChipNumber(b.output.waistMm), unit: 'mm', meaning: '出射段高斯光束的最细半径。', color: '#26836a', isOutput: true },
-          { key: 'wObs', symbolLatex: 'w(z)', symbolText: 'w(z)', label: '观察面光斑半径', valueText: formatChipNumber(b.observationRadiusMm), unit: 'mm', meaning: '当前观察位置 z 处的光斑半径。', color: '#26836a', isOutput: true },
+          { key: 'w1', symbolLatex: 'w_1', symbolText: 'w₁', label: '第一镜处半径', ...formatSmartQuantity(b.firstRadiusMm, 'mm'), meaning: '光束到达第一镜时的 1/e² 半径。', color: '#357fc6' },
+          { key: 'w2', symbolLatex: 'w_2', symbolText: 'w₂', label: '第二镜处半径', ...formatSmartQuantity(b.secondRadiusMm, 'mm'), meaning: '光束到达第二镜时的 1/e² 半径。', color: '#8a5eac' },
+          { key: 'wOut', symbolLatex: "w'_0", symbolText: "w'₀", label: '出射束腰半径', ...formatSmartQuantity(b.output.waistMm, 'mm'), meaning: '出射段高斯光束的最细半径。', color: '#26836a', isOutput: true },
+          { key: 'wObs', symbolLatex: 'w(z)', symbolText: 'w(z)', label: '观察面光斑半径', ...formatSmartQuantity(b.observationRadiusMm, 'mm'), meaning: '当前观察位置 z 处的光斑半径。', color: '#26836a', isOutput: true },
         ],
       },
       {
@@ -74,8 +83,8 @@ export default function GaussianExpanderFormulaSheet({
             : String.raw`\text{当前参数下无可用准直镜位}`,
         liveNote: col.positionMm === null ? col.reason : `与当前第二镜位置相差 ${formatChipNumber(col.positionMm - parameters.secondPositionMm)} mm。`,
         quantities: [
-          { key: 'z2', symbolLatex: 'z_2', symbolText: 'z₂', label: '当前第二镜位置', valueText: formatChipNumber(parameters.secondPositionMm), unit: 'mm', meaning: '当前场景中第二片透镜的位置。', color: '#8a5eac' },
-          { key: 'z2Col', symbolLatex: 'z_{2,\\rm col}', symbolText: 'z₂准直', label: '准直第二镜位置', valueText: formatChipNumber(col.positionMm), unit: 'mm', meaning: '使第二镜后波前恰好变平（R → ∞）的位置。', color: '#26836a', isOutput: true },
+          { key: 'z2', symbolLatex: 'z_2', symbolText: 'z₂', label: '当前第二镜位置', ...formatSmartQuantity(parameters.secondPositionMm, 'mm'), meaning: '当前场景中第二片透镜的位置。', color: '#8a5eac' },
+          { key: 'z2Col', symbolLatex: 'z_{2,\\rm col}', symbolText: 'z₂准直', label: '准直第二镜位置', ...formatSmartQuantity(col.positionMm, 'mm'), meaning: '使第二镜后波前恰好变平（R → ∞）的位置。', color: '#26836a', isOutput: true },
           { key: 'status', symbolText: '状态', label: '当前出射状态', valueText: b.status, meaning: '近准直指第二镜后 100 mm 内光斑半径变化小于 1%。', color: '#357fc6' },
         ],
       },

@@ -1,4 +1,5 @@
 import {createContext,useContext,useState,type CSSProperties,type ReactNode} from 'react';
+import {Sigma} from 'lucide-react';
 import type {SceneState} from './sceneRuntime';
 import {telescopeOptics} from './telescopeModel';
 import SceneValue,{displayNumber} from './SceneValue';
@@ -21,11 +22,11 @@ export function TelescopeResolutionLabel({quantity,label}:{quantity:string;label
   if(!c||!['resolution','starSeparation'].includes(quantity))return content;
   return <button type="button" className="os-quantity-toggle" aria-label={`查看${quantity==='resolution'?'物镜角分辨率':'双星角间距'}图示`} aria-controls="telescope-resolution-diagram" aria-pressed={c.canMark(quantity)&&c.selected.has(quantity)} disabled={!c.canMark(quantity)} onClick={()=>c.toggle(quantity)}>{content}</button>;
 }
-export function TelescopeResolutionResults({state}:{state:SceneState}){
+export function TelescopeResolutionResults({state,onInspectFormula}:{state:SceneState;onInspectFormula?:(key:string)=>void}){
   const p=state.parameters,r=telescopeOptics(p).resolution,focused=telescopeOptics(p).afocal,resolved=p.starSeparation>=r;
   const style=(color:string)=>({'--quantity-color':color} as CSSProperties);
   return <section className="gs-readouts os-microscope-readouts" aria-label="实时结果"><dl>
-    {([['resolution','物镜角分辨率',r],['starSeparation','双星角间距',p.starSeparation]] as const).map(([key,label,value])=><div key={key} style={style(quantityColor(key,'telescope'))}><dt><TelescopeResolutionLabel quantity={key} label={label}/></dt><dd data-testid={key==='resolution'?'telescope-primary':'telescope-resolution-separation'}><SceneValue value={value} unit="角秒"/></dd></div>)}
+    {([['resolution','物镜角分辨率',r],['starSeparation','双星角间距',p.starSeparation]] as const).map(([key,label,value])=><div key={key} style={style(quantityColor(key,'telescope'))}><dt><TelescopeResolutionLabel quantity={key} label={label}/></dt><dd data-testid={key==='resolution'?'telescope-primary':'telescope-resolution-separation'}><SceneValue value={value} unit="角秒"/></dd>{onInspectFormula&&key==='resolution'&&<button type="button" className="sf-why-btn" title="查看物镜角分辨率的计算公式与实时代入" aria-label="查看物镜角分辨率的计算公式" onClick={()=>onInspectFormula('resolution')}><Sigma size={12}/></button>}</div>)}
     <div style={style(resolved?'#26836a':'#c16b37')}><dt>分辨状态</dt><dd data-testid="telescope-resolution-status">{!focused?'未对焦':resolved?'达到分辨条件':'未达到分辨条件'}</dd></div>
   </dl><MicroscopeDetails id="telescope-resolution-explanation" title="详细说明">
     <p>θᵣ = 1.22 λ / Dₒ（弧度），表示对焦后的理论分辨能力，越小越好；Δθ ≥ θᵣ 时达到瑞利判据，即两颗等亮星点刚好可分辨的标准。1° = 3600 角秒。</p>

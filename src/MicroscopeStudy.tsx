@@ -3,6 +3,7 @@ import MicroscopeDetails from './MicroscopeDetails';
 import {MicroscopeQuantityLabel,MicroscopeDimension} from './MicroscopeAnnotations';
 import SceneValue, {displayNumber as numberText} from './SceneValue';
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
+import { Sigma } from 'lucide-react';
 import { MICROSCOPE_STUDIES, microscopePerformance, radialPointSpread, radialIntensity } from './microscopePerformance';
 import {  type SceneResult, type SceneState } from './sceneRuntime';
 import './microscope-study.css';
@@ -70,11 +71,12 @@ export function MicroscopeStudyDiagram({state,view,onView,onPreview,onStart,onCo
   </svg>;
 }
 
-export function MicroscopePerformanceResults({state}:{state:SceneState;result:SceneResult}) {
+export function MicroscopePerformanceResults({state,onInspectFormula}:{state:SceneState;result:SceneResult;onInspectFormula?:(key:string)=>void}) {
   const p=state.parameters,a=microscopePerformance(state),depth=p.study===3;
   if(!depth)return <section className="gs-readouts os-microscope-readouts os-microscope-resolution-results" aria-label="实时结果">
     <dl>{[{key:'resolution',label:'横向分辨率',value:a.resolution,color:'#357fc6'},{key:'separation',label:'两点间距',value:p.separation,color:'#c16b37'}].map(item=><div key={item.key} style={{'--quantity-color':item.color} as CSSProperties}>
       <dt><MicroscopeQuantityLabel label={item.label} quantity={item.key}/></dt><dd data-testid={item.key==='resolution'?'microscope-performance-primary':'scene-metric-separation'}><SceneValue value={item.value} unit="µm"/></dd>
+      {onInspectFormula&&item.key==='resolution'&&<button type="button" className="sf-why-btn" title="查看横向分辨率的计算公式与实时代入" aria-label="查看横向分辨率的计算公式" onClick={()=>onInspectFormula('resolution')}><Sigma size={12}/></button>}
     </div>)}</dl>
     <p>{p.separation>=a.resolution?'达到瑞利分辨判据':'未达到瑞利分辨判据'}</p>
     <MicroscopeDetails id="resolution-conditions" title="计算条件"><p>瑞利判据：等强、非相干点源，理想圆孔径；忽略像差，高 NA 时为近似。</p><a href="https://www.microscopyu.com/microscopy-basics/resolution" target="_blank" rel="noreferrer">计算参考 ↗</a></MicroscopeDetails>
@@ -82,6 +84,7 @@ export function MicroscopePerformanceResults({state}:{state:SceneState;result:Sc
   return <section className="gs-readouts os-microscope-readouts os-microscope-depth-results" aria-label="实时结果">
     <dl>{[{key:'depth',label:'景深估计',value:a.depth,color:'#26836a'},{key:'halfDepth',label:'焦平面上下',value:a.depth/2,color:'#8a5eac'},{key:'defocus',label:'样品位置',value:microscopeFocusDistance(p)===null?null:p.defocus,color:'#c16b37'}].map(item=><div key={item.key} style={{'--quantity-color':item.color} as CSSProperties}>
       <dt><MicroscopeQuantityLabel label={item.label} quantity={item.key}/></dt><dd data-testid={item.key==='depth'?'microscope-performance-primary':`scene-metric-${item.key}`}>{item.key==='halfDepth'&&'± '}<SceneValue value={item.value} unit="µm"/></dd>
+      {onInspectFormula&&item.key==='depth'&&<button type="button" className="sf-why-btn" title="查看景深估计的计算公式与实时代入" aria-label="查看景深估计的计算公式" onClick={()=>onInspectFormula('depth')}><Sigma size={12}/></button>}
     </div>)}</dl>
     <MicroscopeDetails id="depth-conditions" title="计算条件">
       <p>{p.mode===1?'离焦零点：对焦到感光面。':'离焦零点：放松眼观察。'}正值表示物距增大。</p>

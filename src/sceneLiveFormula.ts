@@ -38,6 +38,81 @@ export function formatChipNumber(value: number | undefined | null, digits = 4): 
   return String(rounded);
 }
 
+/**
+ * Auto-scale physical units for chip previews & tooltips across all scenes so
+ * bottom formula dock readouts match the smart units shown in right result panels.
+ */
+export function formatSmartQuantity(
+  value: number | undefined | null,
+  rawUnit: string,
+  digits = 4,
+): { valueText: string; unit: string } {
+  const cleanUnit = rawUnit === '无量纲' ? '' : rawUnit;
+  if (value === undefined || value === null || Number.isNaN(value)) {
+    return { valueText: '—', unit: '' };
+  }
+  if (!Number.isFinite(value)) {
+    return { valueText: value > 0 ? '∞' : '-∞', unit: '' };
+  }
+  if (Object.is(value, -0) || Math.abs(value) < 1e-12) {
+    return { valueText: '0', unit: cleanUnit };
+  }
+
+  let scaled = value;
+  let unit = cleanUnit;
+  const abs = Math.abs(value);
+
+  if (unit === 'mm') {
+    if (abs < 0.0001) {
+      scaled = value * 1e6;
+      unit = 'nm';
+    } else if (abs < 0.1) {
+      scaled = value * 1000;
+      unit = 'μm';
+    } else if (abs >= 1e6) {
+      scaled = value / 1e6;
+      unit = 'km';
+    } else if (abs >= 1000) {
+      scaled = value / 1000;
+      unit = 'm';
+    }
+  } else if (unit === 'μm' || unit === 'µm') {
+    if (abs < 1) {
+      scaled = value * 1000;
+      unit = 'nm';
+    } else if (abs >= 1e6) {
+      scaled = value / 1e6;
+      unit = 'm';
+    } else if (abs >= 1000) {
+      scaled = value / 1000;
+      unit = 'mm';
+    } else {
+      unit = 'μm';
+    }
+  } else if (unit === 'm') {
+    if (abs < 0.001) {
+      scaled = value * 1e6;
+      unit = 'μm';
+    } else if (abs < 1) {
+      scaled = value * 1000;
+      unit = 'mm';
+    } else if (abs >= 1000) {
+      scaled = value / 1000;
+      unit = 'km';
+    }
+  } else if (unit === 'mrad') {
+    if (abs < 0.01) {
+      scaled = value * 1000;
+      unit = 'μrad';
+    } else if (abs >= 1000) {
+      scaled = value / 1000;
+      unit = 'rad';
+    }
+  }
+
+  return { valueText: formatChipNumber(scaled, digits), unit };
+}
+
 function parenIfNeg(value: number, digits = 4): string {
   const s = formatLiveNumber(value, digits);
   return value < 0 ? `(${s})` : s;
@@ -639,18 +714,86 @@ export function quantityToFormulaId(
       if (['matrixB', 'matrixD', 'v', 'm', 'u', 'v1'].includes(quantityKey)) return pick('matrix-imaging', 'system-focal');
       return pick(availableIds[0]);
     case 'aberrations-0':
-      if (['pupilDiameter', 'pupilPosition', 'Dp', 'up'].includes(quantityKey)) return pick('pupil-imaging', 'aperture-effective');
-      if (['acceptedLight', 'Dl', 'z', 'u', 'stopD', 'Ds'].includes(quantityKey)) return pick('aperture-effective', 'pupil-imaging');
+      if (['pupilDiameter', 'pupilPosition', 'entrancePosition', 'entranceDiameter', 'exitPosition', 'exitDiameter', 'Dp', 'up'].includes(quantityKey)) return pick('pupil-imaging', 'aperture-effective');
+      if (['acceptedLight', 'acceptedWidth', 'throughput', 'apertureStop', 'Dl', 'z', 'u', 'stopD', 'Ds'].includes(quantityKey)) return pick('aperture-effective', 'pupil-imaging');
       return pick(availableIds[0]);
     case 'aberrations-1':
       if (['index', 'n', 'A', 'B', 'wavelength', 'chromaticShift'].includes(quantityKey)) return pick('cauchy-index', 'lensmaker-thick');
-      if (['backFocal', 'bfl', 'backFocal450', 'backFocal550', 'backFocal650'].includes(quantityKey)) return pick('back-focal', 'lensmaker-thick');
+      if (['backFocal', 'bfl', 'backFocal450', 'backFocal550', 'backFocal650', 'marginalFocus', 'longitudinalSA', 'rmsRadius'].includes(quantityKey)) return pick('back-focal', 'lensmaker-thick');
       return pick('lensmaker-thick', 'back-focal');
+    case 'instruments-0':
+      if (['cameraM', 'objectiveM', 'displayM', 'focusOffset'].includes(quantityKey)) return pick('microscope-camera-magnification', 'microscope-angular');
+      if (['fieldWidth', 'fieldHeight', 'fieldDiagonal'].includes(quantityKey)) return pick('microscope-camera-field', 'microscope-eye-field');
+      if (['fieldDiameter'].includes(quantityKey)) return pick('microscope-eye-field', 'microscope-camera-field');
+      if (['resolution', 'separation'].includes(quantityKey)) return pick('microscope-resolution');
+      if (['depth', 'halfDepth', 'defocus', 'diffractionDepth', 'geometricDepth'].includes(quantityKey)) return pick('microscope-depth');
+      if (['angularM', 'm', 'v', 'v1', 'equivalentFocal', 'matrixB', 'matrixD'].includes(quantityKey)) return pick('microscope-angular', 'microscope-camera-magnification');
+      return pick(availableIds[0]);
+    case 'instruments-1':
+      if (['resolution', 'starSeparation'].includes(quantityKey)) return pick('telescope-resolution');
+      if (['pupilPosition'].includes(quantityKey)) return pick('telescope-pupil-position', 'telescope-pupil-diameter');
+      if (['pupilDiameter', 'acceptedLight', 'visibleField'].includes(quantityKey)) return pick('telescope-pupil-diameter', 'telescope-pupil-position');
+      if (['angularM', 'centralAngle', 'afocalLength', 'angularSpread', 'skyAngle'].includes(quantityKey)) return pick('telescope-angular');
+      return pick(availableIds[0]);
+    case 'instruments-2':
+      if (['fieldWidth', 'fieldHeight'].includes(quantityKey)) return pick('camera-field');
+      if (['focusDistance', 'nearDepth', 'farDepth', 'depth'].includes(quantityKey)) return pick('camera-depth');
+      if (['airyDiameter', 'diffractionCutoff'].includes(quantityKey)) return pick('camera-diffraction', 'camera-sampling');
+      if (['nyquist'].includes(quantityKey)) return pick('camera-sampling', 'camera-diffraction');
+      if (['blurDiameter', 'v', 'sensor', 'fNumber', 'm'].includes(quantityKey)) return pick('camera-defocus');
+      return pick(availableIds[0]);
+    case 'wave-fields-1':
+      if (['amplitude', 'A'].includes(quantityKey)) return pick('wave-resultant-amplitude');
+      if (['intensity', 'I'].includes(quantityKey)) return pick('wave-average-intensity');
+      return pick('wave-field-sum', 'wave-resultant-amplitude');
     case 'interference-0':
       if (['spacing', 's'].includes(quantityKey)) return pick('young-fringe-spacing');
       if (['intensity', 'J'].includes(quantityKey)) return pick('young-intensity');
       if (['delta', 'r1', 'r2', 'observationMm', 'y', 'slitDistanceMm', 'd', 'screenDistanceM', 'L'].includes(quantityKey)) return pick('young-path-difference', 'young-fringe-spacing');
       return pick(availableIds[0]);
+    case 'interference-1':
+      if (['reflectance', 'R'].includes(quantityKey)) return pick('film-reflection');
+      if (['thickness', 't'].includes(quantityKey)) return pick('newton-thickness', 'film-path');
+      if (['r1', 'darkRadius'].includes(quantityKey)) return pick('newton-dark-radius', 'newton-thickness');
+      return pick('film-path', 'film-reflection');
+    case 'interference-2':
+      if (['intensity', 'J'].includes(quantityKey)) return pick('michelson-intensity');
+      if (['fringes', 'N', 'displacement'].includes(quantityKey)) return pick('michelson-displacement');
+      return pick('michelson-path', 'michelson-intensity');
+    case 'diffraction-0':
+      if (['width', 'w'].includes(quantityKey)) return pick('single-slit-width');
+      if (['angle', 'theta'].includes(quantityKey)) return pick('single-slit-angle');
+      return pick('single-slit-intensity', 'single-slit-width');
+    case 'diffraction-1':
+      if (['diameter', 'dA', 'airy'].includes(quantityKey)) return pick('circular-diameter');
+      if (['angle', 'theta'].includes(quantityKey)) return pick('circular-angle');
+      return pick('circular-intensity', 'circular-diameter');
+    case 'spatial-spectrum-0':
+      if (['width', 'wF'].includes(quantityKey)) return pick('fourier-width');
+      if (['intensity', 'J'].includes(quantityKey)) return pick('fourier-intensity');
+      return pick('fourier-position', 'fourier-width');
+    case 'spatial-spectrum-1':
+      if (['bandwidth', 'nu'].includes(quantityKey)) return pick('four-f-bandwidth');
+      if (['output', 'intensity', 'J'].includes(quantityKey)) return pick('four-f-output');
+      return pick('four-f-length', 'four-f-bandwidth');
+    case 'polarization-0':
+      return pick('malus-power');
+    case 'polarization-1':
+      return pick('waveplate-s3');
+    case 'polarization-2':
+      if (['separation', 'd', 'walkoff'].includes(quantityKey)) return pick('crystal-separation', 'brewster-angle');
+      return pick('brewster-angle', 'crystal-separation');
+    case 'fiber-modes-0':
+      if (['V', 'modes', 'vNumber'].includes(quantityKey)) return pick('fiber-v');
+      if (['cutoff', 'lambdaC'].includes(quantityKey)) return pick('fiber-cutoff');
+      return pick('fiber-na', 'fiber-v');
+    case 'fiber-modes-1':
+      if (['power', 'Pout'].includes(quantityKey)) return pick('fiber-coupled-power');
+      return pick('fiber-coupling-efficiency', 'fiber-coupled-power');
+    case 'radiometric-quantities-0':
+      return pick('point-source-illuminance');
+    case 'photometric-quantities-0':
+      return pick('directional-illuminance');
     default: {
       // Generic fallback: match formula containing that field key
       return pick(availableIds[0]);

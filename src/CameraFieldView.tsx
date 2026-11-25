@@ -1,4 +1,5 @@
 import {useId,type CSSProperties} from 'react';
+import {Sigma} from 'lucide-react';
 import type {SceneState} from './sceneRuntime';
 import {cameraOptics} from './cameraModel';
 import {CAMERA_FIELD_QUANTITIES} from './cameraFieldQuantities';
@@ -17,13 +18,14 @@ export function CameraFieldSwitch({onReset}:{onReset:()=>void}){
   </div>;
 }
 
-export function CameraFieldResults({state}:{state:SceneState}){
+export function CameraFieldResults({state,onInspectFormula}:{state:SceneState;onInspectFormula?:(key:string)=>void}){
   const p=state.parameters,o=cameraOptics(p),focused=o.v!==null&&o.v>0&&o.blur<1e-8;
   const values:Record<string,number>={fieldWidth:o.fieldWidth,fieldHeight:o.fieldHeight};
   return <section className="gs-readouts os-microscope-readouts os-camera-field-results" aria-label="实时结果">
     <dl>{Object.entries(values).map(([key,value])=>{const q=CAMERA_FIELD_QUANTITIES[key];return <div key={key} style={{'--quantity-color':q.color} as CSSProperties}>
       <dt><CameraQuantityLabel quantity={key} label={q.label}/></dt>
       <dd data-testid={`camera-metric-${key}`}><SceneValue value={value} unit="mm"/></dd>
+      {onInspectFormula&&<button type="button" className="sf-why-btn" title={`查看${q.label}的计算公式与实时代入`} aria-label={`查看${q.label}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}
     </div>;})}</dl>
     <p className="os-camera-field-status" data-testid="camera-focus-status">{focused?'已对焦 · 感光面形成倒像':'当前离焦 · 仅示意投影范围'}</p>
     <MicroscopeDetails id="camera-field-conditions" title="计算条件"><p>绿框中的样品和背景对应感光面图像。两种视图分别缩放；已对焦时调节焦距或物距会跟随对焦，离焦时仅示意投影范围。</p></MicroscopeDetails>
