@@ -47,7 +47,7 @@ export default function LaserGainScene({ onDirectory, assistantOpen, onCloseAssi
   const p = preview ?? history.present;
   const latest = useRef(p); latest.current = p;
   const pending = useRef<LaserGainParameters | null>(null), gesture = useRef(false), raf = useRef<number | null>(null);
-  const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false), [formulaTopic, setFormulaTopic] = useState<string>('threshold');
+  const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false), [formulaTopic, setFormulaTopic] = useState<string>('outputIntensity');
   const openFormulaTopic = (topicId: string) => { finish(); setFormulaTopic(topicId); setFormulaOpen(true); };
   const [annotations, setAnnotations] = useState<GainLayer[]>(() => { try { const a = JSON.parse(localStorage.getItem('optics-gain-annotations:v2') ?? 'null'); if (Array.isArray(a)) return a.filter((k): k is GainLayer => GAIN_LAYERS.includes(k)); } catch { /* Use defaults. */ } return [...DEFAULT_GAIN_LAYERS]; });
   const annotated = (key: GainLayer) => annotations.includes(key);
@@ -91,7 +91,13 @@ export default function LaserGainScene({ onDirectory, assistantOpen, onCloseAssi
     if (previous && GAIN_FIELDS.every(f => previous[f.key] === before.parameters[f.key])) { dispatch({ type: 'undo' }); return true; }
     return applyAssistant(before);
   };
-  const reading = (label: string, value: number | null, unit: string, key: GainLayer | undefined, symbol?: string, topicId: 'threshold' | 'saturation' = 'threshold') => <div className="gs-primary-reading"><small>{key && value !== null ? quantityLabel(key, label, symbol) : <>{label}{symbol && <i className="gs-quantity-symbol">{symbol}</i>}</>}<button type="button" className="sf-why-btn" title={`查看${label}的计算公式与实时代入`} aria-label={`查看${label}的计算公式`} onClick={() => openFormulaTopic(topicId)}><Sigma size={12}/></button></small><strong data-testid={`gain-reading-${key ?? label}`}>{value === null ? '—' : fmt(value)}{unit && value !== null && <span>{unit}</span>}</strong></div>;
+  const metricRow = (label: string, value: number | null, unit: string, key: GainLayer | undefined, symbol?: string, topicId = 'thresholdGain', testId?: string, tone = 'gs-tone-wavelength') => (
+    <div className={tone}>
+      <dt>{key && value !== null ? quantityLabel(key, label, symbol) : <span>{label}{symbol && <i className="gs-quantity-symbol">{symbol}</i>}</span>}</dt>
+      <dd data-testid={testId ?? `gain-reading-${key ?? label}`}>{value === null ? '—' : fmt(value)}{unit && value !== null && <span>{unit}</span>}</dd>
+      <button type="button" className="sf-why-btn" title={`查看${label}的计算公式与实时代入`} aria-label={`查看${label}的计算公式`} onClick={() => openFormulaTopic(topicId)}><Sigma size={12}/></button>
+    </div>
+  );
   const target = (above: boolean) => { finish(); const gain = gainTarget(latest.current, above); if (gain !== null) dispatch({ type: 'commit', parameters: { ...latest.current, smallSignalGain: gain } }); };
   const markable = (field: keyof LaserGainParameters) => field === 'lengthMm' || field === 'smallSignalGain' && (tab === 'saturation' || b.outputIntensity !== null) || field === 'probeIntensity' && tab === 'saturation';
   return <section ref={root} className={`gaussian-scene gaussian-focus-scene laser-gain-scene ${layout.resizing ? 'gs-panel-resizing' : ''}`} aria-label="激光阈值与增益场景">
@@ -104,10 +110,30 @@ export default function LaserGainScene({ onDirectory, assistantOpen, onCloseAssi
         <div className="gain-cavity"><svg viewBox="0 0 700 108" role="img" aria-label="增益介质填满两镜之间的等效线性腔示意，箭头仅表示往返方向" data-testid="gain-cavity"><path d="M55 44H645" stroke="#bccbd9" strokeDasharray="4 5"/><rect x={70} y={26} width={560} height={36} rx={5} fill="#e8f3ef" stroke="#a8c8ba"/><path d="M70 13V76 M630 13V76" stroke="#638eb3" strokeWidth={4}/><path d="M99 37H602L595 32 M602 37L595 42 M602 51H99L106 46 M99 51L106 56" fill="none" stroke="#be945f" strokeWidth={1.6}/><text x={70} y={13} textAnchor="middle">M₁</text><text x={630} y={13} textAnchor="middle">M₂</text><text x={350} y={21} textAnchor="middle">增益介质</text>{annotated('lengthMm') && <g data-testid="gain-annotation-lengthMm"><path d="M70 83V93 M70 88H630 M630 83V93" fill="none" stroke="#638eb3"/><text x={350} y={104} textAnchor="middle">L = {fmt(p.lengthMm, 2)} mm</text></g>}</svg></div>
         <LaserGainPlot parameters={p} tab={tab} layers={annotations} resetView={resetView} start={start} change={change} finish={finish}/>
       </main>
-      {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-sidebar gfocus-results" style={{ width: layout.results.width }} aria-label="增益结果"><div className="gs-sidebar-title"><h2>阈值与增益结果</h2><button className="icon-button" aria-label="收起增益结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-sidebar-scroll">
-        <section className="gain-status"><p className={`gain-state ${b.above && !b.lossless ? 'is-above' : 'is-below'}`} data-testid="gain-status">{b.status}</p>{reading('阈值增益', b.thresholdGain, 'm⁻¹', 'thresholdGain', 'gₜₕ', 'threshold')}{reading('小信号往返倍率', b.roundTrip, '×', undefined, 'Q₀', 'threshold')}</section>
-        <section className="gs-readouts gfocus-main-readouts">{reading('稳态相对光强', b.steadyIntensity, '', tab === 'saturation' && b.above && !b.lossless ? 'steadyIntensity' : undefined, 'I / Iₛ', 'saturation')}{reading('相对出射光强', b.outputIntensity, '', tab === 'output' ? 'outputIntensity' : undefined, 'Iₒᵤₜ / Iₛ', 'saturation')}{p.secondReflectivityPct === 100 && !b.lossless && <p className="gfocus-result-note">输出镜全反射</p>}{b.lossless && <p className="gfocus-result-note">无损模型不确定有限稳态光强</p>}</section>
-        <section className="gain-secondary"><div><span>稳态增益 <i>g</i></span><strong data-testid="gain-steady-gain">{b.steadyGain === null ? '—' : fmt(b.steadyGain)}{b.steadyGain !== null && <small> m⁻¹</small>}</strong></div><div><span>增益余量 <i>g₀ − gₜₕ</i></span><strong data-testid="gain-margin">{fmt(b.margin)}<small> m⁻¹</small></strong></div>{tab === 'saturation' && <div><span>试算增益 <i>g(I)</i></span><strong data-testid="gain-probe-gain">{fmt(b.probeGain)}<small> m⁻¹</small></strong></div>}</section>
+      {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-clean-results" style={{ width: layout.results.width }} aria-label="增益结果"><div className="gs-sidebar-title"><h2>实时结果</h2><button className="icon-button" aria-label="收起增益结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-clean-results-body">
+        <div className={`gs-hero-result-card ${b.above && !b.lossless ? '' : 'is-warn'}`}>
+          <span className="gs-hero-badge" data-testid="gain-status">{b.status}</span>
+          <div className="gs-hero-result-head">
+            {tab === 'output' && b.outputIntensity !== null ? quantityLabel('outputIntensity', '相对出射光强', 'Iₒᵤₜ / Iₛ') : <span>相对出射光强 <i className="gs-quantity-symbol">Iₒᵤₜ / Iₛ</i></span>}
+            <button type="button" className="sf-why-btn" title="查看相对出射光强的计算公式与实时代入" aria-label="查看相对出射光强的计算公式" onClick={() => openFormulaTopic('outputIntensity')}><Sigma size={12}/></button>
+          </div>
+          <strong className="gs-hero-result-value" data-testid="gain-reading-outputIntensity">{b.outputIntensity === null ? '—' : fmt(b.outputIntensity)}</strong>
+        </div>
+        <section className="gs-metrics-card" aria-label="阈值与增益特征量">
+          <h3>阈值与增益量</h3>
+          <dl className="gs-metrics-list">
+            {metricRow('阈值增益', b.thresholdGain, 'm⁻¹', 'thresholdGain', 'gₜₕ', 'thresholdGain', undefined, 'gs-tone-waist')}
+            {metricRow('小信号往返倍率', b.roundTrip, '×', undefined, 'Q₀', 'roundTrip', undefined, 'gs-tone-wavelength')}
+            {metricRow('稳态相对光强', b.steadyIntensity, '', tab === 'saturation' && b.above && !b.lossless ? 'steadyIntensity' : undefined, 'I / Iₛ', 'steadyIntensity', undefined, 'gs-tone-screen')}
+            {metricRow('稳态增益', b.steadyGain, 'm⁻¹', undefined, 'g', 'steadyGain', 'gain-steady-gain', 'gs-tone-wavelength')}
+            {metricRow('增益余量', b.margin, 'm⁻¹', undefined, 'g₀ − gₜₕ', 'margin', 'gain-margin', 'gs-tone-distance')}
+            {tab === 'saturation' && metricRow('试算增益', b.probeGain, 'm⁻¹', undefined, 'g(I)', 'steadyGain', 'gain-probe-gain', 'gs-tone-output')}
+          </dl>
+        </section>
+        {((p.secondReflectivityPct === 100 && !b.lossless) || b.lossless) && <div className="gs-status-row">
+          {p.secondReflectivityPct === 100 && !b.lossless && <span className="gs-status-pill">输出镜全反射</span>}
+          {b.lossless && <span className="gs-status-pill">无损模型无有限稳态光强</span>}
+        </div>}
       </div></aside></>}
     </div><div className="gs-model-strip"><span>横纵比例不同</span></div>
     {formulaOpen && <LaserGainFormulaSheet parameters={p} selectedTopicId={formulaTopic} onSelectTopicId={setFormulaTopic} onClose={() => setFormulaOpen(false)}/>}

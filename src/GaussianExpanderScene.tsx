@@ -56,7 +56,7 @@ export default function GaussianExpanderScene({ onDirectory, onExplore, assistan
   const p = preview ?? history.present;
   const latest = useRef(p); latest.current = p;
   const pending = useRef<ExpanderParameters | null>(null), gesture = useRef(false), raf = useRef<number | null>(null);
-  const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false), [formulaTopic, setFormulaTopic] = useState<string>('ideal');
+  const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false), [formulaTopic, setFormulaTopic] = useState<string>('magnification');
   const openFormulaTopic = (topicId: string) => { finish(); setFormulaTopic(topicId); setFormulaOpen(true); };
   const [annotations, setAnnotations] = useState(readExpanderAnnotations);
   const annotated = (key: ExpanderAnnotation) => annotations.includes(key);
@@ -196,8 +196,37 @@ export default function GaussianExpanderScene({ onDirectory, onExplore, assistan
           </svg>
         </div><div className="gs-visual-footer"><div className="gs-plot-controls"><button className="icon-button" aria-label="缩小传播图" disabled={zoom <= .25} onClick={() => adjustZoom(1 / 1.35)}><Minus size={16}/></button><span>{fmt(zoom, 2)}×</span><button className="icon-button" aria-label="放大传播图" disabled={zoom >= 16} onClick={() => adjustZoom(1.35)}><Plus size={16}/></button></div></div>
       </main>
-      {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-sidebar gfocus-results" style={{ width: layout.results.width }} aria-label="扩束结果"><div className="gs-sidebar-title"><h2>扩束结果</h2><button className="icon-button" aria-label="收起扩束结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-sidebar-scroll">
-        <section className="gs-readouts gfocus-main-readouts"><div className="gs-primary-reading gs-tone-output"><small>实际扩束倍率<button type="button" className="sf-why-btn" title="查看扩束倍率的计算公式与实时代入" aria-label="查看扩束倍率的计算公式" onClick={() => openFormulaTopic('ideal')}><Sigma size={12}/></button></small><strong data-testid="expander-magnification">{fmt(beam.expansion, 4)}<span>×</span></strong></div><p className="gfocus-result-note">名义 {fmt(beam.nominalExpansion, 3)}×</p><div className="gs-primary-reading gs-tone-output"><small>出射发散半角 <i className="gs-quantity-symbol">θ′</i><button type="button" className="sf-why-btn" title="查看出射发散半角的计算公式与实时代入" aria-label="查看出射发散半角的计算公式" onClick={() => openFormulaTopic('ideal')}><Sigma size={12}/></button></small><strong data-testid="expander-divergence">{divOut.valueText}<span>{divOut.unit}</span></strong></div><p className="gfocus-result-note">入射发散半角 <i className="gs-quantity-symbol">θ</i> {divIn.valueText} {divIn.unit}</p><div className="gs-primary-reading gs-tone-screen"><small>{quantityLabel('observationRadius', '观察光斑半径', 'w(z)')}<button type="button" className="sf-why-btn" title="查看观察光斑半径的计算公式与实时代入" aria-label="查看观察光斑半径的计算公式" onClick={() => openFormulaTopic('gaussian')}><Sigma size={12}/></button></small><strong data-testid="expander-observation-radius">{obsOut.valueText}<span>{obsOut.unit}</span></strong></div><p className="gfocus-result-note" data-testid="expander-status">{beam.status}</p>{beam.observationRegion && <p className="gfocus-result-note">{beam.observationRegion}</p>}{!beam.paraxial && <p className="gs-error">超出小角度范围</p>}</section>
+      {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-clean-results" style={{ width: layout.results.width }} aria-label="扩束结果"><div className="gs-sidebar-title"><h2>实时结果</h2><button className="icon-button" aria-label="收起扩束结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-clean-results-body">
+        <div className="gs-hero-result-card gs-tone-output">
+          <div className="gs-hero-result-head"><span>实际扩束倍率 <i className="gs-quantity-symbol">M</i></span><button type="button" className="sf-why-btn" title="查看扩束倍率的计算公式与实时代入" aria-label="查看扩束倍率的计算公式" onClick={() => openFormulaTopic('magnification')}><Sigma size={12}/></button></div>
+          <strong className="gs-hero-result-value" data-testid="expander-magnification">{fmt(beam.expansion, 4)}<span>×</span></strong>
+          <div className="gs-hero-sub"><span>理想 |f₂/f₁| = {fmt(beam.nominalExpansion, 3)}×</span></div>
+        </div>
+        <section className="gs-metrics-card" aria-label="扩束特征量">
+          <h3>扩束特征量</h3>
+          <dl className="gs-metrics-list">
+            <div className="gs-tone-output">
+              <dt><span>出射发散半角 <i className="gs-quantity-symbol">θ′</i></span></dt>
+              <dd data-testid="expander-divergence">{divOut.valueText}<span>{divOut.unit}</span></dd>
+              <button type="button" className="sf-why-btn" title="查看出射发散半角的计算公式与实时代入" aria-label="查看出射发散半角的计算公式" onClick={() => openFormulaTopic('divergenceOut')}><Sigma size={12}/></button>
+            </div>
+            <div className="gs-tone-distance">
+              <dt><span>入射发散半角 <i className="gs-quantity-symbol">θ</i></span></dt>
+              <dd>{divIn.valueText}<span>{divIn.unit}</span></dd>
+              <button type="button" className="sf-why-btn" title="查看入射发散半角的计算公式" aria-label="查看入射发散半角的计算公式" onClick={() => openFormulaTopic('divergenceIn')}><Sigma size={12}/></button>
+            </div>
+            <div className="gs-tone-screen">
+              <dt>{quantityLabel('observationRadius', '观察光斑半径', 'w(z)')}</dt>
+              <dd data-testid="expander-observation-radius">{obsOut.valueText}<span>{obsOut.unit}</span></dd>
+              <button type="button" className="sf-why-btn" title="查看观察光斑半径的计算公式与实时代入" aria-label="查看观察光斑半径的计算公式" onClick={() => openFormulaTopic('observationRadius')}><Sigma size={12}/></button>
+            </div>
+          </dl>
+        </section>
+        <div className="gs-status-row">
+          <span className="gs-status-pill" data-testid="expander-status">{beam.status}</span>
+          {beam.observationRegion && <span className="gs-status-pill">{beam.observationRegion}</span>}
+          {!beam.paraxial && <span className="gs-status-pill is-error">超出小角度范围</span>}
+        </div>
       </div></aside></>}
     </div><div className="gs-model-strip"><span>横纵比例不同</span></div>
     {formulaOpen && <GaussianExpanderFormulaSheet parameters={p} selectedTopicId={formulaTopic} onSelectTopicId={setFormulaTopic} onClose={() => setFormulaOpen(false)}/>}

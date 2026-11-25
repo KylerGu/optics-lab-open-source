@@ -68,7 +68,7 @@ export default function GaussianFocusScene({ onDirectory, onExplore, assistantOp
   const p = preview ?? history.present;
   const latest = useRef(p); latest.current = p;
   const pending = useRef<FocusParameters | null>(null), gesture = useRef(false), raf = useRef<number | null>(null);
-  const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false), [formulaTopic, setFormulaTopic] = useState<string>('transform');
+  const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false), [formulaTopic, setFormulaTopic] = useState<string>('waistRadius');
   const [annotations, setAnnotations] = useState<FocusAnnotation[]>(readFocusAnnotations);
   const annotated = (key: FocusAnnotation) => annotations.includes(key);
   const toggleAnnotation = (key: FocusAnnotation) => setAnnotations(prev => prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]);
@@ -182,7 +182,6 @@ export default function GaussianFocusScene({ onDirectory, onExplore, assistantOp
   const waistPosOut = formatSmartUnit(beam.outputWaistPositionMm, 'mm');
   const waistRadOut = formatSmartUnit(beam.outputWaistMm, 'mm');
   const obsRadOut = formatSmartUnit(beam.observationRadiusMm, 'mm');
-  const waistDistOut = formatSmartUnit(beam.waistDistanceMm, 'mm');
   const minForwardOut = formatSmartUnit(beam.minimumForwardMm, 'mm');
   return <section ref={root} className={`gaussian-scene gaussian-focus-scene ${layout.resizing ? 'gs-panel-resizing' : ''}`} aria-label="高斯光束透镜聚焦场景">
     <div className="gs-heading"><div className="gs-title"><button className="icon-button" aria-label="返回仿真场景库" onClick={onDirectory}><ChevronLeft size={20}/></button><h1>高斯光束透镜聚焦</h1></div><div className="gs-heading-actions"><SceneAssistantToggle/><button className="gs-copy-button" disabled={!copy.experiment} title={copy.reason} onClick={() => { finish(); const result = focusBuilderCopy(latest.current); if (result.experiment) onExplore(result.experiment); }}><Copy size={16}/>复制到光路搭建</button><button className={`outline-button${formulaOpen ? " is-formula-open" : ""}`} aria-expanded={formulaOpen} onClick={() => { finish(); setFormulaOpen(open => !open); }}><Sigma size={15}/>实时公式</button><button className="icon-button" aria-label="全屏查看场景" onClick={() => void (document.fullscreenElement ? document.exitFullscreen() : root.current?.requestFullscreen())?.catch(() => setNotice('浏览器未开启全屏。'))}><Maximize size={18}/></button></div></div>
@@ -215,8 +214,40 @@ export default function GaussianFocusScene({ onDirectory, onExplore, assistantOp
           </svg>
         </div><div className="gs-visual-footer"><div className="gs-plot-controls"><button className="icon-button" aria-label="缩小传播图" disabled={zoom <= .25} onClick={() => adjustZoom(1 / 1.35)}><Minus size={16}/></button><span>{fmt(zoom, 2)}×</span><button className="icon-button" aria-label="放大传播图" disabled={zoom >= 16} onClick={() => adjustZoom(1.35)}><Plus size={16}/></button></div></div>
       </main>
-      {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-sidebar gfocus-results" style={{ width: layout.results.width }} aria-label="聚焦结果"><div className="gs-sidebar-title"><h2>聚焦结果</h2><button className="icon-button" aria-label="收起聚焦结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-sidebar-scroll">
-        <section className="gs-readouts gfocus-main-readouts"><div className="gs-primary-reading gs-tone-output"><small><button type="button" className="gs-quantity-toggle" aria-label="在图中切换显示出射束腰位置" aria-pressed={annotated('outputWaistPosition')} title={annotated('outputWaistPosition') ? '点击隐藏图中的出射束腰位置标注' : '点击在图中显示出射束腰位置标注'} onClick={() => toggleAnnotation('outputWaistPosition')}>出射束腰位置 <i className="gs-quantity-symbol">z′₀</i></button><button type="button" className="sf-why-btn" title="查看出射束腰位置的计算公式与实时代入" aria-label="查看出射束腰位置的计算公式" onClick={() => openFormulaTopic('waist')}><Sigma size={12}/></button></small><strong data-testid="focus-waist-position">{waistPosOut.valueText}<span>{waistPosOut.unit}</span></strong></div><p className="gfocus-result-note">{beam.virtual ? '透镜前方（延拓）' : Math.abs(beam.waistDistanceMm) < 1e-8 ? '位于透镜平面' : `透镜后 ${waistDistOut.valueText} ${waistDistOut.unit}`}</p><div className="gs-primary-reading gs-tone-output"><small><button type="button" className="gs-quantity-toggle" aria-label="在图中切换显示出射束腰半径" aria-pressed={annotated('outputWaistRadius')} title={annotated('outputWaistRadius') ? '点击隐藏图中的束腰半径标注' : '点击在图中显示束腰半径标注'} onClick={() => toggleAnnotation('outputWaistRadius')}>{beam.virtual ? '延拓束腰半径' : '最小光斑半径'} <i className="gs-quantity-symbol">w′₀</i></button><button type="button" className="sf-why-btn" title="查看出射束腰半径的计算公式与实时代入" aria-label="查看出射束腰半径的计算公式" onClick={() => openFormulaTopic('waist')}><Sigma size={12}/></button></small><strong data-testid="focus-waist-radius">{waistRadOut.valueText}<span>{waistRadOut.unit}</span></strong></div>{beam.virtual && <p className="gfocus-result-note">出射段最小半径 {minForwardOut.valueText} {minForwardOut.unit}</p>}<div className="gs-primary-reading gs-tone-screen"><small><button type="button" className="gs-quantity-toggle" aria-label="在图中切换显示观察光斑半径" aria-pressed={annotated('observationRadius')} title={annotated('observationRadius') ? '点击隐藏图中的观察光斑半径标注' : '点击在图中显示观察光斑半径标注'} onClick={() => toggleAnnotation('observationRadius')}>观察光斑半径 <i className="gs-quantity-symbol">w(z)</i></button><button type="button" className="sf-why-btn" title="查看观察光斑半径的计算公式与实时代入" aria-label="查看观察光斑半径的计算公式" onClick={() => openFormulaTopic('transform')}><Sigma size={12}/></button></small><strong data-testid="focus-observation-radius">{obsRadOut.valueText}<span>{obsRadOut.unit}</span></strong></div>{beam.observationBeforeLens && <p className="gfocus-result-note">观察面在透镜前</p>}{beam.nearlyParallel && <p className="gfocus-result-note">出射近平行</p>}{!beam.paraxial && <p className="gs-error">超出小角度范围</p>}</section>
+      {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-clean-results" style={{ width: layout.results.width }} aria-label="聚焦结果"><div className="gs-sidebar-title"><h2>实时结果</h2><button className="icon-button" aria-label="收起聚焦结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-clean-results-body">
+        <div className="gs-hero-result-card gs-tone-output">
+          <div className="gs-hero-result-head">
+            <button type="button" className="gs-quantity-toggle" aria-label="在图中切换显示出射束腰半径" aria-pressed={annotated('outputWaistRadius')} title={annotated('outputWaistRadius') ? '点击隐藏图中的束腰半径标注' : '点击在图中显示束腰半径标注'} onClick={() => toggleAnnotation('outputWaistRadius')}>{beam.virtual ? '延拓束腰半径' : '最小光斑半径'} <i className="gs-quantity-symbol">w′₀</i></button>
+            <button type="button" className="sf-why-btn" title="查看出射束腰半径的计算公式与实时代入" aria-label="查看出射束腰半径的计算公式" onClick={() => openFormulaTopic('waistRadius')}><Sigma size={12}/></button>
+          </div>
+          <strong className="gs-hero-result-value" data-testid="focus-waist-radius">{waistRadOut.valueText}<span>{waistRadOut.unit}</span></strong>
+        </div>
+        <section className="gs-metrics-card" aria-label="聚焦特征量">
+          <h3>聚焦特征量</h3>
+          <dl className="gs-metrics-list">
+            <div className="gs-tone-output">
+              <dt><button type="button" className="gs-quantity-toggle" aria-label="在图中切换显示出射束腰位置" aria-pressed={annotated('outputWaistPosition')} title={annotated('outputWaistPosition') ? '点击隐藏图中的出射束腰位置标注' : '点击在图中显示出射束腰位置标注'} onClick={() => toggleAnnotation('outputWaistPosition')}>出射束腰位置 <i className="gs-quantity-symbol">z′₀</i></button></dt>
+              <dd data-testid="focus-waist-position">{waistPosOut.valueText}<span>{waistPosOut.unit}</span></dd>
+              <button type="button" className="sf-why-btn" title="查看出射束腰位置的计算公式与实时代入" aria-label="查看出射束腰位置的计算公式" onClick={() => openFormulaTopic('waistPosition')}><Sigma size={12}/></button>
+            </div>
+            <div className="gs-tone-screen">
+              <dt><button type="button" className="gs-quantity-toggle" aria-label="在图中切换显示观察光斑半径" aria-pressed={annotated('observationRadius')} title={annotated('observationRadius') ? '点击隐藏图中的观察光斑半径标注' : '点击在图中显示观察光斑半径标注'} onClick={() => toggleAnnotation('observationRadius')}>观察光斑半径 <i className="gs-quantity-symbol">w(z)</i></button></dt>
+              <dd data-testid="focus-observation-radius">{obsRadOut.valueText}<span>{obsRadOut.unit}</span></dd>
+              <button type="button" className="sf-why-btn" title="查看观察光斑半径的计算公式与实时代入" aria-label="查看观察光斑半径的计算公式" onClick={() => openFormulaTopic('observationRadius')}><Sigma size={12}/></button>
+            </div>
+            {beam.virtual && <div className="gs-tone-output">
+              <dt><span>出射段最小半径</span></dt>
+              <dd>{minForwardOut.valueText}<span>{minForwardOut.unit}</span></dd>
+              <button type="button" className="sf-why-btn" title="查看虚束腰与出射段光束公式" aria-label="查看出射段最小半径公式" onClick={() => openFormulaTopic('transform')}><Sigma size={12}/></button>
+            </div>}
+          </dl>
+        </section>
+        {(beam.virtual || beam.observationBeforeLens || beam.nearlyParallel || !beam.paraxial) && <div className="gs-status-row">
+          {beam.virtual && <span className="gs-status-pill is-accent">虚束腰（透镜前方延拓）</span>}
+          {beam.observationBeforeLens && <span className="gs-status-pill">观察面在透镜前</span>}
+          {beam.nearlyParallel && <span className="gs-status-pill">出射近平行</span>}
+          {!beam.paraxial && <span className="gs-status-pill is-error">超出小角度范围</span>}
+        </div>}
       </div></aside></>}
     </div><div className="gs-model-strip"><span>横纵比例不同</span></div>
     {formulaOpen && <GaussianFocusFormulaSheet parameters={p} selectedTopicId={formulaTopic} onSelectTopicId={setFormulaTopic} onClose={() => setFormulaOpen(false)}/>}
