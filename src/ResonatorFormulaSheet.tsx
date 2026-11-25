@@ -2,16 +2,25 @@ import { useMemo, useState } from 'react';
 import { resonator, type ResonatorParameters } from './resonator';
 import SceneFormulaDock, { type LiveFormulaTopic } from './SceneFormulaDock';
 import { useOpenFormulaPalette } from './SceneFormulaContext';
-import { formatChipNumber, formatLiveNumber } from './sceneLiveFormula';
+import { formatChipNumber, formatLiveNumber, formatSmartQuantity } from './sceneLiveFormula';
 
 export default function ResonatorFormulaSheet({
   parameters,
   onClose,
+  selectedTopicId,
+  onSelectTopicId,
 }: {
   parameters: ResonatorParameters;
   onClose: () => void;
+  selectedTopicId?: string | null;
+  onSelectTopicId?: (id: string) => void;
 }) {
-  const [selected, setSelected] = useState('stability');
+  const [localSelected, setLocalSelected] = useState('stability');
+  const selected = selectedTopicId ?? localSelected;
+  const setSelected = (id: string) => {
+    setLocalSelected(id);
+    onSelectTopicId?.(id);
+  };
   const openPalette = useOpenFormulaPalette();
   const b = useMemo(() => resonator(parameters), [parameters]);
 
@@ -58,10 +67,10 @@ export default function ResonatorFormulaSheet({
           ? `两镜处光斑半径：w₁ = ${formatChipNumber(b.mode.firstSpotMm)} mm，w₂ = ${formatChipNumber(b.mode.secondSpotMm)} mm。`
           : '可点击左侧「调到稳定」或调节镜距 L 回到稳定区。',
         quantities: [
-          { key: 'z0', symbolLatex: 'z_0', symbolText: 'z₀', label: '腔内束腰位置', valueText: formatChipNumber(b.mode?.waistPositionMm), unit: 'mm', meaning: '相对第一面镜（z = 0）的束腰坐标。', color: '#c16b37', isOutput: true },
-          { key: 'w0', symbolLatex: 'w_0', symbolText: 'w₀', label: '基模束腰半径', valueText: formatChipNumber(b.mode?.waistMm), unit: 'mm', meaning: '腔内高斯基模最细处的 1/e² 半径。', color: '#c16b37', isOutput: true },
-          { key: 'zR', symbolLatex: 'z_R', symbolText: 'z_R', label: '瑞利长度', valueText: formatChipNumber(b.mode?.rayleighMm), unit: 'mm', meaning: '基模瑞利长度，由腔几何唯一确定。', color: '#357fc6', isOutput: true },
-          { key: 'wObs', symbolLatex: 'w(z)', symbolText: 'w(z)', label: '观察面光斑半径', valueText: formatChipNumber(b.observationRadiusMm), unit: 'mm', meaning: '当前观察位置 z 处的腔内光斑半径。', color: '#26836a', isOutput: true },
+          { key: 'z0', symbolLatex: 'z_0', symbolText: 'z₀', label: '腔内束腰位置', ...formatSmartQuantity(b.mode?.waistPositionMm, 'mm'), meaning: '相对第一面镜（z = 0）的束腰坐标。', color: '#c16b37', isOutput: true },
+          { key: 'w0', symbolLatex: 'w_0', symbolText: 'w₀', label: '基模束腰半径', ...formatSmartQuantity(b.mode?.waistMm, 'mm'), meaning: '腔内高斯基模最细处的 1/e² 半径。', color: '#c16b37', isOutput: true },
+          { key: 'zR', symbolLatex: 'z_R', symbolText: 'z_R', label: '瑞利长度', ...formatSmartQuantity(b.mode?.rayleighMm, 'mm'), meaning: '基模瑞利长度，由腔几何唯一确定。', color: '#357fc6', isOutput: true },
+          { key: 'wObs', symbolLatex: 'w(z)', symbolText: 'w(z)', label: '观察面光斑半径', ...formatSmartQuantity(b.observationRadiusMm, 'mm'), meaning: '当前观察位置 z 处的腔内光斑半径。', color: '#26836a', isOutput: true },
         ],
       },
     ];

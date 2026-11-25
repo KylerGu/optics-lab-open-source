@@ -7,11 +7,20 @@ import { formatChipNumber, formatLiveNumber } from './sceneLiveFormula';
 export default function LaserGainFormulaSheet({
   parameters,
   onClose,
+  selectedTopicId,
+  onSelectTopicId,
 }: {
   parameters: LaserGainParameters;
   onClose: () => void;
+  selectedTopicId?: string | null;
+  onSelectTopicId?: (id: string) => void;
 }) {
-  const [selected, setSelected] = useState('threshold');
+  const [localSelected, setLocalSelected] = useState('threshold');
+  const selected = selectedTopicId ?? localSelected;
+  const setSelected = (id: string) => {
+    setLocalSelected(id);
+    onSelectTopicId?.(id);
+  };
   const openPalette = useOpenFormulaPalette();
   const b = useMemo(() => laserGain(parameters), [parameters]);
 

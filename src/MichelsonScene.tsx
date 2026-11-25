@@ -67,7 +67,8 @@ export default function MichelsonScene({ onDirectory, assistantOpen, onCloseAssi
   const [preview, setPreview] = useState<MichelsonParameters | null>(null);
   const p = preview ?? history.present, latest = useRef(p); latest.current = p;
   const pending = useRef<MichelsonParameters | null>(null), gesture = useRef(false), raf = useRef<number | null>(null);
-  const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false);
+  const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false), [activeFormulaId, setActiveFormulaId] = useState<string | null>(null);
+  const openFormula = (formulaId: string) => { finish(); setActiveFormulaId(formulaId); setFormulaOpen(true); };
   const [annotations, setAnnotations] = useState(readAnnotations);
   const [zoom, setZoom] = useState(1);
   const [device,setDevice]=useState<MichelsonDevice>('mirror2'),[apparatusView,setApparatusView]=useState<'perspective'|'top'>('perspective'),[path,setPath]=useState<MichelsonPath>('both');
@@ -195,7 +196,7 @@ export default function MichelsonScene({ onDirectory, assistantOpen, onCloseAssi
           </svg>
           {!visible&&<button className="gs-outside-screen" onClick={()=>setZoom(1)}>观察点在视野外 · 定位</button>}
         </div><div className="michelson-ring-tools"><button className="icon-button" aria-label="缩小圆环图" disabled={zoom<=.5} onClick={()=>zoomTo(1/1.35)}><Minus size={16}/></button><span>圆环 {fmt(zoom)}×</span><button className="icon-button" aria-label="放大圆环图" disabled={zoom>=4} onClick={()=>zoomTo(1.35)}><Plus size={16}/></button></div>
-        <section className="gs-readouts gfocus-main-readouts"><div className="gs-primary-reading gs-tone-output"><small>{label('intensity','观察点相对光强','I / Iₘₐₓ')}</small><strong data-testid="michelson-intensity">{fmt(b.observation.intensity)}</strong></div><div className="gs-primary-reading gs-tone-output"><small>{label('differenceUm','两臂长度差','ΔL')}</small><strong data-testid="michelson-difference">{fmt(b.differenceUm)}<span> μm</span></strong></div><p className="michelson-status" data-testid="michelson-status">{b.status}</p></section>
+        <section className="gs-readouts gfocus-main-readouts"><div className="gs-primary-reading gs-tone-output"><small>{label('intensity','观察点相对光强','I / Iₘₐₓ')}<button type="button" className="sf-why-btn" title="查看观察点相对光强的计算公式与实时代入" aria-label="查看观察点相对光强的计算公式" onClick={()=>openFormula('michelson-intensity')}><Sigma size={12}/></button></small><strong data-testid="michelson-intensity">{fmt(b.observation.intensity)}</strong></div><div className="gs-primary-reading gs-tone-output"><small>{label('differenceUm','两臂长度差','ΔL')}<button type="button" className="sf-why-btn" title="查看光程差与臂长的计算公式与实时代入" aria-label="查看光程差的计算公式" onClick={()=>openFormula('michelson-path')}><Sigma size={12}/></button></small><strong data-testid="michelson-difference">{fmt(b.differenceUm)}<span> μm</span></strong></div><p className="michelson-status" data-testid="michelson-status">{b.status}</p></section>
         <details className="michelson-details"><summary>亮暗对比</summary><section className="gs-readouts michelson-comparison"><div className="michelson-compare-bar"><span>基准</span><div><i style={{width:`${baseline.observation.intensity*100}%`}}/></div><b data-testid="michelson-baseline-intensity">{fmt(baseline.observation.intensity)}</b></div><div className="michelson-compare-bar is-current"><span>现在</span><div><i style={{width:`${b.observation.intensity*100}%`}}/></div><b>{fmt(b.observation.intensity)}</b></div><button className="text-button" title="以当前镜位为基准，比较同一观察点的亮暗变化" onClick={()=>{finish();setReference({...latest.current});}}>设为基准</button></section></details>
         <details className="michelson-details"><summary>镜臂长度</summary><section className="gs-readouts"><dl><div><dt>{label('arm1Mm','第一臂长度','L₁')}<small>分光镜到第一反射镜</small></dt><dd data-testid="michelson-arm1-length">{fmtMm(b.arm1Mm)} mm</dd></div><div><dt>{label('arm2Mm','第二臂长度','L₂')}<small>分光镜到第二反射镜</small></dt><dd data-testid="michelson-arm2-length">{fmtMm(b.arm2Mm)} mm</dd></div></dl></section></details>
         <details className="michelson-details"><summary>更多读数</summary><section className="gs-readouts"><dl>
@@ -203,13 +204,13 @@ export default function MichelsonScene({ onDirectory, assistantOpen, onCloseAssi
           <div><dt>{label('deltaUm','观察点光程差','δ')}<small>所选观察点处的两路光程差</small></dt><dd data-testid="michelson-delta">{fmt(b.observation.deltaUm)} μm</dd></div>
           <div><dt>光程差变化</dt><dd data-testid="michelson-change-delta">{changeDelta>0?'+':''}{fmt(changeDelta)} μm</dd></div>
           <div><dt>光程差 / 波长<small>整数时亮，半整数时暗</small></dt><dd data-testid="michelson-cycles">{fmt(b.observation.cycles)}</dd></div>
-          <div><dt>圆心条纹变化 <i className="gs-quantity-symbol">N</i><small>从初始镜位算起，1 表示一个亮暗周期</small></dt><dd data-testid="michelson-fringe-shift">{fmt(b.fringeShift)}</dd></div>
+          <div><dt>圆心条纹变化 <i className="gs-quantity-symbol">N</i><small>从初始镜位算起，1 表示一个亮暗周期</small></dt><dd data-testid="michelson-fringe-shift">{fmt(b.fringeShift)}</dd><button type="button" className="sf-why-btn" title="查看条纹移动数的计算公式与实时代入" aria-label="查看条纹移动数的计算公式" onClick={()=>openFormula('michelson-displacement')}><Sigma size={12}/></button></div>
           <div><dt>一个亮暗周期的移镜量<small>只移动一面镜子：λ / 2</small></dt><dd>{fmt(b.oneFringeMoveUm)} μm</dd></div>
         </dl></section></details>
         <details className="michelson-details"><summary>模型条件</summary><p>单色光，两路等强、同偏振；两镜等效平行，玻璃光程已补偿。</p><p>观察屏在透镜后方一个焦距处；未考虑镜面倾斜。</p><p>移镜距离在装置中放大显示，读数与圆环使用真实数值。</p></details>
       </div></aside></>}
     </div><div className="gs-model-strip"><span>点击带下划线的中文名称，显示或隐藏对应标注</span><span>移镜示意放大 · 圆环按毫米标尺</span></div>
-    {formulaOpen&&<SceneFormulaSheet state={michelsonState(p)} onClose={()=>setFormulaOpen(false)}/>}
+    {formulaOpen&&<SceneFormulaSheet state={michelsonState(p)} selectedFormulaId={activeFormulaId} onSelectFormulaId={setActiveFormulaId} onClose={()=>setFormulaOpen(false)}/>}
     {assistantOpen&&<aside className="gs-drawer gs-assistant" aria-label="场景AI助手"><button className="gs-assistant-close icon-button" aria-label="关闭场景AI助手" onClick={onCloseAssistant}><X size={18}/></button><AssistantPanel sceneState={michelsonState(p)} editing={gesture.current||preview!==null} onApplyScene={applyAssistant} onRestoreScene={restoreAssistant}/></aside>}
     {notice&&<div className="gs-notice" role="status">{notice}<button className="icon-button" aria-label="关闭提示" onClick={()=>setNotice('')}><X size={15}/></button></div>}
   </section>;

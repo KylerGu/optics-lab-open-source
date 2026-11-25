@@ -15,7 +15,7 @@ import { formatFormulaNumber } from './formulaNumbers';
 import type { FormulaPresetRequest } from './researchFormulaLinks';
 import SceneFormulaDock, { type LiveFormulaQuantity, type LiveFormulaTopic } from './SceneFormulaDock';
 import { useOpenFormulaPalette } from './SceneFormulaContext';
-import { buildGaussianLiveSubstitution, formatChipNumber } from './sceneLiveFormula';
+import { buildGaussianLiveSubstitution, formatSmartQuantity } from './sceneLiveFormula';
 
 function FavoriteButton({ title, saved, onToggle }: { title: string; saved: boolean; onToggle: () => void }) {
   const label = `${saved ? '取消收藏' : '收藏'}${title}`;
@@ -161,60 +161,63 @@ export function FormulaSheet({
       symbolLatex: string,
       symbolText: string,
       label: string,
-      valueText: string,
-      unit: string,
+      rawValue: number,
+      rawUnit: string,
       meaning: string,
       color: string,
       isOutput = false,
       diagramKey?: GaussianAnnotationKey,
-    ): LiveFormulaQuantity => ({
-      key,
-      symbolLatex,
-      symbolText,
-      label,
-      valueText,
-      unit,
-      meaning,
-      color,
-      isOutput,
-      diagramLinked: !!(onToggleAnnotation && diagramKey),
-      diagramActive: !!(diagramKey && shownAnnotations?.has(diagramKey)),
-      onToggleDiagram: onToggleAnnotation && diagramKey ? () => onToggleAnnotation(diagramKey) : undefined,
-    });
+    ): LiveFormulaQuantity => {
+      const { valueText, unit } = formatSmartQuantity(rawValue, rawUnit);
+      return {
+        key,
+        symbolLatex,
+        symbolText,
+        label,
+        valueText,
+        unit,
+        meaning,
+        color,
+        isOutput,
+        diagramLinked: !!(onToggleAnnotation && diagramKey),
+        diagramActive: !!(diagramKey && shownAnnotations?.has(diagramKey)),
+        onToggleDiagram: onToggleAnnotation && diagramKey ? () => onToggleAnnotation(diagramKey) : undefined,
+      };
+    };
 
     const quantitiesFor = (id: FormulaId): LiveFormulaQuantity[] => {
       switch (id) {
         case 'radius':
           return [
-            makeChip('w', 'w(z)', 'w(z)', '光斑半径', formatChipNumber(w), 'mm', '观察平面处光强降至中心 1/e²（约 13.5%）时的半径。', '#26836a', true, 'screen-radius'),
-            makeChip('w0', 'w_0', 'w₀', '束腰半径', formatChipNumber(values.waistMm), 'mm', '在展开式中同时出现在分子 w₀² 与分母 (λd/πw₀)² 中：近处越小光斑越细，远处越小反而展开越快。', '#c16b37', false, 'waist'),
-            makeChip('d', 'd', 'd', '距束腰距离', formatChipNumber(values.distanceMm), 'mm', '观察面 z 到束腰中心 z₀ 的轴向传播距离 d = z − z₀。', '#62748a', false, 'distance'),
-            makeChip('lambda', String.raw`\lambda`, 'λ', '波长', formatChipNumber(values.wavelengthNm), 'nm', '激光波长；波长越长，衍射展开项 λd/(πw₀) 越大。', '#357fc6', false),
-            makeChip('zR', 'z_R', 'zᵣ', '瑞利长度', formatChipNumber(zR), 'mm', 'z_R = πw₀²/λ，是近场与远场的分界尺度。', '#357fc6', false, 'rayleigh'),
+            makeChip('w', 'w(z)', 'w(z)', '光斑半径', w, 'mm', '观察平面处光强降至中心 1/e²（约 13.5%）时的半径。', '#26836a', true, 'screen-radius'),
+            makeChip('w0', 'w_0', 'w₀', '束腰半径', values.waistMm, 'mm', '在展开式中同时出现在分子 w₀² 与分母 (λd/πw₀)² 中：近处越小光斑越细，远处越小反而展开越快。', '#c16b37', false, 'waist'),
+            makeChip('d', 'd', 'd', '距束腰距离', values.distanceMm, 'mm', '观察面 z 到束腰中心 z₀ 的轴向传播距离 d = z − z₀。', '#62748a', false, 'distance'),
+            makeChip('lambda', String.raw`\lambda`, 'λ', '波长', values.wavelengthNm, 'nm', '激光波长；波长越长，衍射展开项 λd/(πw₀) 越大。', '#357fc6', false),
+            makeChip('zR', 'z_R', 'zᵣ', '瑞利长度', zR, 'mm', 'z_R = πw₀²/λ，是近场与远场的分界尺度。', '#357fc6', false, 'rayleigh'),
           ];
         case 'rayleigh':
           return [
-            makeChip('zR', 'z_R', 'zᵣ', '瑞利长度', formatChipNumber(zR), 'mm', '衡量光束在束腰附近保持准直的轴向长度，z = z₀ + z_R 处面积翻倍。', '#357fc6', true, 'rayleigh'),
-            makeChip('w0', 'w_0', 'w₀', '束腰半径', formatChipNumber(values.waistMm), 'mm', 'z_R 与 w₀² 成正比，束腰加倍会使瑞利长度变为 4 倍。', '#c16b37', false, 'waist'),
-            makeChip('lambda', String.raw`\lambda`, 'λ', '波长', formatChipNumber(values.wavelengthNm), 'nm', '空气中激光波长，计算时换算为 mm；波长越短，瑞利长度越长。', '#357fc6', false),
+            makeChip('zR', 'z_R', 'zᵣ', '瑞利长度', zR, 'mm', '衡量光束在束腰附近保持准直的轴向长度，z = z₀ + z_R 处面积翻倍。', '#357fc6', true, 'rayleigh'),
+            makeChip('w0', 'w_0', 'w₀', '束腰半径', values.waistMm, 'mm', 'z_R 与 w₀² 成正比，束腰加倍会使瑞利长度变为 4 倍。', '#c16b37', false, 'waist'),
+            makeChip('lambda', String.raw`\lambda`, 'λ', '波长', values.wavelengthNm, 'nm', '空气中激光波长，计算时换算为 mm；波长越短，瑞利长度越长。', '#357fc6', false),
           ];
         case 'divergence':
           return [
-            makeChip('theta', String.raw`\theta`, 'θ', '远场发散半角', formatChipNumber(thetaMrad), 'mrad', '远场光束边界渐近线与光轴的夹角（总发散全角为 2θ）。', '#8a5eac', true, 'divergence'),
-            makeChip('lambda', String.raw`\lambda`, 'λ', '波长', formatChipNumber(values.wavelengthNm), 'nm', '波长越长，衍射效应越明显，发散半角越大。', '#357fc6', false),
-            makeChip('w0', 'w_0', 'w₀', '束腰半径', formatChipNumber(values.waistMm), 'mm', '束腰越细，远场反而展开得越快（θ 与 w₀ 成反比）。', '#c16b37', false, 'waist'),
+            makeChip('theta', String.raw`\theta`, 'θ', '远场发散半角', thetaMrad, 'mrad', '远场光束边界渐近线与光轴的夹角（总发散全角为 2θ）。', '#8a5eac', true, 'divergence'),
+            makeChip('lambda', String.raw`\lambda`, 'λ', '波长', values.wavelengthNm, 'nm', '波长越长，衍射效应越明显，发散半角越大。', '#357fc6', false),
+            makeChip('w0', 'w_0', 'w₀', '束腰半径', values.waistMm, 'mm', '束腰越细，远场反而展开得越快（θ 与 w₀ 成反比）。', '#c16b37', false, 'waist'),
           ];
         case 'curvature':
           return [
-            makeChip('R', 'R(z)', 'R(z)', '波前曲率半径', formatChipNumber(curvature), 'mm', '描述等相面弯曲程度：束腰处为 ∞（平面波前），在 d = z_R 处最小（2z_R）。', '#596e89', true),
-            makeChip('d', 'd', 'd', '距束腰距离', formatChipNumber(values.distanceMm), 'mm', '观察面相对束腰中心的轴向距离 d = z − z₀。', '#62748a', false, 'distance'),
-            makeChip('zR', 'z_R', 'zᵣ', '瑞利长度', formatChipNumber(zR), 'mm', '决定波前最弯处的位置（d = z_R 时 R 达到极小值 2z_R）。', '#357fc6', false, 'rayleigh'),
+            makeChip('R', 'R(z)', 'R(z)', '波前曲率半径', curvature, 'mm', '描述等相面弯曲程度：束腰处为 ∞（平面波前），在 d = z_R 处最小（2z_R）。', '#596e89', true),
+            makeChip('d', 'd', 'd', '距束腰距离', values.distanceMm, 'mm', '观察面相对束腰中心的轴向距离 d = z − z₀。', '#62748a', false, 'distance'),
+            makeChip('zR', 'z_R', 'zᵣ', '瑞利长度', zR, 'mm', '决定波前最弯处的位置（d = z_R 时 R 达到极小值 2z_R）。', '#357fc6', false, 'rayleigh'),
           ];
         case 'intensity':
           return [
-            makeChip('I', 'I(r)/I(0)', 'I/I₀', '相对中心光强', formatChipNumber(relIntensityPct), '%', '横向偏离中心 r 处的光强与光轴中心峰值光强之比。', '#26836a', true),
-            makeChip('r', 'r', 'r', '横向偏移', formatChipNumber(values.offsetMm), 'mm', '采样点到光斑中心的径向距离；r = w 时光强降为 13.5%。', '#c16b37', false),
-            makeChip('w', 'w(z)', 'w(z)', '当前光斑半径', formatChipNumber(values.radiusMm), 'mm', '当前观察平面上的 1/e² 光斑半径。', '#26836a', false, 'screen-radius'),
+            makeChip('I', 'I(r)/I(0)', 'I/I₀', '相对中心光强', relIntensityPct, '%', '横向偏离中心 r 处的光强与光轴中心峰值光强之比。', '#26836a', true),
+            makeChip('r', 'r', 'r', '横向偏移', values.offsetMm, 'mm', '采样点到光斑中心的径向距离；r = w 时光强降为 13.5%。', '#c16b37', false),
+            makeChip('w', 'w(z)', 'w(z)', '当前光斑半径', values.radiusMm, 'mm', '当前观察平面上的 1/e² 光斑半径。', '#26836a', false, 'screen-radius'),
           ];
       }
     };

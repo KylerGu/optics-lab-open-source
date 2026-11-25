@@ -8,5 +8,6 @@ import './spatial-build.css';
 import './ui-consistency.css';
 import './type-scale.css';
 import './studio-split.css';
+import './scene-clean-theme.css';
 
 export { default } from './App';

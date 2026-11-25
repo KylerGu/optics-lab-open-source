@@ -1,4 +1,5 @@
 import {createContext,useContext,useState,type CSSProperties,type ReactNode} from 'react';
+import {Sigma} from 'lucide-react';
 import type {SceneState,SceneResult} from './sceneRuntime';
 import {telescopeOptics} from './telescopeModel';
 import {TELESCOPE_EYE_QUANTITIES as quantities,telescopeEyeCanMark} from './telescopeEyeQuantities';
@@ -18,10 +19,10 @@ export function TelescopeEyeLabel({quantity,label}:{quantity:string;label:string
  if(!c||!['pupilDiameter','pupilPosition','eyeDistance','eyeOffset','eyeDiameter'].includes(quantity))return content;
  return <button type="button" className="os-quantity-toggle" aria-label={`查看${quantities[quantity].label}图示`} aria-controls="telescope-eye-diagram" aria-pressed={c.canMark(quantity)&&c.selected.has(quantity)} disabled={!c.canMark(quantity)} onClick={()=>c.toggle(quantity)}>{content}</button>;
 }
-export function TelescopeEyeResults({state,result}:{state:SceneState;result:SceneResult}){
+export function TelescopeEyeResults({state,result,onInspectFormula}:{state:SceneState;result:SceneResult;onInspectFormula?:(key:string)=>void}){
  const o=telescopeOptics(state.parameters),style=(color:string)=>({'--quantity-color':color} as CSSProperties);
  return <section className="gs-readouts os-microscope-readouts" aria-label="实时结果"><dl>
- {['pupilDiameter','pupilPosition','acceptedLight','visibleField'].map(key=>{const m=result.metrics.find(m=>m.key===key)!,q=quantities[key];return <div key={key} style={style(q.color)}><dt><TelescopeEyeLabel quantity={key} label={q.label}/></dt><dd data-testid={key==='pupilDiameter'?'telescope-primary':`telescope-metric-${key}`}><SceneValue value={m.value} unit={m.unit}/></dd></div>;})}
+ {['pupilDiameter','pupilPosition','acceptedLight','visibleField'].map(key=>{const m=result.metrics.find(m=>m.key===key)!,q=quantities[key];return <div key={key} style={style(q.color)}><dt><TelescopeEyeLabel quantity={key} label={q.label}/></dt><dd data-testid={key==='pupilDiameter'?'telescope-primary':`telescope-metric-${key}`}><SceneValue value={m.value} unit={m.unit}/></dd>{onInspectFormula&&['pupilDiameter','pupilPosition'].includes(key)&&<button type="button" className="sf-why-btn" title={`查看${q.label}的计算公式与实时代入`} aria-label={`查看${q.label}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}</div>;})}
  <div style={style('#62748a')}><dt>出瞳类型</dt><dd>{o.pupilPosition===null?'位于无穷远':o.pupilPosition<0?'镜内虚出瞳':o.pupilPosition===0?'位于目镜处':'镜后实出瞳'}</dd></div>
  </dl><MicroscopeDetails id="telescope-eye-explanation" title="详细说明">
  <p>出瞳是从目镜后看到的通光孔径的像。眼瞳靠近并对准它，通常能接收到更多光；虚出瞳在镜内，眼睛仍留在目镜后。</p>

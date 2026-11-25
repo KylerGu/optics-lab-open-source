@@ -66,10 +66,10 @@ export function TelescopeStudyDiagram({state,view,onView,onPreview,onStart,onCom
   </svg>;
 }
 
-export function TelescopeResults({state,result}:{state:SceneState;result:SceneResult}) {
-  if(state.parameters.study===3)return <TelescopeEyeResults state={state} result={result}/>;
-  if(state.parameters.study===2)return <TelescopeResolutionResults state={state}/>;
-  if(state.parameters.study===1)return <TelescopeFieldResults state={state} result={result}/>;
+export function TelescopeResults({state,result,onInspectFormula}:{state:SceneState;result:SceneResult;onInspectFormula?:(key:string)=>void}) {
+  if(state.parameters.study===3)return <TelescopeEyeResults state={state} result={result} onInspectFormula={onInspectFormula}/>;
+  if(state.parameters.study===2)return <TelescopeResolutionResults state={state} onInspectFormula={onInspectFormula}/>;
+  if(state.parameters.study===1)return <TelescopeFieldResults state={state} result={result} onInspectFormula={onInspectFormula}/>;
   const p=state.parameters,o=telescopeOptics(p),metric=(key:string)=>result.metrics.find(m=>m.key===key),primary=metric(p.study===2?'resolution':p.study===3?'pupilDiameter':'angularM')!;
   const keys=p.study===2?[]:p.study===3?['pupilPosition','acceptedLight','visibleField']:['centralAngle'];
   return <div className="os-microscope-observation"><div className="gs-spot-reading os-microscope-primary"><span>{p.study===2?'物镜角分辨率':p.study===3?'出瞳直径':'放大倍数'}</span><strong style={{color:p.study===2?'#357fc6':p.study===3?'#26836a':'#8a5eac'}} data-testid="telescope-primary"><SceneValue value={primary.value===null?null:Math.abs(primary.value)} unit={primary.unit} primary/></strong>{p.study!==2&&p.study!==3&&<p>{o.afocal?(p.study===0?'成像方向：':'')+(o.M!<0?'倒像':'正像'):'请恢复平行出射'}</p>}</div>

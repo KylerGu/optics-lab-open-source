@@ -1,6 +1,7 @@
 import {useTelescopeEye,TelescopeEyeLabel} from './TelescopeEyeView';
 import {useTelescopeResolution,TelescopeResolutionLabel} from './TelescopeResolutionView';
 import {createContext,useContext,useEffect,useState,type CSSProperties,type ReactNode} from 'react';
+import {Sigma} from 'lucide-react';
 import type {SceneResult,SceneState} from './sceneRuntime';
 import SceneQuantityLabel from './SceneQuantityLabel';
 import SceneValue,{displayNumber} from './SceneValue';
@@ -30,9 +31,9 @@ export function TelescopeQuantityLabel({quantity,label}:{quantity:string;label:s
   if(!c||!['f1','f2','d','angle','centralAngle','aperture','eyepieceDiameter','afocalLength','angularSpread'].includes(quantity))return content;
   return <button type="button" className="os-quantity-toggle" aria-label={`查看${label.replace(/ [|A-Za-zθ].*$/,'')}图示`} aria-controls="telescope-ray-diagram" aria-pressed={c.selected.has(quantity)} onClick={()=>c.toggle(quantity)}>{content}</button>;
 }
-export function TelescopeRayResults({result}:{result:SceneResult}){
+export function TelescopeRayResults({result,onInspectFormula}:{result:SceneResult;onInspectFormula?:(key:string)=>void}){
   const o=telescopeOptics(result.input.parameters),metric=(key:string)=>result.metrics.find(m=>m.key===key)!;
-  const row=(key:string,label:string)=>{const m=metric(key);return <div key={key} style={{'--quantity-color':quantityColor(key,'telescope')} as CSSProperties}><dt><TelescopeQuantityLabel quantity={key} label={label}/></dt><dd data-testid={key==='angularM'?'telescope-primary':`telescope-metric-${key}`}><SceneValue value={key==='angularM'&&m.value!==null?Math.abs(m.value):m.value} unit={m.unit}/></dd></div>;};
+  const row=(key:string,label:string)=>{const m=metric(key),clean=label.replace(/ [A-Za-zθ′].*$/,'');return <div key={key} style={{'--quantity-color':quantityColor(key,'telescope')} as CSSProperties}><dt><TelescopeQuantityLabel quantity={key} label={label}/></dt><dd data-testid={key==='angularM'?'telescope-primary':`telescope-metric-${key}`}><SceneValue value={key==='angularM'&&m.value!==null?Math.abs(m.value):m.value} unit={m.unit}/></dd>{onInspectFormula&&['angularM','centralAngle'].includes(key)&&<button type="button" className="sf-why-btn" title={`查看${clean}的计算公式与实时代入`} aria-label={`查看${clean}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}</div>;};
   return <section className="gs-readouts os-microscope-readouts os-telescope-ray-results" aria-label="实时结果"><dl>
     {row('angularM','目视放大倍数 M')}
     {row('centralAngle','主光线出射角 θ′')}

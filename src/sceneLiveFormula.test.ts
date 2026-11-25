@@ -6,6 +6,7 @@ import { OPTICS_FORMULAS, opticsValues } from './opticsKnowledgeModel';
 import {
   buildGaussianLiveSubstitution,
   buildOpticsLiveSubstitution,
+  formatSmartQuantity,
   formulaFieldToSceneQuantity,
   quantityToFormulaId,
 } from './sceneLiveFormula';
@@ -53,8 +54,28 @@ test('maps scene quantities to formulas and back to 2D diagram toggles', () => {
   assert.equal(quantityToFormulaId('paraxial-0', 'v', ['thin-lens', 'magnification']), 'thin-lens');
   assert.equal(quantityToFormulaId('reflection-refraction-0', 'R', ['reflection-law', 'snell-law', 'fresnel-power']), 'fresnel-power');
   assert.equal(quantityToFormulaId('interference-0', 'spacing', ['young-path-difference', 'young-fringe-spacing', 'young-intensity']), 'young-fringe-spacing');
+  assert.equal(quantityToFormulaId('aberrations-0', 'entranceDiameter', ['pupil-imaging', 'aperture-effective']), 'pupil-imaging');
+  assert.equal(quantityToFormulaId('aberrations-0', 'throughput', ['pupil-imaging', 'aperture-effective']), 'aperture-effective');
+  assert.equal(quantityToFormulaId('instruments-0', 'resolution', ['microscope-angular', 'microscope-resolution', 'microscope-depth']), 'microscope-resolution');
+  assert.equal(quantityToFormulaId('instruments-0', 'depth', ['microscope-angular', 'microscope-resolution', 'microscope-depth']), 'microscope-depth');
+  assert.equal(quantityToFormulaId('instruments-1', 'pupilPosition', ['telescope-angular', 'telescope-pupil-position', 'telescope-pupil-diameter']), 'telescope-pupil-position');
+  assert.equal(quantityToFormulaId('instruments-2', 'nyquist', ['camera-defocus', 'camera-diffraction', 'camera-sampling']), 'camera-sampling');
+  assert.equal(quantityToFormulaId('diffraction-0', 'width', ['single-slit-intensity', 'single-slit-width', 'single-slit-angle']), 'single-slit-width');
+  assert.equal(quantityToFormulaId('fiber-modes-0', 'V', ['fiber-na', 'fiber-v', 'fiber-cutoff']), 'fiber-v');
+  assert.equal(quantityToFormulaId('polarization-2', 'separation', ['brewster-angle', 'crystal-separation']), 'crystal-separation');
 
   assert.equal(formulaFieldToSceneQuantity('lens', 'v'), 'v');
   assert.equal(formulaFieldToSceneQuantity('interface', 't'), 'transmittedAngle');
   assert.equal(formulaFieldToSceneQuantity('double-lens', 'F'), 'equivalentFocal');
+});
+
+test('formatSmartQuantity auto-scales physical units consistently across all scenes', () => {
+  assert.deepEqual(formatSmartQuantity(159361, 'mm'), { valueText: '159.4', unit: 'm' });
+  assert.deepEqual(formatSmartQuantity(0.03382, 'mm'), { valueText: '33.82', unit: 'μm' });
+  assert.deepEqual(formatSmartQuantity(0.83875, 'μm'), { valueText: '838.8', unit: 'nm' });
+  assert.deepEqual(formatSmartQuantity(532, 'nm'), { valueText: '532', unit: 'nm' });
+  assert.deepEqual(formatSmartQuantity(0.0042, 'mrad'), { valueText: '4.2', unit: 'μrad' });
+  assert.deepEqual(formatSmartQuantity(1500, 'mrad'), { valueText: '1.5', unit: 'rad' });
+  assert.deepEqual(formatSmartQuantity(Infinity, 'mm'), { valueText: '∞', unit: '' });
+  assert.deepEqual(formatSmartQuantity(-0.5, '无量纲'), { valueText: '-0.5', unit: '' });
 });

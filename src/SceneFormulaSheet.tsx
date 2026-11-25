@@ -6,7 +6,7 @@ import SceneFormulaDock, { type LiveFormulaQuantity, type LiveFormulaTopic } fro
 import { useOpenFormulaPalette } from './SceneFormulaContext';
 import {
   buildOpticsLiveSubstitution,
-  formatChipNumber,
+  formatSmartQuantity,
   formulaFieldToSceneQuantity,
 } from './sceneLiveFormula';
 import AberrationSymbolDefinitions from './AberrationSymbolDefinitions';
@@ -142,7 +142,7 @@ export default function SceneFormulaSheet({
         const quantities: LiveFormulaQuantity[] = formula.fields.map(field => {
           const raw = vals[field.key];
           const optionLabel = field.options?.find(o => o.value === raw)?.label;
-          const valueText = optionLabel ?? formatChipNumber(raw);
+          const smart = optionLabel ? { valueText: optionLabel, unit: '' } : formatSmartQuantity(raw, field.unit);
           const diagramKey = resolveDiagramKey(field.key);
           const diagramLinked = !!(onToggleQuantity && diagramKey);
           const diagramActive = diagramLinked && !!activeQuantities?.has(diagramKey);
@@ -153,8 +153,8 @@ export default function SceneFormulaSheet({
             symbolLatex: field.symbol,
             symbolText: field.symbol ? undefined : fieldSymbolText(field),
             label: fieldDisplayName(field.label),
-            valueText,
-            unit: optionLabel ? '' : field.unit,
+            valueText: smart.valueText,
+            unit: smart.unit,
             meaning: fieldMeaningText(formula, field, isOutput),
             color: quantityColor(diagramKey ?? field.key, definition.model),
             isOutput,
