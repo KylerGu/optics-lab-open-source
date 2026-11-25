@@ -19,7 +19,7 @@
 
 1. **录像处理**：E3 人工组原始录像（`manual-workflow.mp4`，约 218 MB）与平台组操作录像（`workflow.webm`，约 15 MB）体积较大，未纳入本仓库，改以 `E3-dual-beam-2026-10-09/manual/frames/` 抽帧图片与 `E3-dual-beam-2026-10-09/agent/timing.json` 代替；如评审需要完整视频可另行提供。
 2. **脱敏与核查**：公开前已对全部文本、日志与数据文件执行 API 密钥等凭据扫描脱敏与本机绝对路径替换，并对所有 `.json` 文件完成语法解析校验。
-3. **E7 复测说明**：`E7-slimming-regression-2026-11-25/` 为 2026 年 11 月 25 日基于 `scripts/measure_prompt_slimming.py` 和全量测试套件复测的结果，提示词裁剪数字与 11 月记录一致；前端 436 项（全部 77 个测试文件）、后台 511 项全部通过。
+3. **E7 复测说明**：`E7-slimming-regression-2026-11-25/` 为 2026 年 11 月 25 日基于 `scripts/measure_prompt_slimming.py` 和全量测试套件复测的结果，提示词裁剪数字与 11 月记录一致；前端 438 项（全部 78 个测试文件）、后台 511 项全部通过，合计 949 项。
 4. **本地复核方法**：在仓库根目录配置 Python 与 Node.js 环境后，可执行以下脚本与测试命令复核：
    - 高斯光学数值核对：`python scripts/validate_optics_effect.py`
    - AI 工具对照实验：`python scripts/validate_ai_effect.py`
