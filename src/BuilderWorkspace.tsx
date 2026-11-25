@@ -243,7 +243,7 @@ export default function BuilderWorkspace({sceneCopy,onCopyConsumed,onScenes,rese
       if(recovered!==baseline){
         const current=workspaceRef.current;
         changeWorkspace({...current,tabs:current.tabs.map(t=>t.id===tab.id?{...t,resetBaseline:recovered}:t)});
-        setToast('已修正旧默认物距，恢复合焦位置。');
+        setToast('已恢复默认并自动对焦到合焦位置。');
       }
       setSelectedId(null);setGuide(null);setView('perspective');setReset(n=>n+1);setShowBeam(true);
       setRun(latest.current.elements.some(e=>e.kind==='laser'||e.kind==='object'));

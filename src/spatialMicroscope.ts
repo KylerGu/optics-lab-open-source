@@ -47,16 +47,29 @@ export function focusMicroscope(experiment:SpatialExperiment,distance:number):Sp
   return {...experiment,elements:experiment.elements.map(e=>e.id===layout.object.id?{...e,position}:e)};
 }
 
-/** Older drafts could capture the drag limit as their reset baseline. Repair only that
- * invalid focus travel, on an explicit reset; valid copied defocus and all optics survive. */
+/** Exact paraxial object distance that focuses the microscope on its observer. */
+export function microscopeFocusDistanceForLayout(layout:MicroscopeLayout):number{
+  const f=layout.objective.focalLengthMm;
+  if(layout.camera){
+    const ft=layout.relay.focalLengthMm,s=layout.observerY-layout.relayY,d=layout.relayY-layout.objectiveY;
+    if(Math.abs(s-ft)<=1e-6*Math.max(1,Math.abs(ft)))return f;
+    const u2=ft*s/(s-ft),v1=d-u2;
+    return Math.abs(v1-f)>1e-9?f*v1/(v1-f):NaN;
+  }
+  const v=layout.relayY-layout.objectiveY-layout.relay.focalLengthMm;
+  return v>f?f*v/(v-f):NaN;
+}
+
+/** On an explicit reset, restore a defocused microscope baseline to its focused object
+ * distance while preserving lenses, sample size, sensor and adapter settings. */
 export function microscopeResetBaseline(experiment:SpatialExperiment):SpatialExperiment{
   const layout=microscopeLayout(experiment);
-  if(!layout||layout.objectDistance>=5&&layout.objectDistance<=100)return experiment;
-  // The scene camera uses the tube lens's back focal plane, including ideal adapter scaling.
-  if(layout.camera&&Math.abs(layout.observerY-layout.relayY-layout.relay.focalLengthMm)>1e-6)return experiment;
-  const f=layout.objective.focalLengthMm,v=layout.relayY-layout.objectiveY-layout.relay.focalLengthMm;
-  const distance=layout.camera?f:v>f?f*v/(v-f):NaN;
-  return Number.isFinite(distance)&&distance>=5&&distance<=100?focusMicroscope(experiment,distance):experiment;
+  if(!layout)return experiment;
+  const distance=microscopeFocusDistanceForLayout(layout);
+  const {min,max}=microscopeFocusBounds(layout);
+  if(!Number.isFinite(distance)||distance<min||distance>max)return experiment;
+  if(Math.abs(layout.objectDistance-distance)<=1e-6*Math.max(1,distance))return experiment;
+  return focusMicroscope(experiment,distance);
 }
 
 function roundedBlock(width:number,height:number,depth:number,radius:number){

@@ -1,7 +1,8 @@
-import {imageView,nearViewBox,raySections} from './spatialImageView';
+import {defocusSpots,imageView,nearViewBox,raySections} from './spatialImageView';
 import {microscopeLayout,createMicroscopeHousing,focusMicroscope,microscopeFocusBounds,microscopeResetBaseline} from './spatialMicroscope';
 import {Vector3,Box3} from 'three';
 import SpatialObjectPreview from './SpatialObjectPreview';
+import SpatialImagePreview from './SpatialImagePreview';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
@@ -187,7 +188,7 @@ test('3D focusing moves only the specimen, keeps the stand fixed, and reuses cam
   }
 });
 
-test('reset repairs legacy 0.5 mm microscope focus baselines without changing samples, lenses or adapters',()=>{
+test('reset restores defocused microscope baselines (legacy 0.5 mm or drifted u) to focused distance without changing optics',()=>{
   for(const mode of [0,1]){
     const scene=defaultScene('instruments-0');scene.parameters.mode=mode;scene.parameters.u=mode?10:11;
     const original=sceneBuilderCopy(scene,immediateScene(scene)!).experiment!;
@@ -195,8 +196,8 @@ test('reset repairs legacy 0.5 mm microscope focus baselines without changing sa
     const restored=microscopeResetBaseline(broken);
     assert.deepEqual(restored,original);
     assert.equal(microscopeResetBaseline(original),original);
-    const validDefocus=focusMicroscope(original,mode?10.02:10.98);
-    assert.equal(microscopeResetBaseline(validDefocus),validDefocus);
+    const drifted=focusMicroscope(original,mode?11:10.5);
+    assert.deepEqual(microscopeResetBaseline(drifted),original);
     assert.ok(microscopeLayout(focusMicroscope(original,-100))!.objectDistance>=5);
     const [bad,good]=simulate([broken,restored]);
     assert.match(bad.imaging![0].warnings.join(' '),/超出小角度成像范围/);
@@ -204,4 +205,19 @@ test('reset repairs legacy 0.5 mm microscope focus baselines without changing sa
     assert.ok(imageView(restored,good.imaging![0]));
     if(mode)assert.equal(good.imaging![0].observations[0].focused,true);
   }
+});
+
+test('defocused detector preview groups pupil rays into circles of confusion instead of ghost copies',()=>{
+  const scene=defaultScene('instruments-0');scene.parameters.mode=1;scene.parameters.u=11;
+  const copy=sceneBuilderCopy(scene,immediateScene(scene)!).experiment!;
+  const [res]=simulate([copy]);
+  const view=imageView(copy,res.imaging![0])!;
+  assert.equal(view.focused,false);
+  assert.equal(view.paths.length,0);
+  const spots=defocusSpots(view.hits);
+  assert.ok(spots.length>20&&spots.length<view.hits.length/2);
+  assert.ok(spots.every(s=>s.r>1),'each defocused sample point forms a finite circle of confusion');
+  const html=renderToStaticMarkup(<SpatialImagePreview view={view}/>);
+  assert.match(html,/feGaussianBlur/);
+  assert.equal((html.match(/<circle /g)??[]).length,spots.length);
 });
