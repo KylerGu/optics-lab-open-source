@@ -67,12 +67,8 @@ export function buildGaussianLiveSubstitution(id: FormulaId, values: FormulaValu
       const farTerm = (lambdaMm * d) / (Math.PI * w0);
       return {
         outputKey: 'w',
-        latex: String.raw`w(z) = \sqrt{${formatLiveNumber(w0)}^2 + \left(\frac{${formatLiveNumber(values.wavelengthNm)}\times 10^{-6}\times ${formatLiveNumber(d)}}{\pi\times ${formatLiveNumber(w0)}}\right)^2} = \sqrt{${formatLiveNumber(w0)}^2 + ${formatLiveNumber(farTerm)}^2} = \mathbf{${formatLiveNumber(w)}}\ \text{mm}`,
-        note: d < zR * 0.5
-          ? `当前处于束腰附近（d < z_R = ${formatChipNumber(zR)} mm），近场项 w₀ = ${formatChipNumber(w0)} mm 占主导。`
-          : d > zR * 2
-            ? `当前进入远场（d ≫ z_R = ${formatChipNumber(zR)} mm），衍射项 λd/(πw₀) = ${formatChipNumber(farTerm)} mm 占主导，w₀ 越小光斑反而越大。`
-            : `当前处于过渡区（z_R = ${formatChipNumber(zR)} mm），束腰项（${formatChipNumber(w0)} mm）与衍射项（${formatChipNumber(farTerm)} mm）相当。`,
+        latex: String.raw`w(z) = \sqrt{${formatLiveNumber(w0)}^2 + ${formatLiveNumber(farTerm)}^2} = \mathbf{${formatLiveNumber(w)}}\ \text{mm}`,
+        note: `其中衍射项 λd/(πw₀) = ${formatChipNumber(farTerm)} mm（λ = ${formatChipNumber(values.wavelengthNm)} nm，d = ${formatChipNumber(d)} mm，z_R = ${formatChipNumber(zR)} mm）。`,
       };
     }
     case 'rayleigh':

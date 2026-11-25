@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { Calculator, ChevronDown, Eye, Sigma } from 'lucide-react';
+import { Calculator, ChevronDown, ChevronRight, Sigma, X } from 'lucide-react';
 import { renderToString } from 'katex';
 import 'katex/dist/katex.min.css';
 import './scene-formula-dock.css';
@@ -80,58 +80,32 @@ export default function SceneFormulaDock({
   const activeTopic = topics.find(t => t.id === selectedId) ?? topics[0];
   const bodyRef = useRef<HTMLDivElement>(null);
 
-  // Track which quantity chip is currently pinned for its 1-line meaning explanation
-  const [pinnedKey, setPinnedKey] = useState<string | null>(focusedQuantityKey ?? null);
+  // Plan B: Live numerical substitution is collapsed by default so the hero formula & physical meaning own the spotlight
+  const [showLive, setShowLive] = useState(false);
+  // Optional on-demand symbol meaning (only shown when user clicks a symbol pill)
+  const [inspectedKey, setInspectedKey] = useState<string | null>(null);
 
   useEffect(() => {
     if (focusedQuantityKey && activeTopic?.quantities.some(q => q.key === focusedQuantityKey)) {
-      setPinnedKey(focusedQuantityKey);
+      setInspectedKey(null);
     }
   }, [focusedQuantityKey, activeTopic?.id]);
 
   useEffect(() => {
+    setInspectedKey(null);
     bodyRef.current?.scrollTo({ top: 0 });
   }, [activeTopic?.id]);
 
-  // Detect live numeric changes to pulse only the chips that just updated
-  const prevValuesRef = useRef<Record<string, string>>({});
-  const [updatedKeys, setUpdatedKeys] = useState<ReadonlySet<string>>(() => new Set());
-  const updateTimerRef = useRef<number | null>(null);
-
-  useEffect(() => {
-    if (!activeTopic) return;
-    const prev = prevValuesRef.current;
-    const changed = new Set<string>();
-    const nextMap: Record<string, string> = {};
-    for (const q of activeTopic.quantities) {
-      const id = `${activeTopic.id}:${q.key}`;
-      nextMap[id] = q.valueText;
-      if (prev[id] !== undefined && prev[id] !== q.valueText) {
-        changed.add(q.key);
-      }
-    }
-    prevValuesRef.current = nextMap;
-    if (changed.size > 0) {
-      setUpdatedKeys(changed);
-      if (updateTimerRef.current !== null) window.clearTimeout(updateTimerRef.current);
-      updateTimerRef.current = window.setTimeout(() => {
-        setUpdatedKeys(new Set());
-        updateTimerRef.current = null;
-      }, 680);
-    }
-  }, [activeTopic]);
-
-  useEffect(() => () => {
-    if (updateTimerRef.current !== null) window.clearTimeout(updateTimerRef.current);
-  }, []);
-
   if (!activeTopic) return null;
 
-  const pinnedQuantity =
-    activeTopic.quantities.find(q => q.key === pinnedKey) ??
+  const primaryOutput =
     activeTopic.quantities.find(q => q.isOutput) ??
     activeTopic.quantities[0] ??
     null;
+
+  const inspectedQuantity = inspectedKey
+    ? activeTopic.quantities.find(q => q.key === inspectedKey) ?? null
+    : null;
 
   return (
     <section
@@ -193,97 +167,100 @@ export default function SceneFormulaDock({
       </header>
 
       <div className="sf-dock-body" ref={bodyRef} data-navigation-scroll="scene-formula-dock">
-        <div className="sf-equation-col">
-          <div className="sf-meaning-row">
-            {activeTopic.question && <span className="sf-question">{activeTopic.question}</span>}
-            <p className="sf-meaning">{activeTopic.meaning}</p>
-          </div>
-          <div className="sf-cards-row">
-            <div className="sf-formula-box">
-              <div className="sf-box-label">
-                <span>原理公式</span>
-              </div>
-              <div className="sf-katex-wrap">
-                {activeTopic.relationsLatex.map((latex, index) => (
-                  <KatexDisplay key={index} latex={latex} />
-                ))}
-              </div>
+        <div className="sf-hero-row">
+          <div className="sf-hero-formula" aria-label="核心公式">
+            <div className="sf-katex-wrap">
+              {activeTopic.relationsLatex.map((latex, index) => (
+                <KatexDisplay key={index} latex={latex} />
+              ))}
             </div>
-            {activeTopic.liveLatex && (
-              <div className="sf-live-box" data-testid="live-formula-substitution">
-                <div className="sf-box-label">
-                  <span>当前场景代入</span>
-                </div>
-                <div className="sf-katex-wrap">
-                  <KatexDisplay latex={activeTopic.liveLatex} />
-                </div>
-                {activeTopic.liveNote && <p className="sf-live-note">{activeTopic.liveNote}</p>}
-              </div>
-            )}
           </div>
-          {activeTopic.extraContent}
-        </div>
 
-        <div className="sf-quantities-col">
-          <div className="sf-quantities-heading">
-            <h3>物理量与当前值</h3>
-          </div>
-          <div className="sf-chips-grid">
-            {activeTopic.quantities.map(q => {
-              const isFocused = pinnedQuantity?.key === q.key;
-              const isUpdated = updatedKeys.has(q.key);
-              return (
-                <button
-                  key={q.key}
-                  type="button"
-                  className={`sf-qchip${isFocused ? ' is-focused' : ''}${q.diagramActive ? ' is-diagram-active' : ''}${isUpdated ? ' is-updated' : ''}`}
-                  style={q.color ? ({ '--chip-color': q.color } as CSSProperties) : undefined}
-                  aria-pressed={q.diagramLinked ? !!q.diagramActive : isFocused}
-                  onClick={() => {
-                    setPinnedKey(q.key);
-                    q.onToggleDiagram?.();
-                  }}
-                >
-                  <div className="sf-qchip-top">
-                    <span className="sf-qchip-name">
-                      <span className="sf-qchip-sym">
+          <div className="sf-hero-context">
+            <p className="sf-meaning">{activeTopic.meaning}</p>
+
+            <div className="sf-sub-controls">
+              <div className="sf-symbol-strip" aria-label="公式符号">
+                {activeTopic.quantities.map(q => {
+                  const isOpen = inspectedQuantity?.key === q.key;
+                  return (
+                    <button
+                      key={q.key}
+                      type="button"
+                      className={`sf-sym-pill${isOpen ? ' is-open' : ''}${q.diagramActive ? ' is-diagram-active' : ''}`}
+                      style={q.color ? ({ '--chip-color': q.color } as CSSProperties) : undefined}
+                      aria-pressed={isOpen}
+                      title={`点击查看 ${q.label} 释义${q.diagramLinked ? '并切换图中标注' : ''}`}
+                      onClick={() => {
+                        setInspectedKey(prev => (prev === q.key ? null : q.key));
+                        q.onToggleDiagram?.();
+                      }}
+                    >
+                      <span className="sf-sym-pill-math">
                         {q.symbolLatex ? <KatexInline latex={q.symbolLatex} /> : q.symbolText}
                       </span>
-                      <span>{q.label}</span>
-                    </span>
-                  </div>
-                  <div className="sf-qchip-bottom">
-                    <div className="sf-qchip-value">
-                      {q.valueText}
-                      {q.unit && q.unit !== '无量纲' && <small>{q.unit}</small>}
-                    </div>
-                    {q.diagramLinked && (
-                      <span
-                        className={`sf-qchip-eye${q.diagramActive ? ' is-on' : ''}`}
-                        title={q.diagramActive ? '已在图中显示，点击隐藏' : '点击在图中显示'}
-                        aria-hidden="true"
-                      >
-                        <Eye size={13} />
-                      </span>
-                    )}
-                  </div>
+                      <span className="sf-sym-pill-label">{q.label}</span>
+                    </button>
+                  );
+                })}
+              </div>
+
+              {activeTopic.liveLatex && (
+                <button
+                  type="button"
+                  className={`sf-live-toggle${showLive ? ' is-open' : ''}`}
+                  aria-expanded={showLive}
+                  onClick={() => setShowLive(v => !v)}
+                >
+                  {showLive ? <ChevronDown size={14} /> : <ChevronRight size={14} />}
+                  <span>当前代入</span>
+                  {primaryOutput && !showLive && (
+                    <strong className="sf-live-preview-val">
+                      {primaryOutput.valueText}
+                      {primaryOutput.unit && primaryOutput.unit !== '无量纲' ? ` ${primaryOutput.unit}` : ''}
+                    </strong>
+                  )}
                 </button>
-              );
-            })}
-          </div>
-          {pinnedQuantity && (
-            <div
-              className="sf-qmeaning"
-              style={pinnedQuantity.color ? ({ '--chip-color': pinnedQuantity.color } as CSSProperties) : undefined}
-            >
-              <strong>
-                {pinnedQuantity.label}
-                {pinnedQuantity.symbolText ? ` ${pinnedQuantity.symbolText}` : ''}：
-              </strong>
-              <span>{pinnedQuantity.meaning}</span>
+              )}
             </div>
-          )}
+          </div>
         </div>
+
+        {inspectedQuantity && (
+          <div
+            className="sf-qmeaning"
+            style={inspectedQuantity.color ? ({ '--chip-color': inspectedQuantity.color } as CSSProperties) : undefined}
+          >
+            <strong>
+              {inspectedQuantity.label}
+              {inspectedQuantity.symbolText ? ` ${inspectedQuantity.symbolText}` : ''}
+            </strong>
+            <span className="sf-qmeaning-val">
+              = {inspectedQuantity.valueText}
+              {inspectedQuantity.unit && inspectedQuantity.unit !== '无量纲' ? ` ${inspectedQuantity.unit}` : ''}
+            </span>
+            <span className="sf-qmeaning-desc">{inspectedQuantity.meaning}</span>
+            <button
+              type="button"
+              className="sf-qmeaning-close"
+              aria-label="关闭符号释义"
+              onClick={() => setInspectedKey(null)}
+            >
+              <X size={13} />
+            </button>
+          </div>
+        )}
+
+        {showLive && activeTopic.liveLatex && (
+          <div className="sf-live-drawer" data-testid="live-formula-substitution">
+            <div className="sf-katex-wrap">
+              <KatexDisplay latex={activeTopic.liveLatex} />
+            </div>
+            {activeTopic.liveNote && <p className="sf-live-note">{activeTopic.liveNote}</p>}
+          </div>
+        )}
+
+        {activeTopic.extraContent}
       </div>
     </section>
   );

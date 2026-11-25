@@ -116,7 +116,7 @@ export function FormulaKnowledgeCard({ id, values = DEFAULT_FORMULA_VALUES, from
   const topic = FORMULA_TOPICS.find(item => item.id === id)!;
   return <article className="fk-knowledge-card" aria-label={`${topic.title}知识卡`}>
     <header className="fk-card-heading"><h2>{topic.title}</h2><p>{topic.question}</p></header>
-    <div className="fk-concept-grid"><div className="fk-concept"><div className="fk-expression"><span><FormulaExpression id={id} /></span></div><p>{topic.meaning}</p></div><FormulaDiagram topic={topic} /></div>
+    <div className="fk-concept-grid"><div className="fk-concept"><div className="fk-expression"><FormulaExpression id={id} /></div><p>{topic.meaning}</p></div><FormulaDiagram topic={topic} /></div>
     <div className="fk-detail-grid">
       <section className="fk-symbols">
         <h3>变量与单位</h3>
