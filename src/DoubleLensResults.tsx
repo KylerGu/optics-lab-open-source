@@ -1,18 +1,20 @@
 import SceneValue from './SceneValue';
 import type {CSSProperties} from 'react';
+import {Sigma} from 'lucide-react';
 import {SceneCurve} from './SceneDiagram';
 import SceneQuantityLabel from './SceneQuantityLabel';
 import {DOUBLE_LENS_SYMBOLS,type DoubleLensQuantity} from './doubleLensQuantities';
 import {quantityColor} from './scenePresentation';
 import {type SceneResult} from './sceneRuntime';
 
-export default function DoubleLensResults({result,selected,onToggle}:{result:SceneResult;selected:ReadonlySet<DoubleLensQuantity>;onToggle:(key:DoubleLensQuantity)=>void}){
+export default function DoubleLensResults({result,selected,onToggle,onInspectFormula}:{result:SceneResult;selected:ReadonlySet<DoubleLensQuantity>;onToggle:(key:DoubleLensQuantity)=>void;onInspectFormula?:(key:string)=>void}){
   const trend={...result,chart:{...result.chart,xLabel:'透镜间距 d / mm',yLabel:'最终像距 v₂ / mm'}};
   const rows=(keys:string[])=><dl className="os-double-readouts">{result.metrics.filter(m=>keys.includes(m.key)).map(m=>{
     const key=m.key as DoubleLensQuantity,drawable=key in DOUBLE_LENS_SYMBOLS;
     return <div key={m.key} style={{'--quantity-color':quantityColor(m.key,'double-lens')} as CSSProperties}>
       <dt>{drawable?<button className="os-quantity-toggle" type="button" aria-label={`查看${m.label.replace(/ [A-Za-z].*$/,'')}图示`} aria-pressed={selected.has(key)} aria-controls="double-lens-ray-diagram" onClick={()=>onToggle(key)}><SceneQuantityLabel model="double-lens" label={m.label} quantity={m.key}/></button>:<SceneQuantityLabel model="double-lens" label={m.label} quantity={m.key}/>}</dt>
       <dd data-testid={`scene-metric-${m.key}`}>{m.value===null&&['v1','v'].includes(m.key)?'无穷远':m.value===null&&m.key==='equivalentFocal'?'无焦':<SceneValue value={m.value} unit={m.unit}/>}</dd>
+      {onInspectFormula&&<button type="button" className="sf-why-btn" title={`查看${m.label.replace(/ [A-Za-z].*$/,'')}的计算公式与实时代入`} aria-label={`查看${m.label.replace(/ [A-Za-z].*$/,'')}的计算公式`} onClick={()=>onInspectFormula(m.key)}><Sigma size={12}/></button>}
     </div>;
   })}</dl>;
   return <div className="os-system-results os-double-results">

@@ -1,5 +1,6 @@
 import SceneValue from './SceneValue';
 import type {CSSProperties} from 'react';
+import {Sigma} from 'lucide-react';
 import {SceneCurve} from './SceneDiagram';
 import SceneImagePreview from './SceneImagePreview';
 import SceneQuantityLabel from './SceneQuantityLabel';
@@ -7,13 +8,14 @@ import {THIN_LENS_SYMBOLS,type ThinLensQuantity} from './thinLensQuantities';
 import {quantityColor} from './scenePresentation';
 import {type SceneResult} from './sceneRuntime';
 
-export default function ThinLensResults({result,selected,onToggle}:{result:SceneResult;selected:ReadonlySet<ThinLensQuantity>;onToggle:(key:ThinLensQuantity)=>void}){
+export default function ThinLensResults({result,selected,onToggle,onInspectFormula}:{result:SceneResult;selected:ReadonlySet<ThinLensQuantity>;onToggle:(key:ThinLensQuantity)=>void;onInspectFormula?:(key:string)=>void}){
   return <div className="os-system-results os-lens-results">
     <section className="gs-readouts os-system-readouts" aria-label="实时结果"><h3>实时结果</h3><dl className="os-lens-readouts">{result.metrics.filter(m=>m.key!=='f').map(m=>{
       const key=m.key as ThinLensQuantity,drawable=key in THIN_LENS_SYMBOLS;
       return <div key={m.key} style={{'--quantity-color':quantityColor(m.key)} as CSSProperties}>
         <dt>{drawable?<button className="os-quantity-toggle" type="button" aria-label={`查看${m.label.replace(/ [A-Za-z].*$/,'')}图示`} aria-pressed={selected.has(key)} aria-controls="thin-lens-ray-diagram" onClick={()=>onToggle(key)}><SceneQuantityLabel label={m.label} quantity={m.key}/></button>:<SceneQuantityLabel label={m.label} quantity={m.key}/>}</dt>
         <dd data-testid={`scene-metric-${m.key}`}>{m.key==='v'&&m.value===null?'无穷远':<SceneValue value={m.value} unit={m.unit}/>}</dd>
+        {onInspectFormula&&<button type="button" className="sf-why-btn" title={`查看${m.label.replace(/ [A-Za-z].*$/,'')}的计算公式与实时代入`} aria-label={`查看${m.label.replace(/ [A-Za-z].*$/,'')}的计算公式`} onClick={()=>onInspectFormula(m.key)}><Sigma size={12}/></button>}
       </div>;
     })}</dl></section>
     <section className="os-lens-trend os-system-trend" aria-label="参数趋势"><h3>参数趋势</h3><SceneCurve result={result}/>{result.imagePreview&&<SceneImagePreview preview={result.imagePreview}/>}</section>

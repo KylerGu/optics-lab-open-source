@@ -1,6 +1,6 @@
 import SceneAssistantToggle from './SceneAssistantToggle';
 import { useCallback, useEffect, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
-import { ChevronLeft, BookOpen, Maximize, PanelLeftClose, PanelLeftOpen, Redo2, RotateCcw, ScanLine, Settings2, Undo2, X } from 'lucide-react';
+import { ChevronLeft, Sigma, Maximize, PanelLeftClose, PanelLeftOpen, Redo2, RotateCcw, ScanLine, Settings2, Undo2, X } from 'lucide-react';
 import { renderToString } from 'katex';
 import AssistantPanel from './AssistantPanel';
 import SceneFormulaSheet from './SceneFormulaSheet';
@@ -121,7 +121,7 @@ export default function PointSourceScene({ onDirectory, assistantOpen, onCloseAs
   const reset = () => { finish(); dispatch({ type: 'commit', parameters: { ...DEFAULT_POINT } }); setAnnotations([...ANNOTATIONS]); };
 
   return <section ref={root} className={`gaussian-scene gaussian-focus-scene point-source-scene ${layout.resizing ? 'gs-panel-resizing' : ''}`} aria-label="点光源照度与距离场景">
-    <div className="gs-heading"><div className="gs-title"><button className="icon-button" aria-label="返回仿真场景库" onClick={onDirectory}><ChevronLeft size={20}/></button><h1>点光源照度与距离</h1></div><div className="gs-heading-actions"><SceneAssistantToggle/><button className="outline-button" aria-haspopup="dialog" aria-expanded={formulaOpen} onClick={() => { finish(); setFormulaOpen(true); }}><BookOpen size={15}/>相关公式</button><button className="icon-button" aria-label="全屏查看场景" onClick={() => void (document.fullscreenElement ? document.exitFullscreen() : root.current?.requestFullscreen())?.catch(() => setNotice('浏览器未开启全屏。'))}><Maximize size={18}/></button></div></div>
+    <div className="gs-heading"><div className="gs-title"><button className="icon-button" aria-label="返回仿真场景库" onClick={onDirectory}><ChevronLeft size={20}/></button><h1>点光源照度与距离</h1></div><div className="gs-heading-actions"><SceneAssistantToggle/><button className={`outline-button${formulaOpen ? " is-formula-open" : ""}`} aria-expanded={formulaOpen} onClick={() => { finish(); setFormulaOpen(open => !open); }}><Sigma size={15}/>实时公式</button><button className="icon-button" aria-label="全屏查看场景" onClick={() => void (document.fullscreenElement ? document.exitFullscreen() : root.current?.requestFullscreen())?.catch(() => setNotice('浏览器未开启全屏。'))}><Maximize size={18}/></button></div></div>
     <div ref={workspace} className="gs-workspace">
       {panelOpen && <><aside className="gs-sidebar" style={{ width: layout.width }} aria-label="点光源参数"><div className="gs-sidebar-title"><h2><Settings2 size={16}/>参数调节</h2><button className="icon-button" aria-label="收起左侧参数" onClick={() => setPanelOpen(false)}><PanelLeftClose size={17}/></button></div><div className="gs-sidebar-scroll">
         <section><div className="point-equation" dangerouslySetInnerHTML={{ __html: equation }}/>{POINT_FIELDS.map(f => <Parameter key={f.key} field={f} value={p[f.key]} start={start} finish={finish} change={v => change(f.key, v)} marked={marked(f.key)} toggle={() => toggle(f.key)}/>)}<p className="point-label-hint">点击名称，显示或隐藏图中字母</p></section>

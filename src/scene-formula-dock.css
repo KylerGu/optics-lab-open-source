@@ -1,0 +1,449 @@
+/* Non-blocking focused live formula dock (Plan B: Hero formula + physical meaning first, substitution on demand) */
+.sf-dock {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  max-height: 42dvh;
+  background: #ffffff;
+  border-top: 1px solid #d5e1ee;
+  box-shadow: 0 -8px 24px rgba(24, 49, 76, 0.07);
+  color: #1e293b;
+  z-index: 6;
+  animation: sf-dock-enter 0.16s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes sf-dock-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-dock {
+    animation: none;
+  }
+}
+
+.sf-dock-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 40px;
+  padding: 4px 16px;
+  border-bottom: 1px solid #edf2f7;
+  background: #f8fafd;
+  flex-shrink: 0;
+}
+
+.sf-dock-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.sf-dock-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #334e6e;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.sf-dock-brand svg {
+  color: #1f7a61;
+}
+
+.sf-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  min-width: 0;
+  padding: 2px 0;
+}
+
+.sf-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.sf-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #5b718a;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.sf-tab:hover {
+  background: #edf3fa;
+  color: #1e3a5f;
+}
+
+.sf-tab.active {
+  background: #ffffff;
+  color: #1b5485;
+  border-color: #c8dced;
+  box-shadow: 0 1px 3px rgba(32, 74, 114, 0.08);
+  font-weight: 600;
+}
+
+.sf-tab-sym {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: #7c93ac;
+}
+
+.sf-tab.active .sf-tab-sym {
+  color: #1f7a61;
+}
+
+.sf-dock-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.sf-quick-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid #cddcea;
+  background: #ffffff;
+  color: #2c5b88;
+  font-size: 12px;
+  font-weight: 550;
+  white-space: nowrap;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.sf-quick-link:hover {
+  background: #eef5fc;
+  border-color: #93b9dc;
+}
+
+.sf-dock-body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d0dce8 transparent;
+  padding: 14px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Hero Row: Formula is the undisputed focal point; physical meaning sits calmly beside it */
+.sf-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.sf-hero-formula {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-width: min(100%, 72%);
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: #f5f9fe;
+  border: 1px solid #dce8f5;
+}
+
+.sf-katex-wrap {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  padding: 2px 0;
+  color: #1a4b7c;
+}
+
+.sf-katex-wrap .fk-typeset,
+.sf-katex-wrap .fk-typeset .katex-display,
+.sf-katex-wrap .katex-display {
+  margin: 0;
+  text-align: left;
+}
+
+.sf-hero-formula .sf-katex-wrap .katex {
+  font-size: clamp(0.95em, 1.12vw, 1.12em);
+}
+
+.sf-hero-context {
+  flex: 1 1 240px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sf-meaning {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #273c54;
+}
+
+.sf-sub-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Quiet minimal symbol pills — no repeated numbers */
+.sf-symbol-strip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sf-sym-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  border: 1px solid #e2eaf2;
+  background: #fafcff;
+  color: #4b627a;
+  font-size: 12.5px;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+
+.sf-sym-pill:hover {
+  background: #eef5fc;
+  border-color: #bdd3e8;
+  color: #1e3a5f;
+}
+
+.sf-sym-pill.is-diagram-active {
+  border-color: color-mix(in srgb, var(--chip-color, #2563eb) 55%, #ffffff);
+  background: color-mix(in srgb, var(--chip-color, #2563eb) 8%, #ffffff);
+}
+
+.sf-sym-pill.is-open {
+  border-color: var(--chip-color, #2563eb);
+  background: color-mix(in srgb, var(--chip-color, #2563eb) 12%, #ffffff);
+  color: #1e293b;
+}
+
+.sf-sym-pill-math {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--chip-color, #2563eb);
+}
+
+.sf-sym-pill-math .katex {
+  font-size: 0.94em;
+}
+
+.sf-sym-pill-label {
+  font-size: 11.5px;
+  color: #5b7188;
+}
+
+/* On-demand "当前代入" toggle button */
+.sf-live-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 7px;
+  border: 1px solid #cbe4da;
+  background: #f2faf7;
+  color: #1c6b57;
+  font-size: 12.5px;
+  font-weight: 550;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+
+.sf-live-toggle:hover {
+  background: #e5f5ee;
+  border-color: #9ed4bf;
+}
+
+.sf-live-toggle.is-open {
+  background: #e2f3ec;
+  border-color: #7cc5aa;
+  color: #145343;
+}
+
+.sf-live-preview-val {
+  font-variant-numeric: tabular-nums;
+  font-weight: 650;
+  color: #145343;
+  margin-left: 3px;
+  padding-left: 6px;
+  border-left: 1px solid #bddfd2;
+}
+
+/* On-demand symbol definition bar (only visible when a symbol pill is clicked) */
+.sf-qmeaning {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 7px 12px;
+  border-radius: 8px;
+  background: #f6f9fd;
+  border: 1px solid #e1eaf4;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #3a5169;
+}
+
+.sf-qmeaning strong {
+  color: var(--chip-color, #205788);
+  white-space: nowrap;
+}
+
+.sf-qmeaning-val {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+}
+
+.sf-qmeaning-desc {
+  flex: 1;
+  min-width: 180px;
+}
+
+.sf-qmeaning-close {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: transparent;
+  color: #7a8fa5;
+}
+
+.sf-qmeaning-close:hover {
+  background: #e6eef7;
+  color: #243b55;
+}
+
+/* Expandable live substitution drawer */
+.sf-live-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 16px;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #f3faf7 0%, #f7fcfe 100%);
+  border: 1px solid #cde5dc;
+}
+
+.sf-live-drawer .sf-katex-wrap {
+  color: #165949;
+}
+
+.sf-live-drawer .sf-katex-wrap .katex {
+  font-size: 1.04em;
+}
+
+.sf-live-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  color: #2a6a59;
+}
+
+/* Header formula button active state when dock is open */
+.gs-heading-actions .outline-button.is-formula-open {
+  background: #eaf4fb;
+  border-color: #7cb0dc;
+  color: #205c8c;
+  font-weight: 550;
+}
+
+/* Subtle "how is it calculated?" inline micro-triggers on scene readouts */
+.sf-why-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #647c96;
+  border: 1px solid transparent;
+  font-size: 11px;
+  line-height: 1;
+  flex-shrink: 0;
+  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.sf-why-btn:hover,
+.sf-why-btn:focus-visible {
+  background: #eaf4fb;
+  color: #216194;
+  border-color: #bed8ee;
+}
+
+.sf-why-btn.active {
+  background: #e3f3ec;
+  color: #1f705c;
+  border-color: #add9c8;
+}
+
+@media (max-width: 960px) {
+  .sf-hero-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .sf-hero-formula {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  .sf-dock-brand span {
+    display: none;
+  }
+}

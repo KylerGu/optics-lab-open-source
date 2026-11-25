@@ -1,4 +1,5 @@
 import { SceneAssistantControls } from './SceneAssistantToggle';
+import { SceneFormulaContext } from './SceneFormulaContext';
 import PolarizationRefractionScene from './PolarizationRefractionScene';
 import WaveplateScene from './WaveplateScene';
 import MalusScene from './MalusScene';
@@ -176,6 +177,12 @@ export default function App() {
     }
     navigate({ area: 'formulas', ...(preset.formulaId ? { formula: preset.formulaId } : {}), ...(preset.knowledgeId ? { knowledge: preset.knowledgeId } : {}) });
   }, [navigate, surface]);
+  const openFormulaPalette = useCallback((preset?: Omit<FormulaPresetRequest, 'id'>) => {
+    if (preset) {
+      setFormulaPreset({ ...preset, id: crypto.randomUUID() });
+    }
+    setPaletteOpen(true);
+  }, []);
   const copyScene = (next: Experiment) => {
     try {setSceneCopy({id:crypto.randomUUID(),experiment:parseExperiment(next)});openBuilder();}
     catch (error) {setToast(error instanceof Error ? error.message : '装置参数无效。');}
@@ -202,7 +209,7 @@ export default function App() {
     const timer = setTimeout(() => setToast(null), 5000); return () => clearTimeout(timer);
   }, [toast]);
 
-  return <ModelSettingsContext.Provider value={openModelSettings}><div className={`app-shell ${surface === 'courses' ? 'is-scenes-area' : 'is-optical-area'}${route.area === 'research' ? ' is-inquiry-area' : ''}`}>
+  return <ModelSettingsContext.Provider value={openModelSettings}><SceneFormulaContext.Provider value={openFormulaPalette}><div className={`app-shell ${surface === 'courses' ? 'is-scenes-area' : 'is-optical-area'}${route.area === 'research' ? ' is-inquiry-area' : ''}`}>
     <header className="topbar">
       <a className="brand" href="#" onClick={event=>{event.preventDefault();openDirectory();}} aria-label="光学智研首页"><div className="brand-mark"><Focus size={19}/></div><strong>光学智研</strong></a>
       <nav className="mode-switch" aria-label="工作区域">
@@ -372,5 +379,5 @@ export default function App() {
       });
     }}
   />
-  <ModelSettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} /></ModelSettingsContext.Provider>;
+  <ModelSettingsDialog open={settingsOpen} onClose={() => setSettingsOpen(false)} /></SceneFormulaContext.Provider></ModelSettingsContext.Provider>;
 }
