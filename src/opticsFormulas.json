@@ -408,7 +408,7 @@
     "id": "microscope-angular",
     "title": "显微镜目视角放大率",
     "categoryId": "instruments",
-    "latex": "M=m_o\\frac D{f_e}\\quad(\\text{final image at infinity})",
+    "latex": "M=m_o\\frac{D}{f_e}",
     "question": "为什么显微镜需要物镜和目镜共同放大？",
     "meaning": "物镜先把微小物体形成放大的中间像，目镜再增加该像对眼睛张开的角度；负号表示倒立。这里仅计算最终像在无穷远的放松眼配置。",
     "conditions": "物镜中间实像位于目镜前焦平面，眼在目镜附近；D 为明视参考距离。不同最终像距离须用实际光路重新计算。",

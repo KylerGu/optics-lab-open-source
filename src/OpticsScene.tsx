@@ -28,7 +28,7 @@ import AssistantPanel from './AssistantPanel';
 import SceneDiagram, { SceneCurve, initialSceneView, type SceneView } from './SceneDiagram';
 import SceneImagePreview from './SceneImagePreview';
 import type {AberrationQuantity} from './aberrationQuantities';
-import SceneFormulaSheet, { getSceneFormulas } from './SceneFormulaSheet';
+import SceneFormulaSheet, { getSceneFormulaTopicIds } from './SceneFormulaSheet';
 import { quantityToFormulaId } from './sceneLiveFormula';
 import SceneQuantityLabel from './SceneQuantityLabel';
 import OpticalSystemResults from './OpticalSystemResults';
@@ -139,7 +139,7 @@ export default function OpticsScene({sceneId,assistantOpen,onCloseAssistant,onDi
     :['interface','prism'].includes(definition.model)?{selected:refractionQuantities,toggle:(key:string)=>toggleRefractionQuantity(key as RefractionQuantity)}
     :definition.model==='aberration'?{selected:new Set(selectedQuantity?[selectedQuantity]:[]),toggle:(key:string)=>{setSelectedQuantity(previous=>previous===key?null:key as AberrationQuantity);if(key==='rmsRadius')setResultsOpen(true);}}:null;
   const syncFormulaFocus=(quantityKey:string)=>{
-    const ids=getSceneFormulas(state).map(f=>f.id);
+    const ids=getSceneFormulaTopicIds(state);
     const matched=quantityToFormulaId(sceneId,quantityKey,ids);
     if(matched)setActiveFormulaId(matched);
     setFocusedFormulaQty(quantityKey);

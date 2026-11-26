@@ -620,10 +620,13 @@ export function quantityToFormulaId(
     case 'reflection-refraction-1':
       if (['reflectedAngle', 'r'].includes(quantityKey)) return pick('reflection-law');
       if (['criticalAngle', 'c'].includes(quantityKey)) return pick('critical-angle', 'snell-law');
-      if (['R', 'T'].includes(quantityKey)) return pick('fresnel-power');
+      if (quantityKey === 'T') return pick('fresnel-transmittance', 'fresnel-power');
+      if (quantityKey === 'R') return pick('fresnel-power');
       if (['transmittedAngle', 't', 'n1', 'n2', 'angle', 'i'].includes(quantityKey)) return pick('snell-law', 'reflection-law');
       return pick(availableIds[0]);
     case 'reflection-refraction-2':
+      if (['minimumDeviation'].includes(quantityKey)) return pick('prism-min-deviation', 'prism-deviation');
+      if (['deviation', 'exitAngle', 'r1', 'r2', 'apex', 'angle', 'i', 'e'].includes(quantityKey)) return pick('prism-deviation', 'snell-law');
       return pick('prism-deviation', 'snell-law');
     case 'paraxial-0':
       if (['m', 'h', 'imageHeight'].includes(quantityKey)) return pick('magnification', 'thin-lens');
@@ -634,10 +637,12 @@ export function quantityToFormulaId(
       return pick('thin-lens', 'mirror-focal');
     case 'paraxial-2':
       if (['equivalentFocal', 'F', 'f1', 'f2', 'd'].includes(quantityKey)) return pick('system-focal', 'matrix-imaging');
-      if (['matrixB', 'matrixD', 'v', 'm', 'u', 'v1'].includes(quantityKey)) return pick('matrix-imaging', 'system-focal');
+      if (quantityKey === 'm') return pick('matrix-magnification', 'matrix-imaging');
+      if (['matrixB', 'matrixD', 'v', 'u', 'v1'].includes(quantityKey)) return pick('matrix-imaging', 'system-focal');
       return pick(availableIds[0]);
     case 'aberrations-0':
-      if (['pupilDiameter', 'pupilPosition', 'entrancePosition', 'entranceDiameter', 'exitPosition', 'exitDiameter', 'Dp', 'up'].includes(quantityKey)) return pick('pupil-imaging', 'aperture-effective');
+      if (['pupilPosition', 'entrancePosition', 'exitPosition', 'vp'].includes(quantityKey)) return pick('pupil-position', 'pupil-imaging', 'aperture-effective');
+      if (['pupilDiameter', 'entranceDiameter', 'exitDiameter', 'Dp', 'up'].includes(quantityKey)) return pick('pupil-imaging', 'aperture-effective');
       if (['acceptedLight', 'acceptedWidth', 'throughput', 'apertureStop', 'Dl', 'z', 'u', 'stopD', 'Ds'].includes(quantityKey)) return pick('aperture-effective', 'pupil-imaging');
       return pick(availableIds[0]);
     case 'aberrations-1':
@@ -656,14 +661,19 @@ export function quantityToFormulaId(
       if (['resolution', 'starSeparation'].includes(quantityKey)) return pick('telescope-resolution');
       if (['pupilPosition'].includes(quantityKey)) return pick('telescope-pupil-position', 'telescope-pupil-diameter');
       if (['pupilDiameter', 'acceptedLight', 'visibleField'].includes(quantityKey)) return pick('telescope-pupil-diameter', 'telescope-pupil-position');
-      if (['angularM', 'centralAngle', 'afocalLength', 'angularSpread', 'skyAngle'].includes(quantityKey)) return pick('telescope-angular');
+      if (['afocalLength', 'd0'].includes(quantityKey)) return pick('telescope-afocal-length', 'telescope-angular');
+      if (['angularM', 'centralAngle', 'angularSpread', 'skyAngle'].includes(quantityKey)) return pick('telescope-angular');
       return pick(availableIds[0]);
     case 'instruments-2':
       if (['fieldWidth', 'fieldHeight'].includes(quantityKey)) return pick('camera-field');
-      if (['focusDistance', 'nearDepth', 'farDepth', 'depth'].includes(quantityKey)) return pick('camera-depth');
+      if (['farDepth', 'uf'].includes(quantityKey)) return pick('camera-depth-far', 'camera-depth');
+      if (['focusDistance', 'nearDepth', 'depth', 'un'].includes(quantityKey)) return pick('camera-depth');
       if (['airyDiameter', 'diffractionCutoff'].includes(quantityKey)) return pick('camera-diffraction', 'camera-sampling');
-      if (['nyquist'].includes(quantityKey)) return pick('camera-sampling', 'camera-diffraction');
-      if (['blurDiameter', 'v', 'sensor', 'fNumber', 'm'].includes(quantityKey)) return pick('camera-defocus');
+      if (['pixelPitch', 'e'].includes(quantityKey)) return pick('camera-pixel-pitch', 'camera-sampling');
+      if (['nyquist', 'nu'].includes(quantityKey)) return pick('camera-sampling', 'camera-diffraction');
+      if (['fNumber', 'N'].includes(quantityKey)) return pick('camera-fnumber', 'camera-defocus');
+      if (['v'].includes(quantityKey)) return pick('thin-lens', 'camera-defocus');
+      if (['blurDiameter', 'sensor', 'm'].includes(quantityKey)) return pick('camera-defocus');
       return pick(availableIds[0]);
     case 'wave-fields-1':
       if (['amplitude', 'A'].includes(quantityKey)) return pick('wave-resultant-amplitude');
@@ -684,14 +694,17 @@ export function quantityToFormulaId(
       if (['fringes', 'N', 'displacement'].includes(quantityKey)) return pick('michelson-displacement');
       return pick('michelson-path', 'michelson-intensity');
     case 'diffraction-0':
+      if (['firstMinimum', 'y1'].includes(quantityKey)) return pick('single-slit-minimum', 'single-slit-width');
       if (['width', 'w'].includes(quantityKey)) return pick('single-slit-width');
       if (['angle', 'theta'].includes(quantityKey)) return pick('single-slit-angle');
       return pick('single-slit-intensity', 'single-slit-width');
     case 'diffraction-1':
+      if (['firstDark', 'r1'].includes(quantityKey)) return pick('circular-first-dark', 'circular-diameter');
       if (['diameter', 'dA', 'airy'].includes(quantityKey)) return pick('circular-diameter');
       if (['angle', 'theta'].includes(quantityKey)) return pick('circular-angle');
       return pick('circular-intensity', 'circular-diameter');
     case 'spatial-spectrum-0':
+      if (['spatialFrequency', 'nu0'].includes(quantityKey)) return pick('fourier-frequency', 'fourier-position');
       if (['width', 'wF'].includes(quantityKey)) return pick('fourier-width');
       if (['intensity', 'J'].includes(quantityKey)) return pick('fourier-intensity');
       return pick('fourier-position', 'fourier-width');
@@ -704,7 +717,8 @@ export function quantityToFormulaId(
     case 'polarization-1':
       return pick('waveplate-s3');
     case 'polarization-2':
-      if (['separation', 'd', 'walkoff'].includes(quantityKey)) return pick('crystal-separation', 'brewster-angle');
+      if (['walkoff', 'walkoffDeg', 'rho'].includes(quantityKey)) return pick('crystal-walkoff', 'crystal-separation', 'brewster-angle');
+      if (['separation', 'd'].includes(quantityKey)) return pick('crystal-separation', 'brewster-angle');
       return pick('brewster-angle', 'crystal-separation');
     case 'fiber-modes-0':
       if (['V', 'modes', 'vNumber'].includes(quantityKey)) return pick('fiber-v');
@@ -743,11 +757,11 @@ export function formulaFieldToSceneQuantity(model: string, fieldKey: string): st
     return map[fieldKey] ?? null;
   }
   if (model === 'prism') {
-    const map: Record<string, string> = { A: 'apex', delta: 'deviation', n: 'n', n0: 'outside' };
+    const map: Record<string, string> = { A: 'apex', i: 'angle', e: 'exitAngle', deviation: 'deviation', delta: 'minimumDeviation', n: 'n', n0: 'outside' };
     return map[fieldKey] ?? null;
   }
   if (model === 'aperture') {
-    const map: Record<string, string> = { f: 'f', u: 'u', z: 'z', Ds: 'stopD', Dp: 'pupilDiameter', Dl: 'lensD' };
+    const map: Record<string, string> = { f: 'f', u: 'u', z: 'z', Ds: 'stopD', Dp: 'pupilDiameter', vp: 'pupilPosition', Dl: 'lensD' };
     return map[fieldKey] ?? null;
   }
   if (model === 'aberration') {
