@@ -127,18 +127,13 @@ export function MicroscopeEyeResults({result,onInspectFormula}:{result:SceneResu
     <MicroscopeDetails id="eye-ray-calculations" title="详细计算结果"><dl>{['m','equivalentFocal','matrixB','matrixD'].map(row)}</dl>
       {metric('equivalentFocal')?.note&&<p>{metric('equivalentFocal')!.note}</p>}
     </MicroscopeDetails>
-    <MicroscopeDetails id={"eye-ray-explanation"} title="详细说明">
-      <p>{magnification===null?'':magnification<0?'倒像。':'正像。'}{metric('v')?.value===null?'出射光平行。':metric('v')!.value!<0?'最终像为虚像。':'最终像为实像。'}</p>
-      {angular!==null&&<p>倍率按明视距离 {numberText(result.input.parameters.near)} mm 计算；视野为估算值。</p>}
-      {result.warnings.length>0&&<p className="os-warning">{result.warnings.map(w=>w.includes('中间实像')?'未形成常规中间实像。':w.includes('可作投影')?'当前适合投影，倍率表示像与物的尺寸比。':w.includes('超出图中范围')?'最终像在画面外，像距读数仍有效。':w.includes('近轴近似')?'光线倾角较大，计算仅供近似参考。':w).join('')}</p>}
-    </MicroscopeDetails>
+    {result.warnings.length>0&&<p className="os-warning">{result.warnings.map(w=>w.includes('中间实像')?'未形成常规中间实像。':w.includes('可作投影')?'当前适合投影，倍率表示像与物的尺寸比。':w.includes('超出图中范围')?'最终像在画面外，像距读数仍有效。':w.includes('近轴近似')?'光线倾角较大，计算仅供近似参考。':w).join('')}</p>}
   </section>;
 }
 
 export function MicroscopeCameraResults({result,onInspectFormula}:{result:SceneResult;onInspectFormula?:(key:string)=>void}) {
   const p=result.input.parameters,metric=(key:string)=>result.metrics.find(m=>m.key===key);
   const magnification=metric('cameraM')?.value??null;
-  const focused=Math.abs(p.u-p.f1)<=1e-9*Math.max(1,p.f1);
   const symbols:Record<string,string>={objectiveM:'mₒₜ',cameraM:'M',displayM:'Mₛ'};
   const colors:Record<string,string>={objectiveM:'#a67916',cameraM:'#956b45',fieldWidth:'#198e98',displayM:'#62748a'};
   const row=(key:string)=>{
@@ -154,11 +149,7 @@ export function MicroscopeCameraResults({result,onInspectFormula}:{result:SceneR
   };
   return <section className="gs-readouts os-microscope-readouts os-microscope-camera-results" aria-label="实时结果">
     <dl>{['objectiveM','v','focusOffset','cameraM','fieldWidth','fieldHeight','fieldDiagonal','displayM'].map(row)}</dl>
-    <MicroscopeDetails id={"camera-ray-explanation"} title="详细说明">
-      <p>{magnification===null?'':magnification<0?'倒像，':'正像，'}{focused?'已对焦。':'未对焦；倍率与视场为对焦时的值。'}</p>
-      {result.warnings.filter(w=>!w.includes('未对焦')).map(w=><p className="os-warning" key={w}>{w.includes('近轴近似')?'光线倾角较大，结果为近似值。':w}</p>)}
-      <p>显示宽度 {numberText(p.displayWidth)} mm；放大不增加细节。</p>
-    </MicroscopeDetails>
+    {result.warnings.filter(w=>!w.includes('未对焦')).map(w=><p className="os-warning" key={w}>{w.includes('近轴近似')?'光线倾角较大，结果为近似值。':w}</p>)}
   </section>;
 }
 
@@ -166,7 +157,6 @@ export function MicroscopeFieldResults({result,onInspectFormula}:{result:SceneRe
   const p=result.input.parameters,camera=p.mode===1;
   const metric=(key:string)=>result.metrics.find(m=>m.key===key)?.value??null;
   const angular=metric('angularM'),magnification=camera?metric('cameraM'):angular??metric('m');
-  const focused=Math.abs(p.u-p.f1)<=1e-9*Math.max(1,p.f1);
   return <section className="gs-readouts os-microscope-readouts os-microscope-field-results" aria-label="实时结果">
     <dl><div style={{'--quantity-color':camera?'#956b45':'#8a5eac'} as CSSProperties}>
       <dt>{camera?'相机光学放大倍数':angular!==null?'目视放大倍数':'投影尺寸放大率'}<span className="gs-quantity-symbol">{camera?'|M|':angular!==null?'M':'|m|'}</span></dt>
@@ -178,9 +168,6 @@ export function MicroscopeFieldResults({result,onInspectFormula}:{result:SceneRe
         {onInspectFormula&&<button type="button" className="sf-why-btn" title={`查看${item.label}的计算公式与实时代入`} aria-label={`查看${item.label}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}
       </div>;
     })}</dl>
-    <MicroscopeDetails id={`field-explanation-${camera?'camera':'eye'}`} title="详细说明">
-      <p>{magnification===null?'':magnification<0?'倒像。':'正像。'}{camera?(focused?'已对焦。':'未对焦；视场为对焦时的范围。'):metric('fieldDiameter')===null?'当前配置无法目视。':'视野为估算范围。'}</p>
-      {result.warnings.filter(w=>!w.includes('未对焦')).map(w=><p className="os-warning" key={w}>{w.includes('近轴近似')?'光线倾角较大，结果为近似值。':w.includes('中间实像')?'未形成常规中间实像。':w.includes('可作投影')?'当前适合投影。':w}</p>)}
-    </MicroscopeDetails>
+    {result.warnings.filter(w=>!w.includes('未对焦')).map(w=><p className="os-warning" key={w}>{w.includes('近轴近似')?'光线倾角较大，结果为近似值。':w.includes('中间实像')?'未形成常规中间实像。':w.includes('可作投影')?'当前适合投影。':w}</p>)}
   </section>;
 }

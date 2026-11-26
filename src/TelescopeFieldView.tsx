@@ -2,7 +2,6 @@ import {createContext,useContext,useState,type CSSProperties,type ReactNode} fro
 import {Sigma} from 'lucide-react';
 import type {SceneResult,SceneState} from './sceneRuntime';
 import TelescopeSampleField from './TelescopeSampleField';
-import MicroscopeDetails from './MicroscopeDetails';
 import SceneValue from './SceneValue';
 import {telescopeComparison,telescopeVisibleAnnotation} from './telescopeFieldPresentation';
 
@@ -38,11 +37,6 @@ export function TelescopeFieldResults({state,result,onInspectFormula}:{state:Sce
       <div style={style('#357fc6')}><dt>物镜角分辨率<span className="gs-quantity-symbol">θᵣ</span></dt><dd data-testid="telescope-field-resolution"><SceneValue value={metric('resolution')?.value??null} unit="角秒"/></dd>{onInspectFormula&&<button type="button" className="sf-why-btn" title="查看物镜角分辨率的计算公式与实时代入" aria-label="查看物镜角分辨率的计算公式" onClick={()=>onInspectFormula('resolution')}><Sigma size={12}/></button>}</div>
       <div style={style('#62748a')}><dt>望远镜成像方向</dt><dd data-testid="telescope-field-orientation">{M===null?'—':M<0?'倒像':'正像'}</dd></div>
     </dl>
-    <MicroscopeDetails id="telescope-field-explanation" title="详细说明">
-      <p>目视图的观察角宽 β = 6° ÷ |M|，放大倍数越大，看到的范围越小。切换“原始样品”可对照 F 的大小和方向。</p>
-      <p>开普勒倒像，伽利略正像。F 的模糊程度随物镜口径、波长同步变化，采用简化示意；原始样品保持清晰。</p>
-      <p>βᵥ 是镜片和眼瞳允许通光的水平角宽（限 ±3°）；β 只是画面覆盖范围。</p>
-      {result.warnings.map(w=><p className="os-warning" key={w}>{w}</p>)}
-    </MicroscopeDetails>
+    {result.warnings.map(w=><p className="os-warning" key={w}>{w}</p>)}
   </section>;
 }

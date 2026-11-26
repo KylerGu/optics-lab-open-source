@@ -6,7 +6,6 @@ import type {SceneResult,SceneState} from './sceneRuntime';
 import {cameraOptics} from './cameraModel';
 import SceneQuantityLabel from './SceneQuantityLabel';
 import SceneValue,{displayNumber as numberText} from './SceneValue';
-import MicroscopeDetails from './MicroscopeDetails';
 import {quantityColor} from './scenePresentation';
 
 type Controls={study:number;selected:ReadonlySet<string>;toggle:(key:string)=>void;apparatus:boolean;setApparatus:(value:boolean)=>void;fieldMode:'sample'|'sensor';setFieldMode:(value:'sample'|'sensor')=>void};
@@ -41,7 +40,7 @@ export function CameraRayResults({result,onInspectFormula}:{result:SceneResult;o
   return <section className="gs-readouts os-microscope-readouts os-camera-ray-results" aria-label="实时结果">
     <div className={`os-camera-focus-state ${focused?'is-focused':''}`} data-testid="camera-focus-status"><i/>{focused?'已几何对焦':real?'未几何对焦':'无有限实像'}<small>{focused?'最佳像面与感光面重合':real?'移动感光面，使光线交于同一点':'物体需移到镜头焦点之外'}</small></div>
     <dl>{row('v','最佳成像距离 v',real?o.v:null,'mm')}{row('sensor','感光面距离 s',p.sensor,'mm')}{row('blurDiameter','几何光斑直径 c',o.blur,'mm')}{row('fNumber','光圈数 N',o.fNumber)}{row('m','对焦面横向放大率 m',real?o.m:null,'倍')}</dl>
-    <MicroscopeDetails id="camera-ray-explanation" title="简要说明"><p>感光面与最佳像面重合时对焦；偏离时形成光斑。放大率为负表示倒像。</p><p>绿色虚线标出最佳像面，感光面后的细虚线仅为光线延长示意。采用理想薄透镜模型。</p>{result.warnings.map(warning=><p className="os-warning" key={warning}>{warning}</p>)}</MicroscopeDetails>
+    {result.warnings.map(warning=><p className="os-warning" key={warning}>{warning}</p>)}
   </section>;
 }
 

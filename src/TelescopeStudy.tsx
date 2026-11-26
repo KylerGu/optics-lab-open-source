@@ -77,14 +77,6 @@ export function TelescopeResults({state,result,onInspectFormula}:{state:SceneSta
     {p.study===0&&<p>{o.afocal?'出射光互相平行。':'出射光方向不同；可点击“恢复平行出射”。'}</p>}
     {p.study===2&&<p>{p.starSeparation>=o.resolution?'达到瑞利分辨判据':'未达到瑞利分辨判据'}</p>}
     {p.study===3&&<p>{o.pupilPosition===null?'物镜经目镜的像在无穷远':o.pupilPosition<0?'镜内虚出瞳':o.pupilPosition===0?'出瞳位于目镜平面':'目镜之后的实出瞳'}{o.eyepieceLimits?' · 目镜口径限制光束':''}</p>}
-    <details key={p.study} className="os-microscope-details"><summary>计算条件</summary>{p.study===2?<p>角秒是角度单位，1° = 3600 角秒。采用理想物镜圆孔径、两个等强非相干点源的瑞利判据；未包含目镜截光、大气扰动和像差。亮度作平方根映射显示弱光环。</p>:p.study===0?<>
-      <p>θ 是入射光与光轴的夹角，θ′ 是主光线离开目镜后与光轴的夹角；向上为正，向下为负。</p>
-      <p>对焦后，出射光互相平行，θ′ = Mθ。开普勒的 M 为负，表示方向反转；伽利略的 M 为正。</p>
-      <dl className="os-microscope-fields">{['afocalLength','angularSpread'].map(key=>{const m=metric(key)!;return <div key={key}><dt>{key==='afocalLength'?'对焦所需镜间距':'出射方向差'}</dt><dd><SceneValue value={m.value} unit={m.unit}/></dd></div>;})}</dl>
-      <p>出射方向差是最上与最下方两条光线出射角的差；0 表示光线平行。mrad 是毫弧度，是角度单位。</p>
-      <p>按理想薄透镜计算小角度光线，未计入透镜像差。未对焦时，θ′ 仅表示主光线方向。</p>
-    </>:<><p>出瞳是光学系统从目镜后看到的孔径像。目镜通光口径较小时，以目镜作为限制孔径。</p><p>视场和入眼比例按理想薄透镜、圆形口径和眼瞳的重叠估计；只计算 ±3° 的近轴范围。入眼比例表示几何截光，未模拟视网膜亮度。</p></>}
-    <a href={p.study===2?'https://labs.phys.utk.edu/mbreinig/phys136core/modules/m9/resolving_power.html':'https://www.edmundoptics.com/knowledge-center/application-notes/optics/telescope-optics-for-hobbyists/'} target="_blank" rel="noreferrer">计算参考 ↗</a></details>
   </div>;
 }
 
