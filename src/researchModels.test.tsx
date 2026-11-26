@@ -10,7 +10,7 @@ import ResearchRecordResults from './ResearchRecordResults';
 import { microscopePerformance } from './microscopePerformance';
 import { immediateScene } from './sceneImmediate';
 
-const python=process.env.OPTICS_PYTHON??'D:/Python313/python.exe';
+const python=process.env.OPTICS_PYTHON??'python';
 const raw=JSON.parse(execFileSync(python,['-c','import json; from backend.tests.test_research_models import agent_reply; print(json.dumps(agent_reply()))'],{encoding:'utf8'}));
 const reply=validateResearchReply(raw,raw.requestId,null,[],null);
 
