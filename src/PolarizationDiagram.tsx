@@ -27,13 +27,13 @@ export default function PolarizationDiagram({p,annotations,onStart,onChange,onFi
       <rect x={28} y={cy-r-28} width={w-56} height={r+28} rx={3} fill="#f5f8fc"/><rect x={28} y={cy} width={w-56} height={r+34} rx={3} fill="#eaf0fa"/>
       <line x1={28} x2={w-28} y1={cy} y2={cy} stroke="#9eb6ce"/><line x1={cx} x2={cx} y1={cy-r-28} y2={cy+r+34} stroke="#a9bcd0" strokeDasharray="5 5"/>
       <text x={cx+8} y={cy-r-11}>法线</text>
-      {tag('n1',label(43,cy-r-7,`n₁ = ${numberText(p.n1)}`,'start'))}{tag('n2',label(43,cy+r+16,`n₂ = ${numberText(p.n2)}`,'start'))}
-      {annotations.includes('brewsterDeg')&&b.brewsterDeg!==null&&<g>{tag('brewsterDeg',<><line x1={cx} y1={cy} x2={cx-r*Math.sin(b.brewsterDeg*RAD)} y2={cy-r*Math.cos(b.brewsterDeg*RAD)} stroke="currentColor" strokeDasharray="4 5"/><path d={arcPath(cx,cy,r*.25,-Math.PI/2-b.brewsterDeg*RAD,-Math.PI/2)} fill="none" stroke="currentColor"/>{label(cx-12,cy-r*.12,`θB = ${fmt(b.brewsterDeg)}°`,'end')}</>)}</g>}
+      {tag('n1',label(43,cy-r-7,'n₁','start'))}{tag('n2',label(43,cy+r+16,'n₂','start'))}
+      {annotations.includes('brewsterDeg')&&b.brewsterDeg!==null&&<g>{tag('brewsterDeg',<><line x1={cx} y1={cy} x2={cx-r*Math.sin(b.brewsterDeg*RAD)} y2={cy-r*Math.cos(b.brewsterDeg*RAD)} stroke="currentColor" strokeDasharray="4 5"/><path d={arcPath(cx,cy,r*.25,-Math.PI/2-b.brewsterDeg*RAD,-Math.PI/2)} fill="none" stroke="currentColor"/>{label(cx-12,cy-r*.12,'θB','end')}</>)}</g>}
       <line data-testid="pr-incident-ray" x1={incident.x} y1={incident.y} x2={cx} y2={cy} stroke={C.angleDeg} strokeWidth={2.8}/>
       {b.reflectancePct>1e-8&&<><line data-testid="pr-reflected-ray" x1={cx} y1={cy} x2={reflected.x} y2={reflected.y} stroke={C.reflectancePct} strokeWidth={2.4} opacity={.35+.65*Math.sqrt(b.reflectancePct/100)}/><text x={Math.min(w-70,reflected.x+9)} y={Math.max(cy-r+28,reflected.y-12)} textAnchor="middle">反射光</text></>}
       {b.transmissionPct>1e-8&&b.transmissionDeg!==null&&<><line data-testid="pr-transmitted-ray" x1={cx} y1={cy} x2={cx+r*Math.sin(t)} y2={cy+r*Math.cos(t)} stroke={C.transmissionDeg} strokeWidth={2.8}/><text x={Math.min(w-66,cx+r*Math.sin(t)+12)} y={cy+r*Math.cos(t)+22}>折射光</text></>}
-      {tag('angleDeg',<><path d={arcPath(cx,cy,r*.42,-Math.PI/2-p.angleDeg*RAD,-Math.PI/2)} stroke="currentColor" fill="none"/>{label(cx-r*.63*Math.sin(p.angleDeg*RAD/2)-8,cy-r*.63*Math.cos(p.angleDeg*RAD/2),`θ = ${fmt(p.angleDeg)}°`)}</>)}
-      {b.transmissionPct>1e-8&&b.transmissionDeg!==null&&tag('transmissionDeg',<><path d={arcPath(cx,cy,r*.35,Math.PI/2-t,Math.PI/2)} stroke="currentColor" fill="none"/>{label(cx+r*.55*Math.sin(t/2)+22,cy+r*.55*Math.cos(t/2),`θₜ = ${fmt(b.transmissionDeg)}°`)}</>)}
+      {tag('angleDeg',<><path d={arcPath(cx,cy,r*.42,-Math.PI/2-p.angleDeg*RAD,-Math.PI/2)} stroke="currentColor" fill="none"/>{label(cx-r*.63*Math.sin(p.angleDeg*RAD/2)-8,cy-r*.63*Math.cos(p.angleDeg*RAD/2),'θ')}</>)}
+      {b.transmissionPct>1e-8&&b.transmissionDeg!==null&&tag('transmissionDeg',<><path d={arcPath(cx,cy,r*.35,Math.PI/2-t,Math.PI/2)} stroke="currentColor" fill="none"/>{label(cx+r*.55*Math.sin(t/2)+22,cy+r*.55*Math.cos(t/2),'θₜ')}</>)}
       {handle(incident.x,incident.y,'图中入射角','angleDeg')}
     </>:<>
       <rect data-testid="pr-crystal" x={q.left} y={q.cy-q.halfHeight} width={q.right-q.left} height={q.halfHeight*2} rx={4} fill="#eff1f9" stroke="#b6bdd5"/>
@@ -42,15 +42,15 @@ export default function PolarizationDiagram({p,annotations,onStart,onChange,onFi
       <line data-testid="pr-o-ray" x1={q.left} x2={q.endX} y1={q.cy} y2={q.cy} stroke={C.ordinaryIndex} strokeWidth={2.7}/>
       <path data-testid="pr-e-ray" d={`M${q.left} ${q.cy}L${q.right} ${q.exitY}H${q.endX}`} stroke={C.extraordinaryIndex} strokeWidth={2.7} strokeDasharray={c.tangent===0?'6 5':undefined} fill="none"/>
       <text x={q.startX} y={q.cy-15}>入射光</text>
-      {tag('ordinaryIndex',label(q.right-14,q.cy-12,`o 光 · nₒ = ${numberText(p.ordinaryIndex)}`,'end'))}
-      {tag('extraordinaryIndex',label(q.right-14,q.exitY+(c.tangent>0?-12:23),`e 光 · nₑ = ${numberText(p.extraordinaryIndex)}`,'end'))}
+      {tag('ordinaryIndex',label(q.right-14,q.cy-12,'nₒ','end'))}
+      {tag('extraordinaryIndex',label(q.right-14,q.exitY+(c.tangent>0?-12:23),'nₑ','end'))}
       <line x1={q.axisX-q.axisRadius*.4} x2={q.axisX+q.axisRadius+14} y1={q.axisY} y2={q.axisY} stroke="#c3ceda" strokeDasharray="3 4"/>
       <line x1={q.axisX-q.axisRadius*Math.cos(p.axisAngleDeg*RAD)} x2={axis.x} y1={q.axisY+q.axisRadius*Math.sin(p.axisAngleDeg*RAD)} y2={axis.y} stroke={C.axisAngleDeg} strokeWidth={2}/>
-      {tag('axisAngleDeg',<><path d={arcPath(q.axisX,q.axisY,q.axisRadius*.65,-p.axisAngleDeg*RAD,0)} stroke="currentColor" fill="none"/>{label(q.axisX,q.axisY-q.axisRadius-17,`γ = ${fmt(p.axisAngleDeg)}°`)}</>)}
+      {tag('axisAngleDeg',<><path d={arcPath(q.axisX,q.axisY,q.axisRadius*.65,-p.axisAngleDeg*RAD,0)} stroke="currentColor" fill="none"/>{label(q.axisX,q.axisY-q.axisRadius-17,'γ')}</>)}
       {handle(axis.x,axis.y,'图中光轴角','axisAngleDeg')}
-      {tag('thicknessMm',<><path d={`M${q.left} ${q.cy+q.halfHeight+12}v10m0 -5H${q.right}m0 -5v10`} stroke="currentColor" fill="none"/>{label(w/2,q.cy+q.halfHeight+42,`L = ${fmt(p.thicknessMm)} mm`)}</>)}
-      {tag('separationMm',<><path data-testid="pr-separation-dimension" d={`M${q.endX+5} ${q.cy}h10m-5 0V${q.exitY}m-5 0h10`} stroke="currentColor" fill="none"/>{label(q.endX+14,(q.cy+q.exitY)/2-7,`d = ${fmt(c.separationMm)} mm`,'end')}</>)}
-      {tag('walkoffDeg',<><path d={arcPath(q.left,q.cy,Math.min(65,(q.right-q.left)*.3),Math.min(0,-c.walkoffDeg*RAD),Math.max(0,-c.walkoffDeg*RAD))} stroke="currentColor" fill="none"/>{label(q.left+12,q.cy+(c.tangent>0?35:-30),`ρ = ${fmt(c.walkoffDeg)}°`,'start')}</>)}
+      {tag('thicknessMm',<><path d={`M${q.left} ${q.cy+q.halfHeight+12}v10m0 -5H${q.right}m0 -5v10`} stroke="currentColor" fill="none"/>{label(w/2,q.cy+q.halfHeight+42,'L')}</>)}
+      {tag('separationMm',<><path data-testid="pr-separation-dimension" d={`M${q.endX+5} ${q.cy}h10m-5 0V${q.exitY}m-5 0h10`} stroke="currentColor" fill="none"/>{label(q.endX+14,(q.cy+q.exitY)/2-7,'d','end')}</>)}
+      {tag('walkoffDeg',<><path d={arcPath(q.left,q.cy,Math.min(65,(q.right-q.left)*.3),Math.min(0,-c.walkoffDeg*RAD),Math.max(0,-c.walkoffDeg*RAD))} stroke="currentColor" fill="none"/>{label(q.left+12,q.cy+(c.tangent>0?35:-30),'ρ','start')}</>)}
     </>}
   </svg></div></div>;
 }
