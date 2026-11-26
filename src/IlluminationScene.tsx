@@ -1,7 +1,6 @@
 import SceneAssistantToggle from './SceneAssistantToggle';
 import { useCallback, useEffect, useId, useMemo, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { Sigma, ChevronLeft, Maximize, PanelLeftClose, PanelLeftOpen, Redo2, RotateCcw, ScanLine, Settings2, Undo2, X } from 'lucide-react';
-import { renderToString } from 'katex';
 import AssistantPanel from './AssistantPanel';
 import SceneFormulaSheet from './SceneFormulaSheet';
 import { useScenePanelWidth } from './useScenePanelWidth';
@@ -18,7 +17,6 @@ type Annotation = Field | 'illuminance';
 const ANNOTATIONS: Annotation[] = ['intensityCd', 'sourceXM', 'heightM', 'tiltDeg', 'halfAngleDeg', 'observationXM', 'observationYM', 'illuminance'];
 const DEFAULT_ANNOTATIONS: Annotation[] = [];
 const ANNOTATION_KEY = 'optics-illumination-annotations:v2';
-const equation = renderToString('E=\\frac{I(\\alpha)\\cos\\gamma}{r^2}', { displayMode: true, throwOnError: false });
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 const numberText = (value: number | null) => value === null ? '—' : fullNumberText(Number(value.toPrecision(4)));
 function readAnnotations(): Annotation[] {
@@ -52,7 +50,7 @@ function SectionCurve({ p, b }: { p: IlluminationParameters; b: ReturnType<typeo
   const w = 310, h = 245, left = 51, right = 15, top = 25, bottom = 39;
   const peak = Math.max(1, ...b.curve.map(row => row.y)), step = 10 ** Math.floor(Math.log10(peak)) / 2, ymax = Math.ceil(peak * 1.05 / step) * step;
   const x = (v: number) => left + (v + 4) / 8 * (w - left - right), y = (v: number) => top + (1 - v / ymax) * (h - top - bottom);
-  return <section className="illumination-curve"><h3>观察线照度</h3><p>y = {numberText(p.observationYM)} m</p><svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`观察线照度曲线，观察点照度${numberText(b.observation.value)}勒克斯`}>
+  return <section className="gs-metrics-card illumination-curve"><h3>观察线照度</h3><p>y = {numberText(p.observationYM)} m</p><svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`观察线照度曲线，观察点照度${numberText(b.observation.value)}勒克斯`}>
     {[0, .25, .5, .75, 1].map(t => <g key={t}><line x1={left} x2={w - right} y1={y(ymax * t)} y2={y(ymax * t)} className="gs-grid"/><text x={left - 7} y={y(ymax * t) + 3} textAnchor="end">{numberText(ymax * t)}</text></g>)}
     {[-4, -2, 0, 2, 4].map(t => <g key={t}><line x1={x(t)} x2={x(t)} y1={top} y2={h - bottom} className="gs-grid"/><text x={x(t)} y={h - bottom + 18} textAnchor="middle">{t}</text></g>)}
     <path d={`M${left} ${top}V${h - bottom}H${w - right}`} fill="none" className="gs-axis"/><polyline points={b.curve.map(row => `${x(row.x)},${y(row.y)}`).join(' ')} fill="none" stroke="#26836a" strokeWidth={2}/>
@@ -125,8 +123,7 @@ export default function IlluminationScene({ onDirectory, assistantOpen, onCloseA
     <div className="gs-heading"><div className="gs-title"><button className="icon-button" aria-label="返回仿真场景库" onClick={onDirectory}><ChevronLeft size={20}/></button><h1>照度分布与光源方向</h1></div><div className="gs-heading-actions"><SceneAssistantToggle/><button className={`outline-button${formulaOpen ? " is-formula-open" : ""}`} aria-expanded={formulaOpen} onClick={() => { finish(); setFormulaOpen(open => !open); }}><Sigma size={15}/>实时公式</button><button className="icon-button" aria-label="全屏查看场景" onClick={() => void (document.fullscreenElement ? document.exitFullscreen() : root.current?.requestFullscreen())?.catch(() => setNotice('浏览器未开启全屏。'))}><Maximize size={18}/></button></div></div>
     <div ref={workspace} className="gs-workspace">
       {panelOpen && <><aside className="gs-sidebar" style={{ width: layout.width }} aria-label="照明参数"><div className="gs-sidebar-title"><h2><Settings2 size={16}/>参数调节</h2><button className="icon-button" aria-label="收起左侧参数" onClick={() => setPanelOpen(false)}><PanelLeftClose size={17}/></button></div><div className="gs-sidebar-scroll">
-        <div className="illumination-equation" dangerouslySetInnerHTML={{ __html: equation }}/>
-        {[{ title: '射灯', keys: ['intensityCd', 'sourceXM', 'heightM', 'tiltDeg', 'halfAngleDeg'] }, { title: '观察点', keys: ['observationXM', 'observationYM'] }].map(group => <section key={group.title}><h3>{group.title}</h3>{ILLUMINATION_FIELDS.filter(f => group.keys.includes(f.key)).map(f => <Parameter key={f.key} field={f} value={p[f.key]} start={start} finish={finish} change={v => change({ [f.key]: v })} marked={marked(f.key)} toggle={() => toggle(f.key)}/>)}{group.title === '射灯' && <p className="point-label-hint">β 处光强减半；正倾角朝右</p>}</section>)}
+        {[{ title: '射灯', keys: ['intensityCd', 'sourceXM', 'heightM', 'tiltDeg', 'halfAngleDeg'] }, { title: '观察点', keys: ['observationXM', 'observationYM'] }].map(group => <section key={group.title}><h3>{group.title}</h3>{ILLUMINATION_FIELDS.filter(f => group.keys.includes(f.key)).map(f => <Parameter key={f.key} field={f} value={p[f.key]} start={start} finish={finish} change={v => change({ [f.key]: v })} marked={marked(f.key)} toggle={() => toggle(f.key)}/>)}</section>)}
       </div><div className="gs-sidebar-footer"><button className="text-button" onClick={reset}><RotateCcw size={14}/>恢复默认</button><span>{saveFailed ? '本机保存不可用' : '已自动保存'}</span></div></aside><div className="gs-panel-resizer" {...layout.separator}/></>}
       <main className="gs-visual"><div className="gs-toolbar"><div className="gs-toolbar-left">{!panelOpen && <button className="icon-button" aria-label="展开左侧参数" onClick={() => setPanelOpen(true)}><PanelLeftOpen size={17}/></button>}<span className="gfocus-view-title">射灯与接收面</span></div><div className="gs-toolbar-right"><button className="icon-button" aria-label="撤销照明参数" disabled={!history.past.length && !preview} onClick={() => { finish(); dispatch({ type: 'undo' }); }}><Undo2 size={16}/></button><button className="icon-button" aria-label="重做照明参数" disabled={!history.future.length} onClick={() => { finish(); dispatch({ type: 'redo' }); }}><Redo2 size={16}/></button>{!resultsOpen && <button className="gs-spot-toggle" onClick={() => setResultsOpen(true)}><ScanLine size={15}/>结果</button>}</div></div>
         <div ref={plot} className="illumination-visuals">
@@ -157,7 +154,34 @@ export default function IlluminationScene({ onDirectory, assistantOpen, onCloseA
           </svg></div>
         </div><div className="gs-visual-footer"><span>拖动灯体、方向点或观察点</span><span>虚线为观察线</span></div>
       </main>
-      {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-sidebar gfocus-results illumination-results" style={{ width: layout.results.width }} aria-label="照明结果"><div className="gs-sidebar-title"><h2><ScanLine size={16}/>结果与曲线</h2><button className="icon-button" aria-label="收起照明结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-sidebar-scroll"><section className="gs-readouts gs-tone-screen"><h3>观察点</h3><div className="gs-primary-reading"><small><Label label="照度" symbol="E" active={marked('illuminance')} onClick={() => toggle('illuminance')}/><button type="button" className="sf-why-btn" title="查看定向光源照度的计算公式与实时代入" aria-label="查看照度的计算公式" onClick={() => { finish(); setFormulaOpen(true); }}><Sigma size={12}/></button></small><strong data-testid="illumination-reading">{numberText(b.observation.value)} <span>lx</span></strong></div></section><SectionCurve p={p} b={b}/><section className="gs-readouts illumination-area"><h3>接收区域</h3><dl><div><dt>平均照度</dt><dd>{numberText(b.average)} <span>lx</span></dd></div><div><dt>采样最大</dt><dd>{numberText(b.maximum)} <span>lx</span></dd></div><div><dt>均匀度</dt><dd>{numberText(b.uniformity)}</dd></div></dl><p className="point-label-hint">均匀度：最暗处 ÷ 平均照度<br/>固定 8 m × 8 m 区域，按网格估算</p></section></div></aside></>}
+      {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-clean-results illumination-results" style={{ width: layout.results.width }} aria-label="照明结果"><div className="gs-sidebar-title"><h2>实时结果</h2><button className="icon-button" aria-label="收起照明结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-clean-results-body">
+        <div className="gs-hero-result-card">
+          <div className="gs-hero-result-head">
+            <Label label="观察点照度" symbol="E" active={marked('illuminance')} onClick={() => toggle('illuminance')}/>
+            <button type="button" className="sf-why-btn" title="查看定向光源照度的计算公式与实时代入" aria-label="查看照度的计算公式" onClick={() => { finish(); setFormulaOpen(true); }}><Sigma size={12}/></button>
+          </div>
+          <strong className="gs-hero-result-value" data-testid="illumination-reading">{numberText(b.observation.value)}<span>lx</span></strong>
+          <div className="gs-hero-sub"><span>x = {numberText(p.observationXM)} m</span><span>y = {numberText(p.observationYM)} m</span></div>
+        </div>
+        <SectionCurve p={p} b={b}/>
+        <section className="gs-metrics-card" aria-label="接收区域">
+          <h3>接收区域</h3>
+          <dl className="gs-metrics-list">
+            <div className="gs-tone-screen">
+              <dt><span>平均照度</span></dt>
+              <dd>{numberText(b.average)}<span>lx</span></dd>
+            </div>
+            <div className="gs-tone-source">
+              <dt><span>采样最大</span></dt>
+              <dd>{numberText(b.maximum)}<span>lx</span></dd>
+            </div>
+            <div className="gs-tone-distance">
+              <dt title="最暗处 ÷ 平均照度"><span>均匀度</span></dt>
+              <dd>{numberText(b.uniformity)}</dd>
+            </div>
+          </dl>
+        </section>
+      </div></aside></>}
     </div><div className="gs-model-strip"><span>简化定向点光源 · 水平接收面</span><span>固定主轴光强</span></div>
     {formulaOpen && <SceneFormulaSheet state={illuminationState(p)} onClose={() => setFormulaOpen(false)}/>}
     {assistantOpen && <aside className="gs-drawer gs-assistant" aria-label="场景AI助手"><button className="gs-assistant-close icon-button" aria-label="关闭场景AI助手" onClick={onCloseAssistant}><X size={18}/></button><AssistantPanel sceneState={illuminationState(p)} editing={gesture.current || preview !== null} onApplyScene={applyAssistant} onRestoreScene={restoreAssistant}/></aside>}
