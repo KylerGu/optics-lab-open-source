@@ -93,7 +93,7 @@ export function CameraStudyDiagram({state,view,onView,onPreview,onStart,onCommit
           <title>沿距离轴移动样品</title>
           <g transform={`translate(${x(p.u)} 235) scale(1.7)`}><CameraFieldSample height={25}/></g>
           <circle data-testid="camera-depth-object-handle" cx={x(p.u)} cy={235} r={7} fill="#10213b" stroke="#e8c594" strokeWidth={2}/>
-          {marks?.has('u')&&<text data-testid="camera-quantity-u" x={x(p.u)} y={390} textAnchor="middle" style={{fill:quantityColor('u','camera')}}>u = {numberText(p.u)} mm</text>}
+          {marks?.has('u')&&<text data-testid="camera-quantity-u" x={x(p.u)} y={390} textAnchor="middle" style={{fill:quantityColor('u','camera')}}>u</text>}
         </g>
         <CameraDepthPreview diameter={o.blur}/>
       </>:<>

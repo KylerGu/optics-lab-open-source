@@ -60,7 +60,7 @@ function DistanceCurve({ p }: { p: PointParameters }) {
       <path d={`M${x(p.distanceM)} ${h - bottom}V${y(illuminance(p))}H${left}`} fill="none" stroke="#8bb7a8" strokeDasharray="4 4"/>
       <circle data-testid="point-curve-current" cx={x(p.distanceM)} cy={y(illuminance(p))} r={4} fill="#fff" stroke="#26836a" strokeWidth={2}/>
       <text x={left} y={14}>E / lx</text><text x={w - right} y={h - 5} textAnchor="end">r / m</text>
-    </svg><p>{log ? '纵轴每格相差 10 倍' : p.intensityCd === 0 ? '光源关闭，照度为 0' : '纵轴为等间距刻度'}</p>
+    </svg>{p.intensityCd === 0 && <p>光源关闭，照度为 0</p>}
   </section>;
 }
 
@@ -134,7 +134,7 @@ export default function PointSourceScene({ onDirectory, assistantOpen, onCloseAs
           {p.intensityCd > 0 && <g opacity={.25 + .6 * brightness}>{[-1, -.5, 0, .5, 1].map((a, i) => <line key={i} x1={sx} y1={cy} x2={rx} y2={cy + a * Math.min(screenHalf, (rx - sx) * .3)} stroke="#d6a253" strokeWidth={a === 0 ? 2 : 1.2}/>)}</g>}
           <circle cx={sx} cy={cy} r={23} fill={p.intensityCd ? '#f7dba3' : '#d8e0e9'} opacity={.35}/><circle cx={sx} cy={cy} r={9} fill={p.intensityCd ? '#e3b764' : '#9fabb8'}/>
           <text x={sx} y={cy + 46} textAnchor="middle">点光源</text>
-          {marked('intensityCd') && <text data-testid="point-annotation-intensityCd" className="point-symbol point-source-symbol" x={sx} y={cy - 40} textAnchor="middle">I = {numberText(p.intensityCd)} cd</text>}
+          {marked('intensityCd') && <text data-testid="point-annotation-intensityCd" className="point-symbol point-source-symbol" x={sx} y={cy - 40} textAnchor="middle">I</text>}
           <g className="point-receiver" role="slider" tabIndex={0} aria-label="图中接收面距离" aria-valuemin={.2} aria-valuemax={10} aria-valuenow={p.distanceM}
             onPointerDown={event => { if (event.button !== 0) return; event.preventDefault(); event.currentTarget.focus(); start(); drag.current = { id: event.pointerId, x: event.clientX, distance: latest.current.distanceM, scale }; svg.current?.setPointerCapture(event.pointerId); }}
             onKeyDown={event => { if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return; event.preventDefault(); start(); change('distanceM', event.key === 'Home' ? .2 : event.key === 'End' ? 10 : Number(clamp(latest.current.distanceM + (event.key === 'ArrowRight' ? 1 : -1) * (event.shiftKey ? .1 : .01), .2, 10).toFixed(2))); finish(); }}>
@@ -143,8 +143,8 @@ export default function PointSourceScene({ onDirectory, assistantOpen, onCloseAs
             <circle cx={rx} cy={cy} r={4} fill="#26836a" stroke="#fff"/>
           </g>
           <text x={rx} y={cy + screenHalf + 23} textAnchor="middle">接收面</text>
-          {marked('illuminance') && <g className="point-annotation" data-testid="point-annotation-illuminance"><path d={`M${rx} ${cy}h22v-${screenHalf + 24}`} fill="none" stroke="#26836a" strokeWidth={1.1}/><text x={clamp(rx + 22, 92, width - 80)} y={cy - screenHalf - 35} textAnchor="middle" className="point-symbol point-result-symbol">E = {numberText(e)} lx</text></g>}
-          {marked('distanceM') && <g className="point-annotation" data-testid="point-annotation-distanceM"><path d={`M${sx} ${cy + screenHalf + 62}H${rx} M${sx} ${cy + screenHalf + 57}v10 M${rx} ${cy + screenHalf + 57}v10`} className="gs-dimension"/><text x={Math.max(sx + 35, (sx + rx) / 2)} y={cy + screenHalf + 86} className="point-symbol" textAnchor="middle">r = {numberText(p.distanceM)} m</text></g>}
+          {marked('illuminance') && <g className="point-annotation" data-testid="point-annotation-illuminance"><path d={`M${rx} ${cy}h22v-${screenHalf + 24}`} fill="none" stroke="#26836a" strokeWidth={1.1}/><text x={clamp(rx + 22, 92, width - 80)} y={cy - screenHalf - 35} textAnchor="middle" className="point-symbol point-result-symbol">E</text></g>}
+          {marked('distanceM') && <g className="point-annotation" data-testid="point-annotation-distanceM"><path d={`M${sx} ${cy + screenHalf + 62}H${rx} M${sx} ${cy + screenHalf + 57}v10 M${rx} ${cy + screenHalf + 57}v10`} className="gs-dimension"/><text x={Math.max(sx + 35, (sx + rx) / 2)} y={cy + screenHalf + 86} className="point-symbol" textAnchor="middle">r</text></g>}
         </svg></div>
       </main>
       {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-clean-results point-results" style={{ width: layout.results.width }} aria-label="实时结果"><div className="gs-sidebar-title"><h2>实时结果</h2><button className="icon-button" aria-label="收起实时结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-clean-results-body">
@@ -154,19 +154,8 @@ export default function PointSourceScene({ onDirectory, assistantOpen, onCloseAs
             <button type="button" className="sf-why-btn" title="查看点光源照度的计算公式与实时代入" aria-label="查看照度的计算公式" onClick={() => { finish(); setFormulaOpen(true); }}><Sigma size={12}/></button>
           </div>
           <strong className="gs-hero-result-value" data-testid="point-illuminance">{numberText(e)}<span>lx</span></strong>
-          <div className="gs-hero-sub"><span>接收面中心 · 垂直接收</span></div>
         </div>
         <DistanceCurve p={p}/>
-        <section className="gs-metrics-card point-comparison" aria-label="距离加倍对比">
-          <h3>距离加倍</h3>
-          <dl className="gs-metrics-list">
-            <div className="gs-tone-screen">
-              <dt><span>{numberText(p.distanceM * 2)} m 处照度</span></dt>
-              <dd>{numberText(e / 4)}<span>lx</span></dd>
-            </div>
-          </dl>
-          <p>光强不变，照度为原来的 ¼</p>
-        </section>
       </div></aside></>}
     </div><div className="gs-model-strip"><span>理想点光源 · 中心垂直接收</span><span>距离平方反比</span></div>
     {formulaOpen && <SceneFormulaSheet state={pointState(p)} onClose={() => setFormulaOpen(false)}/>}

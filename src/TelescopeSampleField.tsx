@@ -39,7 +39,7 @@ export default function TelescopeSampleField({state,reference=false,framed=false
       return <g className="os-telescope-visible-annotation" pointerEvents="none" data-testid="telescope-visible-angle-annotation" data-value={value} data-left={field?.[0]} data-right={field?.[1]}>
         <title>模型内可见角宽 βᵥ = {displayNumber(value)}°；水平通光范围</title>
         {field&&<><path d={`M${a} 140V155 M${b} 140V155 M${a} 150H${b}`} fill="none" stroke={color} strokeWidth={2}/><circle cx={a} cy={150} r={2.5} fill={color}/><circle cx={b} cy={150} r={2.5} fill={color}/></>}
-        <text x={140} y={174} textAnchor="middle" style={{fill:color,fontSize:12}}>βᵥ = {displayNumber(value)}°</text>
+        <text x={140} y={174} textAnchor="middle" style={{fill:color,fontSize:12}}>βᵥ</text>
 
       </g>;
     })()}

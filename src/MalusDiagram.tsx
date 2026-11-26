@@ -34,9 +34,9 @@ export default function MalusDiagram({p,annotations,onStart,onChange,onFinish}:P
       <line x1={cx-R-15} x2={cx+R+15} y1={cy} y2={cy} stroke="#b6c8dc" strokeDasharray="4 5"/>
       <text x={cx} y={cy-R-25} textAnchor="middle">偏振片</text>
       {axis('axisAngleDeg','透光轴',R)}{axis('inputAngleDeg','偏振方向',R*.78)}
-      {mark('inputAngleDeg',<><path d={arcPath(cx,cy,R*.57,-p.inputAngleDeg*rad,0)} fill="none" stroke="currentColor"/><text className="fiber-symbol" x={alphaX} y={alphaLabel.y+26}>α = {numberText(p.inputAngleDeg)}°</text></>)}
-      {mark('axisAngleDeg',<><path d={arcPath(cx,cy,R*.8,-p.axisAngleDeg*rad,0)} fill="none" stroke="currentColor"/><text className="fiber-symbol" x={betaX} y={betaLabel.y-14} textAnchor={p.axisAngleDeg<90?'start':'end'}>β = {numberText(p.axisAngleDeg)}°</text></>)}
-      {mark('relativeAngleDeg',<><path d={arcPath(cx,cy,R*.27,Math.min(arcStart,arcEnd),Math.max(arcStart,arcEnd))} fill="none" stroke="currentColor" strokeWidth={2}/><text className="fiber-symbol" x={thetaLabel.x} y={thetaLabel.y-9} textAnchor="middle">θ = {numberText(b.relativeAngleDeg)}°</text></>)}
+      {mark('inputAngleDeg',<><path d={arcPath(cx,cy,R*.57,-p.inputAngleDeg*rad,0)} fill="none" stroke="currentColor"/><text className="fiber-symbol" x={alphaX} y={alphaLabel.y+26}>α</text></>)}
+      {mark('axisAngleDeg',<><path d={arcPath(cx,cy,R*.8,-p.axisAngleDeg*rad,0)} fill="none" stroke="currentColor"/><text className="fiber-symbol" x={betaX} y={betaLabel.y-14} textAnchor={p.axisAngleDeg<90?'start':'end'}>β</text></>)}
+      {mark('relativeAngleDeg',<><path d={arcPath(cx,cy,R*.27,Math.min(arcStart,arcEnd),Math.max(arcStart,arcEnd))} fill="none" stroke="currentColor" strokeWidth={2}/><text className="fiber-symbol" x={thetaLabel.x} y={thetaLabel.y-9} textAnchor="middle">θ</text></>)}
       <circle cx={cx} cy={cy} r={3} fill="#7890a6"/>
     </svg></div>
   </div>;

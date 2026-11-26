@@ -173,7 +173,7 @@ export default function MichelsonScene({ onDirectory, assistantOpen, onCloseAssi
             {visible&&<g>
               {marked('observationRadiusMm')&&<g data-testid="michelson-annotation-observationRadiusMm" pointerEvents="none">
                 {p.observationRadiusMm>0&&<><line x1={cx} x2={pointX} y1={cy} y2={cy} stroke="#dceee6" strokeWidth={1.6}/><line x1={cx} x2={cx} y1={cy-4} y2={cy+4} stroke="#dceee6"/><line x1={pointX} x2={pointX} y1={cy-4} y2={cy+4} stroke="#dceee6"/><circle cx={cx} cy={cy} r={2.5} fill="#dceee6"/><text className="michelson-screen-label" x={cx-7} y={cy+20} textAnchor="end">圆心</text></>}
-                <text className="michelson-screen-label" x={cx} y={cy-R+20} textAnchor="middle">观察半径 r = {fmt(p.observationRadiusMm)} mm</text>
+                <text className="michelson-screen-label" x={cx} y={cy-R+20} textAnchor="middle">r</text>
               </g>}
               <g className="michelson-observation-handle" {...sliderProps('observationRadiusMm','图中观察半径')}>
                 <circle cx={pointX} cy={cy} r={12} fill="transparent"/>
@@ -181,8 +181,8 @@ export default function MichelsonScene({ onDirectory, assistantOpen, onCloseAssi
                 <text className="michelson-screen-label" x={pointX-9} y={cy-13} textAnchor="end">{p.observationRadiusMm===0?'观察点 · 圆心':'观察点'}</text>
               </g>
             </g>}
-            {marked('axisDeltaUm')&&<g data-testid="michelson-annotation-axisDeltaUm" pointerEvents="none"><circle cx={cx} cy={cy} r={9} fill="none" stroke="#dceee6" strokeDasharray="3 2"/><text className="michelson-diagram-reading" x={cx} y={cy+R+52} textAnchor="middle">圆心光程差 δ₀ = {fmt(b.axis.deltaUm)} μm</text></g>}
-            {marked('deltaUm')&&visible&&<g data-testid="michelson-annotation-deltaUm" pointerEvents="none"><circle cx={pointX} cy={cy} r={9} fill="none" stroke="#dceee6"/><text className="michelson-diagram-reading" x={cx} y={cy+R+52+(marked('axisDeltaUm')?22:0)} textAnchor="middle">观察点光程差 δ = {fmt(b.observation.deltaUm)} μm</text></g>}
+            {marked('axisDeltaUm')&&<g data-testid="michelson-annotation-axisDeltaUm" pointerEvents="none"><circle cx={cx} cy={cy} r={9} fill="none" stroke="#dceee6" strokeDasharray="3 2"/><text className="michelson-diagram-reading" x={cx} y={cy+R+52} textAnchor="middle">δ₀</text></g>}
+            {marked('deltaUm')&&visible&&<g data-testid="michelson-annotation-deltaUm" pointerEvents="none"><circle cx={pointX} cy={cy} r={9} fill="none" stroke="#dceee6"/><text className="michelson-diagram-reading" x={cx} y={cy+R+52+(marked('axisDeltaUm')?22:0)} textAnchor="middle">δ</text></g>}
             <path d={`M${cx-R} ${cy+R+17}H${cx+R} M${cx-R} ${cy+R+13}V${cy+R+21} M${cx} ${cy+R+13}V${cy+R+21} M${cx+R} ${cy+R+13}V${cy+R+21}`} stroke="#bacbdf" fill="none"/>
             <text x={cx-R} y={cy+R+34} textAnchor="middle">−{fmt(viewRadius)}</text><text x={cx} y={cy+R+34} textAnchor="middle">0</text><text x={cx+R} y={cy+R+34} textAnchor="middle">{fmt(viewRadius)} mm</text>
             <text className="gs-axis-label" x={curveLeft} y={curveTop-10}>相对光强 I / Iₘₐₓ</text>

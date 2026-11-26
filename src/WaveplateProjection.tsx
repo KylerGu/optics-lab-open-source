@@ -1,6 +1,5 @@
 import { useMemo, useId } from 'react';
 import { waveplate, fieldPoint, type WaveplateParameters } from './waveplate';
-import { numberText } from './sceneRuntime';
 import { WAVEPLATE_COLORS as C, quantityStyle } from './quantityColors';
 import type { WaveplateAnnotation } from './Waveplate3D';
 export default function WaveplateProjection({p,phase,annotations}:{p:WaveplateParameters;phase:number;annotations:WaveplateAnnotation[]}){
@@ -12,7 +11,7 @@ export default function WaveplateProjection({p,phase,annotations}:{p:WaveplatePa
     <circle cx={cx} cy={cy} r={R+7} fill="#f6f9fc" stroke="#e1e8f0"/>
     <path d={`M${cx-R-8} ${cy}H${cx+R+8}M${cx} ${cy-R-8}V${cy+R+8}`} stroke="#c4d3e1" strokeDasharray="3 4" fill="none"/>
     {p.powerMw>0&&<><path data-testid="waveplate-projection-trajectory" d={path} stroke={C.outputPowerMw} strokeWidth={2.2} fill="none"/><line x1={cx} y1={cy} x2={cx+R*tip.x} y2={cy-R*tip.y} stroke={C.outputPowerMw} strokeWidth={1.5} markerEnd={`url(#${uid})`}/><circle data-testid="waveplate-field-tip" cx={cx+R*tip.x} cy={cy-R*tip.y} r={3.5} fill={C.outputPowerMw}/></>}
-    {psi!==null&&annotations.includes('majorAngleDeg')&&<g className="waveplate-projection-annotation" style={quantityStyle(C.majorAngleDeg)} data-testid="waveplate-annotation-majorAngleDeg"><line x1={cx-R*Math.cos(psi)} x2={cx+R*Math.cos(psi)} y1={cy+R*Math.sin(psi)} y2={cy-R*Math.sin(psi)} strokeDasharray="3 3"/><text x={cx} y={211} textAnchor="middle">ψ = {numberText(b.majorAngleDeg)}°</text></g>}
+    {psi!==null&&annotations.includes('majorAngleDeg')&&<g className="waveplate-projection-annotation" style={quantityStyle(C.majorAngleDeg)} data-testid="waveplate-annotation-majorAngleDeg"><line x1={cx-R*Math.cos(psi)} x2={cx+R*Math.cos(psi)} y1={cy+R*Math.sin(psi)} y2={cy-R*Math.sin(psi)} strokeDasharray="3 3"/><text x={cx} y={211} textAnchor="middle">ψ</text></g>}
     {p.powerMw===0&&<text x={cx} y={cy-9} textAnchor="middle">无输出电场</text>}
   </svg><p>沿光传播方向观察 · 电场归一化</p></section>;
 }

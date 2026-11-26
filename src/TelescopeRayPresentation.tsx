@@ -58,7 +58,7 @@ export function TelescopeRayOptics({state,result,x,y,width,height}:{state:SceneS
     {result.devices?.map((dev,i)=>{const cx=x(dev.x),top=y(dev.height),bottom=y(-dev.height),color=quantityColor(i?'angularM':'f1');return <g key={i}>{apparatus?<path d={dev.sign>0?`M${cx} ${top}Q${cx-16} ${axis} ${cx} ${bottom}Q${cx+16} ${axis} ${cx} ${top}Z`:`M${cx-8} ${top}Q${cx+3} ${axis} ${cx-8} ${bottom}H${cx+8}Q${cx-3} ${axis} ${cx+8} ${top}Z`} fill="#c5e2ed" fillOpacity={.8} stroke={color} strokeWidth={1.5}/>:<path d={`M${cx} ${top}V${bottom} M${cx-9} ${top+dev.sign*10}L${cx} ${top}L${cx+9} ${top+dev.sign*10} M${cx-9} ${bottom-dev.sign*10}L${cx} ${bottom}L${cx+9} ${bottom-dev.sign*10}`} fill="none" stroke={color} strokeWidth={3}/>}<text x={cx} y={Math.max(46,top-(apparatus?34:16)-(i&&right-left<80?25:0))} textAnchor="middle" style={{fill:color}}>{dev.label}</text></g>;})}
     {selected.map((key,i)=>{const from=key==='f2'?p.d-p.k2*p.f2:0,to=key==='afocalLength'?p.f1+o.fe:key==='f1'?p.f1:p.d,lane=Math.max(55,Math.min(height-55-(selected.length-1)*30,axis+Math.max(objective,eyepiece)+55)+i*30),a=x(from),b=x(to),color=key==='f2'?'#8a5eac':quantityColor(key,'telescope'),symbol=key==='afocalLength'?'d₀':key==='f1'?'fₒ':key==='f2'?'|fₑ|':'d',outside=Math.min(a,b)<30||Math.max(a,b)>width-30;
       const ax=Math.max(30,Math.min(width-30,a)),bx=Math.max(30,Math.min(width-30,b));
-      return <g key={key} className="os-telescope-ray-annotation" data-testid={`telescope-quantity-${key}`}><title>{symbol} = {key==='afocalLength'?p.f1+o.fe:p[key]} mm{outside?'；端点在图外':''}</title><path d={`M${ax} ${axis}V${lane} M${bx} ${axis}V${lane}`} stroke={color} opacity={.3} strokeDasharray="3 4"/><path d={`M${ax} ${lane}H${bx} M${ax} ${lane-4}V${lane+4} M${bx} ${lane-4}V${lane+4}`} stroke={color} strokeWidth={1.5} strokeDasharray={outside?'5 3':undefined}/><text x={(ax+bx)/2} y={lane-8} textAnchor="middle" style={{fill:color}}>{symbol}{key==='afocalLength'?` = ${displayNumber(p.f1+o.fe)} mm（对焦位置）`:''}{outside?'（端点在图外）':''}</text></g>;
+      return <g key={key} className="os-telescope-ray-annotation" data-testid={`telescope-quantity-${key}`}><title>{symbol} = {key==='afocalLength'?p.f1+o.fe:p[key]} mm{outside?'；端点在图外':''}</title><path d={`M${ax} ${axis}V${lane} M${bx} ${axis}V${lane}`} stroke={color} opacity={.3} strokeDasharray="3 4"/><path d={`M${ax} ${lane}H${bx} M${ax} ${lane-4}V${lane+4} M${bx} ${lane-4}V${lane+4}`} stroke={color} strokeWidth={1.5} strokeDasharray={outside?'5 3':undefined}/><text x={(ax+bx)/2} y={lane-8} textAnchor="middle" style={{fill:color}}>{symbol}{outside?'（图外）':''}</text></g>;
     })}
     {c?.selected.has('angularSpread')&&(()=>{
       const color=quantityColor('angularSpread','telescope'),spread=Math.abs(o.c)*p.aperture*1000,cx=Math.max(32,width-190),cy=84,base=o.dd*p.angle*Math.PI/180;
@@ -69,7 +69,7 @@ export function TelescopeRayOptics({state,result,x,y,width,height}:{state:SceneS
         <text x={cx} y={cy-34} style={{fill:color,fontSize:12}}>全口径边缘光线方向对比</text>
         {angles.map((angle,i)=>{const end=point(angle,120);return <path key={i} d={`M${cx} ${cy}L${end[0]} ${end[1]}`} fill="none" stroke={color} strokeWidth={2} strokeDasharray={i?'5 3':undefined}/>;})}
         <path d={`M${a[0]} ${a[1]}A38 38 0 0 0 ${b[0]} ${b[1]}`} fill="none" stroke={color}/>
-        <text x={cx} y={cy+38} style={{fill:color,fontSize:13}}>Δθ′ = {displayNumber(spread)} mrad{spread===0?'（平行）':''}</text>
+        <text x={cx} y={cy+38} style={{fill:color,fontSize:13}}>Δθ′{spread===0?'（平行）':''}</text>
       </g>;
     })()}
     {(['aperture','eyepieceDiameter'] as const).filter(key=>c?.selected.has(key)).map(key=>{
@@ -78,7 +78,7 @@ export function TelescopeRayOptics({state,result,x,y,width,height}:{state:SceneS
         <title>{second?'目镜通光口径':'物镜有效直径'} {symbol} = {displayNumber(p[key])} mm{outside?'；端点在图外':''}</title>
         <path d={`M${cx} ${a}H${dimX} M${cx} ${b}H${dimX}`} stroke={color} strokeDasharray="3 3" opacity={.5}/>
         <path d={`M${dimX} ${a}V${b} M${dimX-4} ${a+5}L${dimX} ${a}L${dimX+4} ${a+5} M${dimX-4} ${b-5}L${dimX} ${b}L${dimX+4} ${b-5}`} fill="none" stroke={color} strokeWidth={1.5} strokeDasharray={outside?'5 3':undefined}/>
-        <text x={labelX} y={mid} textAnchor="middle" transform={`rotate(-90 ${labelX} ${mid})`} style={{fill:color,fontSize:13}}>{symbol} = {displayNumber(p[key])} mm{outside?'（端点在图外）':''}</text>
+        <text x={labelX} y={mid} textAnchor="middle" transform={`rotate(-90 ${labelX} ${mid})`} style={{fill:color,fontSize:13}}>{symbol}{outside?'（图外）':''}</text>
       </g>;
     })}
   </g>;
