@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'react';
 import { OPTICS_FORMULAS, opticsValues, type OpticsFormula } from './opticsKnowledgeModel';
 import { SCENE_DEFINITIONS, type SceneResult, type SceneState } from './sceneRuntime';
-import { quantityColor } from './scenePresentation';
-import SceneFormulaDock, { type LiveFormulaQuantity, type LiveFormulaTopic } from './SceneFormulaDock';
+import SceneFormulaDock from './SceneFormulaDock';
 import { useOpenFormulaPalette } from './SceneFormulaContext';
+import { formulaFieldToSceneQuantity } from './sceneLiveFormula';
 import {
-  buildOpticsLiveSubstitution,
-  formatSmartQuantity,
-  formulaFieldToSceneQuantity,
-} from './sceneLiveFormula';
+  buildAllSceneTopics,
+  expandFormulaIdsWithSplits,
+  type BuiltSceneFormulaTopic,
+} from './sceneFormulaTopics';
 import AberrationSymbolDefinitions from './AberrationSymbolDefinitions';
 
 export interface SceneFormulaSheetProps {
@@ -21,30 +21,6 @@ export interface SceneFormulaSheetProps {
   activeQuantities?: ReadonlySet<string>;
   onToggleQuantity?: (key: string) => void;
   fieldToQuantity?: (fieldKey: string) => string | null;
-}
-
-function splitFormulaRelations(latex: string): string[] {
-  return latex.split(/,\s*\\(?:qquad|quad)\s*|,\s*\\ |\\quad\s*/).filter(Boolean);
-}
-
-function fieldDisplayName(label: string): string {
-  return label.replace(/\s+[^\s\p{Script=Han}]+$/u, '').trim() || label;
-}
-
-function fieldSymbolText(field: OpticsFormula['fields'][number]): string {
-  const trailing = field.label.match(/\s+([^\s\p{Script=Han}]+)$/u)?.[1];
-  return trailing ?? (field.key === 'lambda' ? 'λ' : field.key);
-}
-
-function fieldMeaningText(
-  formula: OpticsFormula,
-  field: OpticsFormula['fields'][number],
-  isOutput: boolean,
-): string {
-  const name = fieldDisplayName(field.label);
-  const unitNote = field.unit && field.unit !== '无量纲' ? `（单位 ${field.unit}）` : '';
-  const roleNote = isOutput ? '本公式直接求出的结果物理量。' : '参与当前计算的条件/输入物理量。';
-  return `${name}${unitNote}；${roleNote}${formula.conditions ? ` 适用：${formula.conditions}` : ''}`;
 }
 
 export function getSceneFormulas(state: SceneState): OpticsFormula[] {
@@ -88,6 +64,10 @@ export function getSceneFormulas(state: SceneState): OpticsFormula[] {
   return topics;
 }
 
+export function getSceneFormulaTopicIds(state: SceneState): string[] {
+  return expandFormulaIdsWithSplits(getSceneFormulas(state).map(f => f.id));
+}
+
 export default function SceneFormulaSheet({
   state,
   result,
@@ -103,25 +83,6 @@ export default function SceneFormulaSheet({
   const openPalette = useOpenFormulaPalette();
   const formulas = useMemo(() => getSceneFormulas(state), [state.sceneId, state.parameters.mode, state.parameters.study]);
 
-  const [internalSelected, setInternalSelected] = useState(() => selectedFormulaId ?? formulas[0]?.id ?? '');
-  const selected =
-    selectedFormulaId && formulas.some(f => f.id === selectedFormulaId)
-      ? selectedFormulaId
-      : formulas.some(f => f.id === internalSelected)
-        ? internalSelected
-        : formulas[0]?.id ?? '';
-
-  useEffect(() => {
-    if (selectedFormulaId && formulas.some(f => f.id === selectedFormulaId)) {
-      setInternalSelected(selectedFormulaId);
-    }
-  }, [selectedFormulaId, formulas]);
-
-  const handleSelect = (id: string) => {
-    setInternalSelected(id);
-    onSelectFormulaId?.(id);
-  };
-
   const valuesByFormula = useMemo(() => {
     const map: Record<string, Record<string, number>> = {};
     for (const formula of formulas) {
@@ -130,71 +91,49 @@ export default function SceneFormulaSheet({
     return map;
   }, [formulas, state, result]);
 
-  const dockTopics: LiveFormulaTopic[] = useMemo(
+  const dockTopics: BuiltSceneFormulaTopic[] = useMemo(
     () =>
-      formulas.map(formula => {
-        const vals = valuesByFormula[formula.id] ?? {};
-        const sub = buildOpticsLiveSubstitution(formula, vals);
-        const outputKey = sub?.outputKey ?? formula.targets?.[0] ?? formula.fields.at(-1)?.key;
-        const resolveDiagramKey = (fieldKey: string) =>
-          fieldToQuantity ? fieldToQuantity(fieldKey) : formulaFieldToSceneQuantity(definition.model, fieldKey);
-
-        const quantities: LiveFormulaQuantity[] = formula.fields.map(field => {
-          const raw = vals[field.key];
-          const optionLabel = field.options?.find(o => o.value === raw)?.label;
-          const smart = optionLabel ? { valueText: optionLabel, unit: '' } : formatSmartQuantity(raw, field.unit);
-          const diagramKey = resolveDiagramKey(field.key);
-          const diagramLinked = !!(onToggleQuantity && diagramKey);
-          const diagramActive = diagramLinked && !!activeQuantities?.has(diagramKey);
-          const isOutput = field.key === outputKey;
-
-          return {
-            key: field.key,
-            symbolLatex: field.symbol,
-            symbolText: field.symbol ? undefined : fieldSymbolText(field),
-            label: fieldDisplayName(field.label),
-            valueText: smart.valueText,
-            unit: smart.unit,
-            meaning: fieldMeaningText(formula, field, isOutput),
-            color: quantityColor(diagramKey ?? field.key, definition.model),
-            isOutput,
-            diagramLinked,
-            diagramActive,
-            onToggleDiagram: diagramLinked ? () => onToggleQuantity(diagramKey) : undefined,
-          };
-        });
-
-        const shortSym = formula.fields
-          .slice(0, 3)
-          .map(f => fieldSymbolText(f))
-          .join(' · ');
-
-        return {
-          id: formula.id,
-          title: formula.title,
-          shortSymbol: shortSym,
-          question: formula.question,
-          meaning: formula.meaning,
-          relationsLatex: splitFormulaRelations(formula.latex),
-          liveLatex: sub?.latex,
-          liveNote: sub?.note,
-          quantities,
-          extraContent: state.sceneId === 'aberrations-1' ? <AberrationSymbolDefinitions /> : undefined,
-        };
+      buildAllSceneTopics(formulas, valuesByFormula, {
+        model: definition.model,
+        state,
+        result,
+        activeQuantities,
+        onToggleQuantity,
+        fieldToQuantity,
+        extraContent: state.sceneId === 'aberrations-1' ? <AberrationSymbolDefinitions /> : undefined,
       }),
-    [formulas, valuesByFormula, definition.model, activeQuantities, onToggleQuantity, fieldToQuantity, state.sceneId],
+    [formulas, valuesByFormula, definition.model, state, result, activeQuantities, onToggleQuantity, fieldToQuantity],
   );
 
-  // Map focused scene quantity key to matching field key in active formula
-  const activeFormula = formulas.find(f => f.id === selected) ?? formulas[0];
+  const [internalSelected, setInternalSelected] = useState(() => selectedFormulaId ?? dockTopics[0]?.id ?? '');
+  const selected =
+    selectedFormulaId && dockTopics.some(t => t.id === selectedFormulaId)
+      ? selectedFormulaId
+      : dockTopics.some(t => t.id === internalSelected)
+        ? internalSelected
+        : dockTopics[0]?.id ?? '';
+
+  useEffect(() => {
+    if (selectedFormulaId && dockTopics.some(t => t.id === selectedFormulaId)) {
+      setInternalSelected(selectedFormulaId);
+    }
+  }, [selectedFormulaId, dockTopics]);
+
+  const handleSelect = (id: string) => {
+    setInternalSelected(id);
+    onSelectFormulaId?.(id);
+  };
+
+  // Map focused scene quantity key to matching field key in active topic
+  const activeTopic = dockTopics.find(t => t.id === selected) ?? dockTopics[0];
   const focusedFieldKey = useMemo(() => {
-    if (!focusedQuantityKey || !activeFormula) return null;
-    if (activeFormula.fields.some(f => f.key === focusedQuantityKey)) return focusedQuantityKey;
+    if (!focusedQuantityKey || !activeTopic) return null;
+    if (activeTopic.quantities.some(q => q.key === focusedQuantityKey)) return focusedQuantityKey;
     const resolve = (fieldKey: string) =>
       fieldToQuantity ? fieldToQuantity(fieldKey) : formulaFieldToSceneQuantity(definition.model, fieldKey);
-    const matched = activeFormula.fields.find(f => resolve(f.key) === focusedQuantityKey);
+    const matched = activeTopic.quantities.find(q => resolve(q.key) === focusedQuantityKey);
     return matched?.key ?? null;
-  }, [focusedQuantityKey, activeFormula, fieldToQuantity, definition.model]);
+  }, [focusedQuantityKey, activeTopic, fieldToQuantity, definition.model]);
 
   return (
     <SceneFormulaDock
@@ -205,13 +144,13 @@ export default function SceneFormulaSheet({
       focusedQuantityKey={focusedFieldKey}
       onClose={onClose}
       onOpenQuickPalette={
-        openPalette && activeFormula
+        openPalette && activeTopic
           ? () =>
               openPalette({
-                knowledgeId: activeFormula.id,
+                knowledgeId: activeTopic.knowledgeId,
                 state,
                 result,
-                opticsValues: valuesByFormula[activeFormula.id],
+                opticsValues: valuesByFormula[activeTopic.knowledgeId],
               })
           : undefined
       }
