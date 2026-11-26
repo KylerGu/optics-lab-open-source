@@ -9,7 +9,7 @@ import {MICROSCOPE_QUANTITIES,type MicroscopeQuantity} from './microscopeQuantit
 import {ABERRATION_SYMBOLS} from './aberrationQuantities';
 
 export const QUANTITY_COLORS = {
-  incident:'#c16b37', reflected:'#8a5eac', transmitted:'#26836a', index:'#357fc6', distance:'#62748a', focal:'#357fc6', image:'#26836a', power:'#8a5eac', wavelength:'#357fc6', aperture:'#c16b37',
+  incident:'#c16b37', reflected:'#8a5eac', transmitted:'#26836a', index:'#357fc6', distance:'#4338ca', focal:'#2563eb', image:'#1f7a61', power:'#7c3aed', wavelength:'#2563eb', aperture:'#b45309',
 };
 export function quantityColor(key:string,model?:string) {
   if(model==='camera'&&key in CAMERA_PIXEL_QUANTITIES)return CAMERA_PIXEL_QUANTITIES[key].color;
@@ -23,12 +23,16 @@ export function quantityColor(key:string,model?:string) {
   if(model==='telescope'&&key in TELESCOPE_EYE_QUANTITIES)return TELESCOPE_EYE_QUANTITIES[key].color;
   if(model==='telescope'&&key==='wavelength')return '#8a5eac';
   if(model==='telescope'&&key==='starSeparation')return '#26836a';
-  if(model==='telescope'&&key==='afocalLength')return '#9a7630';
-  if(model==='telescope'&&key==='angularSpread')return '#bf5279';
-  if(model==='telescope'&&key==='eyepieceDiameter')return '#147f96';
+  if(model==='telescope'&&key==='afocalLength')return '#b45309';
+  if(model==='telescope'&&key==='angularSpread')return '#be185d';
+  if(model==='telescope'&&key==='eyepieceDiameter')return '#0e7490';
   if(model==='telescope'&&key==='f2')return QUANTITY_COLORS.reflected;
-  if(model==='double-lens'&&key==='v1')return '#347ac0';
+  if(model==='double-lens'&&key==='v1')return '#0e7490';
   if(model==='double-lens'&&key==='equivalentFocal')return QUANTITY_COLORS.focal;
+  if(key==='matrixB')return '#b45309';
+  if(key==='matrixD')return '#0e7490';
+  if(key==='fNumber')return '#7c3aed';
+  if(key==='sensor')return '#4338ca';
   if(key==='R'&&(model==='mirror'||model==='aberration'))return QUANTITY_COLORS.focal;
   if (['angle','r1','u','h','objectHeight'].includes(key)) return QUANTITY_COLORS.incident;
   if (['reflectedAngle','R','r2','deviation','minimumDeviation','m','angularM','pupilPosition','objectiveM','cameraM','adapter'].includes(key)) return QUANTITY_COLORS.reflected;

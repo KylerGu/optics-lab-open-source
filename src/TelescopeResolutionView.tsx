@@ -24,10 +24,19 @@ export function TelescopeResolutionLabel({quantity,label}:{quantity:string;label
 export function TelescopeResolutionResults({state,onInspectFormula}:{state:SceneState;onInspectFormula?:(key:string)=>void}){
   const p=state.parameters,r=telescopeOptics(p).resolution,focused=telescopeOptics(p).afocal,resolved=p.starSeparation>=r;
   const style=(color:string)=>({'--quantity-color':color} as CSSProperties);
-  return <section className="gs-readouts os-microscope-readouts" aria-label="实时结果"><dl>
-    {([['resolution','物镜角分辨率',r],['starSeparation','双星角间距',p.starSeparation]] as const).map(([key,label,value])=><div key={key} style={style(quantityColor(key,'telescope'))}><dt><TelescopeResolutionLabel quantity={key} label={label}/></dt><dd data-testid={key==='resolution'?'telescope-primary':'telescope-resolution-separation'}><SceneValue value={value} unit="角秒"/></dd>{onInspectFormula&&key==='resolution'&&<button type="button" className="sf-why-btn" title="查看物镜角分辨率的计算公式与实时代入" aria-label="查看物镜角分辨率的计算公式" onClick={()=>onInspectFormula('resolution')}><Sigma size={12}/></button>}</div>)}
-    <div style={style(resolved?'#26836a':'#c16b37')}><dt>分辨状态</dt><dd data-testid="telescope-resolution-status">{!focused?'未对焦':resolved?'达到分辨条件':'未达到分辨条件'}</dd></div>
-  </dl></section>;
+  return <section className="gs-readouts os-microscope-readouts" aria-label="实时结果">
+    <div className="gs-hero-result-card os-hero-card" style={style(quantityColor('resolution','telescope'))}>
+      <div className="gs-hero-result-head">
+        <TelescopeResolutionLabel quantity="resolution" label="物镜角分辨率"/>
+        {onInspectFormula&&<button type="button" className="sf-why-btn" title="查看物镜角分辨率的计算公式与实时代入" aria-label="查看物镜角分辨率的计算公式" onClick={()=>onInspectFormula('resolution')}><Sigma size={12}/></button>}
+      </div>
+      <strong className="gs-hero-result-value" data-testid="telescope-primary"><SceneValue value={r} unit="角秒"/></strong>
+    </div>
+    <dl>
+      <div style={style(quantityColor('starSeparation','telescope'))}><dt><TelescopeResolutionLabel quantity="starSeparation" label="双星角间距"/></dt><dd data-testid="telescope-resolution-separation"><SceneValue value={p.starSeparation} unit="角秒"/></dd></div>
+      <div style={style(resolved?'#1f7a61':'#b45309')}><dt>分辨状态</dt><dd data-testid="telescope-resolution-status">{!focused?'未对焦':resolved?'达到分辨条件':'未达到分辨条件'}</dd></div>
+    </dl>
+  </section>;
 }
 export function TelescopeResolutionAnnotations({state}:{state:SceneState}){
   const c=useTelescopeResolution(),p=state.parameters,r=telescopeOptics(p).resolution,extent=Math.max(r*4,p.starSeparation*.8),left=400-70*p.starSeparation/extent;

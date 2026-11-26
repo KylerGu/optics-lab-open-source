@@ -6,7 +6,7 @@ import type {SceneResult} from './sceneRuntime';
 export function ApertureQuantityLabel({label,quantity,selected,onToggle}:{label:string;quantity:string;selected:ReadonlySet<ApertureQuantity>;onToggle:(key:ApertureQuantity)=>void}){
   const content=<SceneQuantityLabel label={label} quantity={quantity} model="aperture"/>;
   if(!apertureDrawable(quantity))return content;
-  return <button type="button" className="os-quantity-toggle" style={{color:APERTURE_QUANTITIES[quantity].color}} aria-label={`查看${label}图示`} aria-pressed={selected.has(quantity)} aria-controls="aperture-ray-diagram" onClick={()=>onToggle(quantity)}>{content}</button>;
+  return <button type="button" className="os-quantity-toggle" aria-label={`查看${label}图示`} aria-pressed={selected.has(quantity)} aria-controls="aperture-ray-diagram" onClick={()=>onToggle(quantity)}>{content}</button>;
 }
 export default function ApertureAnnotations({result,selected,x,y,width,height}:{result:SceneResult;selected:ReadonlySet<ApertureQuantity>;x:(n:number)=>number;y:(n:number)=>number;width:number;height:number}){
   const cx=(n:number)=>Math.max(40,Math.min(width-40,n)),cy=(n:number)=>Math.max(50,Math.min(height-45,n)),axis=cy(y(0));

@@ -20,10 +20,19 @@ export function TelescopeEyeLabel({quantity,label}:{quantity:string;label:string
 }
 export function TelescopeEyeResults({state,result,onInspectFormula}:{state:SceneState;result:SceneResult;onInspectFormula?:(key:string)=>void}){
  const o=telescopeOptics(state.parameters),style=(color:string)=>({'--quantity-color':color} as CSSProperties);
- return <section className="gs-readouts os-microscope-readouts" aria-label="实时结果"><dl>
- {['pupilDiameter','pupilPosition','acceptedLight','visibleField'].map(key=>{const m=result.metrics.find(m=>m.key===key)!,q=quantities[key];return <div key={key} style={style(q.color)}><dt><TelescopeEyeLabel quantity={key} label={q.label}/></dt><dd data-testid={key==='pupilDiameter'?'telescope-primary':`telescope-metric-${key}`}><SceneValue value={m.value} unit={m.unit}/></dd>{onInspectFormula&&['pupilDiameter','pupilPosition'].includes(key)&&<button type="button" className="sf-why-btn" title={`查看${q.label}的计算公式与实时代入`} aria-label={`查看${q.label}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}</div>;})}
- <div style={style('#62748a')}><dt>出瞳类型</dt><dd>{o.pupilPosition===null?'位于无穷远':o.pupilPosition<0?'镜内虚出瞳':o.pupilPosition===0?'位于目镜处':'镜后实出瞳'}</dd></div>
- </dl>{result.warnings.map(w=><p key={w} className="os-warning">{w}</p>)}</section>;
+ const primaryMetric=result.metrics.find(m=>m.key==='pupilDiameter')!,primaryQ=quantities.pupilDiameter;
+ return <section className="gs-readouts os-microscope-readouts" aria-label="实时结果">
+  <div className="gs-hero-result-card os-hero-card" style={style(primaryQ.color)}>
+   <div className="gs-hero-result-head">
+    <TelescopeEyeLabel quantity="pupilDiameter" label={primaryQ.label}/>
+    {onInspectFormula&&<button type="button" className="sf-why-btn" title={`查看${primaryQ.label}的计算公式与实时代入`} aria-label={`查看${primaryQ.label}的计算公式`} onClick={()=>onInspectFormula('pupilDiameter')}><Sigma size={12}/></button>}
+   </div>
+   <strong className="gs-hero-result-value" data-testid="telescope-primary"><SceneValue value={primaryMetric.value} unit={primaryMetric.unit}/></strong>
+  </div>
+  <dl>
+   {['pupilPosition','acceptedLight','visibleField'].map(key=>{const m=result.metrics.find(m=>m.key===key)!,q=quantities[key];return <div key={key} style={style(q.color)}><dt><TelescopeEyeLabel quantity={key} label={q.label}/></dt><dd data-testid={`telescope-metric-${key}`}><SceneValue value={m.value} unit={m.unit}/></dd>{onInspectFormula&&key==='pupilPosition'&&<button type="button" className="sf-why-btn" title={`查看${q.label}的计算公式与实时代入`} aria-label={`查看${q.label}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}</div>;})}
+   <div style={style('#4338ca')}><dt>出瞳类型</dt><dd>{o.pupilPosition===null?'位于无穷远':o.pupilPosition<0?'镜内虚出瞳':o.pupilPosition===0?'位于目镜处':'镜后实出瞳'}</dd></div>
+  </dl>{result.warnings.map(w=><p key={w} className="os-warning">{w}</p>)}</section>;
 }
 export function TelescopeEyeAnnotations({state}:{state:SceneState}){
  const c=useTelescopeEye(),p=state.parameters,o=telescopeOptics(p),eyeX=270+p.eyeDistance*3,eyeY=300-p.eyeOffset*12,px=270+(o.pupilPosition??0)*3;

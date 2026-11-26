@@ -571,35 +571,145 @@
   color: color-mix(in srgb, var(--quantity-color, #1f7a61) 92%, #0f172a);
 }
 
+/* Unified Hero primary result card for OpticsScene results */
+.gaussian-scene.gaussian-scene .os-hero-card {
+  margin-bottom: 12px;
+  padding: 14px 14px 13px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--quantity-color, #1f7a61) 24%, #dbe6f2);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--quantity-color, #1f7a61) 7.5%, #ffffff) 0%,
+    color-mix(in srgb, var(--quantity-color, #1f7a61) 2.5%, #ffffff) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 5px;
+}
+
+.gaussian-scene.gaussian-scene .os-hero-card .gs-hero-result-head {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #334155;
+}
+
+.gaussian-scene.gaussian-scene .os-hero-card .gs-hero-result-head .gs-quantity-symbol {
+  color: color-mix(in srgb, var(--quantity-color, #1f7a61) 92%, #0f172a);
+}
+
+.gaussian-scene.gaussian-scene .os-hero-card .gs-hero-result-value {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 3px;
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--quantity-color, #1f7a61) 94%, #0f172a);
+}
+
+.gaussian-scene.gaussian-scene .os-hero-card .gs-hero-result-value span {
+  font-size: 13px;
+  font-weight: 500;
+  color: #64748b;
+  margin-left: 2px;
+}
+
+.gaussian-scene.gaussian-scene .os-hero-card .os-camera-focus-state {
+  margin: 4px 0 0;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid #e2e9f2;
+}
+
+/* Framed secondary readout cards in OpticsScene */
+.gaussian-scene.gaussian-scene .os-result .gs-readouts > dl,
+.gaussian-scene.gaussian-scene .os-result .os-aberration-main > dl {
+  margin: 0;
+  padding: 4px 13px;
+  border-radius: 12px;
+  border: 1px solid #e6edf5;
+  background: #ffffff;
+}
+
+.gaussian-scene.gaussian-scene .os-result details dl {
+  margin: 8px 0 0;
+  padding: 2px 11px;
+  border-radius: 10px;
+  border: 1px solid #edf2f7;
+  background: #fafcff;
+}
+
+/* Comfortable, uniform row rhythm and strict label-vs-value color hierarchy across ALL scenes */
 .gaussian-scene.gaussian-scene .gfocus-results .gs-readouts dl > div,
 .gaussian-scene.gaussian-scene .os-result .gs-readouts dl > div,
-.gaussian-scene.gaussian-scene .fiber-readings > div {
-  padding: 7px 0;
+.gaussian-scene.gaussian-scene .fiber-readings > div,
+.gaussian-scene.gaussian-scene .gs-clean-results .gs-metrics-list > div {
+  padding: 10px 0;
   border-bottom: 1px solid #f1f5f9;
+  align-items: center;
+  flex-wrap: nowrap !important;
+  gap: 6px !important;
 }
 
 .gaussian-scene.gaussian-scene .gfocus-results .gs-readouts dl > div:last-child,
 .gaussian-scene.gaussian-scene .os-result .gs-readouts dl > div:last-child,
-.gaussian-scene.gaussian-scene .fiber-readings > div:last-child {
+.gaussian-scene.gaussian-scene .fiber-readings > div:last-child,
+.gaussian-scene.gaussian-scene .gs-clean-results .gs-metrics-list > div:last-child {
   border-bottom: 0;
 }
 
-.gaussian-scene.gaussian-scene .gs-readouts dt {
-  font-size: 13px;
-  font-weight: 500;
-  color: #334155;
+.gaussian-scene.gaussian-scene .gs-readouts dt,
+.gaussian-scene.gaussian-scene .os-result .os-lens-readouts dt,
+.gaussian-scene.gaussian-scene .os-result .os-double-readouts dt,
+.gaussian-scene.gaussian-scene .os-result .os-aberration-readouts dt,
+.gaussian-scene.gaussian-scene .fiber-results .fiber-readings .resonator-quantity-label,
+.gaussian-scene.gaussian-scene .fiber-results .fiber-readings .fiber-quantity-text,
+.gaussian-scene.gaussian-scene .gs-clean-results .gs-metrics-list dt {
+  font-size: 13.5px !important;
+  font-weight: 500 !important;
+  color: #334155 !important;
+  white-space: nowrap;
+  min-width: 0;
 }
 
-.gaussian-scene.gaussian-scene .gs-readouts dd {
-  font-size: 15px;
-  font-weight: 650;
+.gaussian-scene.gaussian-scene .gs-readouts dt .gs-quantity-symbol,
+.gaussian-scene.gaussian-scene .fiber-results .fiber-readings .gs-quantity-symbol,
+.gaussian-scene.gaussian-scene .gs-clean-results .gs-metrics-list dt .gs-quantity-symbol {
+  color: color-mix(in srgb, var(--quantity-color, #2563eb) 92%, #0f172a) !important;
+  font-weight: 550;
+}
+
+.gaussian-scene.gaussian-scene .gs-readouts dd,
+.gaussian-scene.gaussian-scene .os-result .os-lens-readouts dd,
+.gaussian-scene.gaussian-scene .os-result .os-double-readouts dd,
+.gaussian-scene.gaussian-scene .os-result .os-aberration-readouts dd,
+.gaussian-scene.gaussian-scene .fiber-results .fiber-readings > div > strong,
+.gaussian-scene.gaussian-scene .gs-clean-results .gs-metrics-list dd {
+  font-size: 16px !important;
+  font-weight: 650 !important;
   font-variant-numeric: tabular-nums;
+  color: color-mix(in srgb, var(--quantity-color, #1f7a61) 92%, #0f172a) !important;
 }
 
-.gaussian-scene.gaussian-scene .gs-readouts dd span {
-  font-size: 11.5px;
-  color: #64748b;
-  font-weight: 450;
+.gaussian-scene.gaussian-scene .gs-readouts dd span,
+.gaussian-scene.gaussian-scene .os-result .os-lens-readouts dd span,
+.gaussian-scene.gaussian-scene .os-result .os-double-readouts dd span,
+.gaussian-scene.gaussian-scene .os-result .os-aberration-readouts dd span,
+.gaussian-scene.gaussian-scene .fiber-results .fiber-readings > div > strong small,
+.gaussian-scene.gaussian-scene .gs-clean-results .gs-metrics-list dd span {
+  font-size: 12px !important;
+  color: #64748b !important;
+  font-weight: 450 !important;
 }
 
 /* Interactive quantity toggle consistency across all scenes */
