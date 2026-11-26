@@ -12,7 +12,7 @@ export default function OpticalSystemResults({state,result,selected,onSelect,ape
   const aperture=result.model==='aperture',spot=useRef<HTMLDivElement>(null);
   useEffect(()=>{if(selected==='rmsRadius')spot.current?.scrollIntoView({block:'nearest'});},[selected]);
   return <div className={`os-system-results${aperture?' os-lens-results':' os-aberration-results'}`}>
-    <section className="gs-readouts os-system-readouts" aria-label="实时结果">{!aperture&&<h3>实时结果</h3>}
+    <section className="gs-readouts os-system-readouts" aria-label="实时结果">
       {aperture?<ApertureReadouts result={result} selected={apertureSelected} onToggle={onApertureToggle} onInspectFormula={onInspectFormula}/>:<>
         <div className="os-aberration-main"><AberrationReadouts result={result} selected={selected} onSelect={onSelect} onInspectFormula={onInspectFormula} keys={['longitudinalSA','chromaticShift','rmsRadius']}/></div>
         <details className="os-microscope-details os-system-extra"><summary>更多结果</summary>
