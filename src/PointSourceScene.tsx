@@ -145,7 +145,7 @@ export default function PointSourceScene({ onDirectory, assistantOpen, onCloseAs
           <text x={rx} y={cy + screenHalf + 23} textAnchor="middle">接收面</text>
           {marked('illuminance') && <g className="point-annotation" data-testid="point-annotation-illuminance"><path d={`M${rx} ${cy}h22v-${screenHalf + 24}`} fill="none" stroke="#26836a" strokeWidth={1.1}/><text x={clamp(rx + 22, 92, width - 80)} y={cy - screenHalf - 35} textAnchor="middle" className="point-symbol point-result-symbol">E = {numberText(e)} lx</text></g>}
           {marked('distanceM') && <g className="point-annotation" data-testid="point-annotation-distanceM"><path d={`M${sx} ${cy + screenHalf + 62}H${rx} M${sx} ${cy + screenHalf + 57}v10 M${rx} ${cy + screenHalf + 57}v10`} className="gs-dimension"/><text x={Math.max(sx + 35, (sx + rx) / 2)} y={cy + screenHalf + 86} className="point-symbol" textAnchor="middle">r = {numberText(p.distanceM)} m</text></g>}
-        </svg></div><div className="gs-visual-footer"><span>拖动接收面，改变距离</span><span>光线与颜色为示意</span></div>
+        </svg></div>
       </main>
       {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-clean-results point-results" style={{ width: layout.results.width }} aria-label="实时结果"><div className="gs-sidebar-title"><h2>实时结果</h2><button className="icon-button" aria-label="收起实时结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-clean-results-body">
         <div className="gs-hero-result-card">

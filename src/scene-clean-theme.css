@@ -253,11 +253,65 @@
   color: #64748b;
 }
 
-/* Center canvas: de-hazed crisp white plot & clean chrome */
-.gaussian-scene.gaussian-scene .gs-toolbar {
-  min-height: 40px;
-  border-bottom: 1px solid #eef3f8;
+/* Center canvas: de-hazed crisp white plot & floating chrome matching GaussianScene */
+.gaussian-scene.gaussian-scene .gs-visual {
+  position: relative;
+}
+
+.gaussian-scene.gaussian-scene .gfocus-view-title {
+  display: none !important;
+}
+
+.gaussian-scene.gaussian-scene:not(.optics-scene) .gs-toolbar {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  right: 12px;
+  z-index: 4;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  border-bottom: 0 !important;
+  background: transparent !important;
+  pointer-events: none;
+  justify-content: space-between;
+}
+
+.gaussian-scene.gaussian-scene:not(.optics-scene) .gs-toolbar-left,
+.gaussian-scene.gaussian-scene:not(.optics-scene) .gs-toolbar-right {
+  pointer-events: auto;
+}
+
+.gaussian-scene.gaussian-scene:not(.optics-scene) .gs-toolbar-right,
+.gaussian-scene.gaussian-scene:not(.optics-scene) .gs-toolbar-left:has(button) {
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid #e2e9f2;
+  box-shadow: 0 2px 10px rgba(24, 49, 76, 0.06);
+  gap: 4px;
+}
+
+.gaussian-scene.gaussian-scene:not(.optics-scene) .gs-toolbar-right .icon-button,
+.gaussian-scene.gaussian-scene:not(.optics-scene) .gs-toolbar-left .icon-button {
+  width: 28px;
+  height: 28px;
+  color: #475569;
+}
+
+.gaussian-scene.gaussian-scene.optics-scene .gs-toolbar {
+  min-height: 34px;
+  height: auto;
+  padding: 6px 12px 2px;
+  border-bottom: 0 !important;
   background: #ffffff;
+}
+
+.gaussian-scene.gaussian-scene .gfocus-outside {
+  top: 12px;
+  left: 14px;
+  right: 104px;
 }
 
 .gaussian-scene.gaussian-scene .gs-plot {
@@ -271,10 +325,62 @@
   font-size: 11px;
 }
 
+.gaussian-scene.gaussian-scene .gs-float-view-reset {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid #e2e9f2;
+  box-shadow: 0 2px 10px rgba(24, 49, 76, 0.06);
+  font-size: 11.5px;
+  font-weight: 550;
+  color: #334155;
+  cursor: pointer;
+}
+
+.gaussian-scene.gaussian-scene .gs-float-view-reset:hover {
+  background: #eef5ff;
+  border-color: #bfd6f8;
+  color: #1d4ed8;
+}
+
+.gaussian-scene.gaussian-scene .gs-float-stage-actions {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 5px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid #e2e9f2;
+  box-shadow: 0 2px 10px rgba(24, 49, 76, 0.06);
+}
+
 .gaussian-scene.gaussian-scene .gs-region,
 .gaussian-scene.gaussian-scene .fiber-banner {
   border-radius: 999px;
   box-shadow: 0 2px 10px rgba(24, 49, 76, 0.05);
+}
+
+.gaussian-scene.gaussian-scene .fiber-banner {
+  top: 12px;
+  left: 52px;
+  right: 96px;
+  width: fit-content;
+  max-width: calc(100% - 148px);
+  margin: 0 auto;
+  padding: 6px 14px;
 }
 
 /* Right result panel & readout hierarchy */

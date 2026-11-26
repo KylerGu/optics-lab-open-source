@@ -212,7 +212,8 @@ export default function GaussianFocusScene({ onDirectory, onExplore, assistantOp
             {annotated('observationMm') && visible(p.observationMm) && <g className="gs-drag-handle" {...handleProps('observationMm', '观察位置顶部把手')}><rect x={labelX(p.observationMm) - 14} y={margin.top - 49} width={28} height={18} fill="transparent"/><text className="gs-annotation-symbol" x={labelX(p.observationMm)} y={margin.top - 34} textAnchor="middle" style={{ fill: '#26836a' }}>z</text></g>}
             {annotated('outputWaistPosition') && visible(beam.outputWaistPositionMm) && <text className="gs-annotation-symbol" x={labelX(beam.outputWaistPositionMm, beam.virtual ? 60 : 35)} y={height - 23} textAnchor="middle" style={{ fill: '#8a5eac' }}>z′₀{beam.virtual ? '（延拓）' : ''}</text>}
           </svg>
-        </div><div className="gs-visual-footer"><div className="gs-plot-controls"><button className="icon-button" aria-label="缩小传播图" disabled={zoom <= .25} onClick={() => adjustZoom(1 / 1.35)}><Minus size={16}/></button><span>{fmt(zoom, 2)}×</span><button className="icon-button" aria-label="放大传播图" disabled={zoom >= 16} onClick={() => adjustZoom(1.35)}><Plus size={16}/></button></div></div>
+          {Math.abs(zoom - 1) > 0.01 && <button type="button" className="gs-float-view-reset" aria-label="复位传播图视野" onClick={() => { setView(fitView(p)); setZoom(1); }}><RotateCcw size={13}/>复位 1×</button>}
+        </div>
       </main>
       {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-clean-results" style={{ width: layout.results.width }} aria-label="聚焦结果"><div className="gs-sidebar-title"><h2>实时结果</h2><button className="icon-button" aria-label="收起聚焦结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-clean-results-body">
         <div className="gs-hero-result-card gs-tone-output">

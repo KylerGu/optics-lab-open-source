@@ -161,7 +161,8 @@ export default function MichelsonScene({ onDirectory, assistantOpen, onCloseAssi
         <div className="gs-plot michelson-center" data-testid="michelson-3d-stage">
           <div className="michelson-path-switch" aria-label="选择显示光路">{[{key:'both',title:'两路光路'},{key:'arm1',title:'经 M₁'},{key:'arm2',title:'经 M₂'}].map(t=><button key={t.key} aria-pressed={path===t.key} onClick={()=>setPath(t.key as MichelsonPath)}>{t.title}</button>)}</div>
           <Michelson3D p={p} view={apparatusView} reset={viewReset} path={path} selected={device} annotations={annotations} onSelect={setDevice} onStart={start} onChange={change} onFinish={finish}/>
-        </div><div className="gs-visual-footer"><span>拖空白旋转 · 滚轮缩放 · 拖器件沿光路移动</span><button className="text-button" onClick={()=>setViewReset(n=>n+1)}><RotateCcw size={15}/>复位视角</button></div>
+          <button type="button" className="gs-float-view-reset" onClick={()=>setViewReset(n=>n+1)}><RotateCcw size={13}/>复位视角</button>
+        </div>
       </main>
       {resultsOpen&&<><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-sidebar gfocus-results" style={{width:layout.results.width}} aria-label="干涉结果"><div className="gs-sidebar-title"><h2>干涉结果</h2><button className="icon-button" aria-label="收起干涉结果" onClick={()=>setResultsOpen(false)}><X size={17}/></button></div><div className="gs-sidebar-scroll">
         <div ref={plot} className="gs-plot michelson-results-plot" style={{height}}>
