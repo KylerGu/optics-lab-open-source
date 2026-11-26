@@ -1,7 +1,6 @@
 import SceneAssistantToggle from './SceneAssistantToggle';
 import { useCallback, useEffect, useReducer, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent } from 'react';
 import { ChevronLeft, Sigma, Maximize, PanelLeftClose, PanelLeftOpen, Redo2, RotateCcw, ScanLine, Settings2, Undo2, X } from 'lucide-react';
-import { renderToString } from 'katex';
 import AssistantPanel from './AssistantPanel';
 import SceneFormulaSheet from './SceneFormulaSheet';
 import { useScenePanelWidth } from './useScenePanelWidth';
@@ -15,7 +14,6 @@ import './point-source.css';
 type Annotation = keyof PointParameters | 'illuminance';
 const ANNOTATIONS: Annotation[] = ['intensityCd', 'distanceM', 'illuminance'];
 const ANNOTATION_KEY = 'optics-point-source-annotations:v2';
-const equation = renderToString('E=\\frac{I}{r^2}', { displayMode: true, throwOnError: false });
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, n));
 function readAnnotations(): Annotation[] {
   try { const a = JSON.parse(localStorage.getItem(ANNOTATION_KEY) ?? 'null'); if (Array.isArray(a)) return a.filter((k): k is Annotation => ANNOTATIONS.includes(k)); } catch { /* Optional preference. */ }
@@ -53,7 +51,7 @@ function DistanceCurve({ p }: { p: PointParameters }) {
   const y = (e: number) => top + ph * (1 - (log ? (Math.log10(e) - low) / (high - low) : e / ymax));
   const yticks = log ? Array.from({ length: high - low + 1 }, (_, i) => 10 ** (low + i)) : [0, ymax / 4, ymax / 2, ymax * .75, ymax];
   const points = Array.from({ length: 501 }, (_, i) => { const r = .2 + 9.8 * i / 500; return `${x(r)},${y(illuminance(p, r))}`; }).join(' ');
-  return <section className="point-curve" aria-label="照度随距离变化曲线"><div className="point-curve-heading"><h3>照度与距离</h3><div className="gs-plot-switch"><button aria-pressed={!logarithmic} className={!logarithmic ? 'active' : ''} onClick={() => setLogarithmic(false)}>线性</button><button aria-pressed={logarithmic} className={logarithmic ? 'active' : ''} onClick={() => setLogarithmic(true)}>对数</button></div></div>
+  return <section className="gs-metrics-card point-curve" aria-label="照度随距离变化曲线"><div className="point-curve-heading"><h3>照度与距离</h3><div className="gs-plot-switch"><button aria-pressed={!logarithmic} className={!logarithmic ? 'active' : ''} onClick={() => setLogarithmic(false)}>线性</button><button aria-pressed={logarithmic} className={logarithmic ? 'active' : ''} onClick={() => setLogarithmic(true)}>对数</button></div></div>
     <svg viewBox={`0 0 ${w} ${h}`} role="img" aria-label={`照度距离曲线，当前距离${numberText(p.distanceM)}米，照度${numberText(illuminance(p))}勒克斯`}>
       {yticks.map(t => <g key={t}><line x1={left} x2={w - right} y1={y(t)} y2={y(t)} className="gs-grid"/><text x={left - 8} y={y(t) + 3} textAnchor="end">{numberText(t)}</text></g>)}
       {[.2, 2, 4, 6, 8, 10].map(t => <g key={t}><line x1={x(t)} x2={x(t)} y1={top} y2={h - bottom} className="gs-grid"/><text x={x(t)} y={h - bottom + 18} textAnchor="middle">{t}</text></g>)}
@@ -124,11 +122,9 @@ export default function PointSourceScene({ onDirectory, assistantOpen, onCloseAs
     <div className="gs-heading"><div className="gs-title"><button className="icon-button" aria-label="返回仿真场景库" onClick={onDirectory}><ChevronLeft size={20}/></button><h1>点光源照度与距离</h1></div><div className="gs-heading-actions"><SceneAssistantToggle/><button className={`outline-button${formulaOpen ? " is-formula-open" : ""}`} aria-expanded={formulaOpen} onClick={() => { finish(); setFormulaOpen(open => !open); }}><Sigma size={15}/>实时公式</button><button className="icon-button" aria-label="全屏查看场景" onClick={() => void (document.fullscreenElement ? document.exitFullscreen() : root.current?.requestFullscreen())?.catch(() => setNotice('浏览器未开启全屏。'))}><Maximize size={18}/></button></div></div>
     <div ref={workspace} className="gs-workspace">
       {panelOpen && <><aside className="gs-sidebar" style={{ width: layout.width }} aria-label="点光源参数"><div className="gs-sidebar-title"><h2><Settings2 size={16}/>参数调节</h2><button className="icon-button" aria-label="收起左侧参数" onClick={() => setPanelOpen(false)}><PanelLeftClose size={17}/></button></div><div className="gs-sidebar-scroll">
-        <section><div className="point-equation" dangerouslySetInnerHTML={{ __html: equation }}/>{POINT_FIELDS.map(f => <Parameter key={f.key} field={f} value={p[f.key]} start={start} finish={finish} change={v => change(f.key, v)} marked={marked(f.key)} toggle={() => toggle(f.key)}/>)}<p className="point-label-hint">点击名称，显示或隐藏图中字母</p></section>
-        <section className="gs-readouts point-reading gs-tone-screen"><h3>当前结果</h3><div className="gs-primary-reading"><small><QuantityLabel label="照度" symbol="E" active={marked('illuminance')} onClick={() => toggle('illuminance')}/><button type="button" className="sf-why-btn" title="查看点光源照度的计算公式与实时代入" aria-label="查看照度的计算公式" onClick={() => { finish(); setFormulaOpen(true); }}><Sigma size={12}/></button></small><strong data-testid="point-illuminance">{numberText(e)} <span>lx</span></strong></div><p className="point-label-hint">接收面中心 · 垂直接收</p></section>
-        <details className="point-conditions"><summary>模型条件</summary><p>理想点光源，只计算接收面中心。距离应远大于真实光源尺寸；不含环境光、吸收和反射。</p><p>光强 I：沿接收方向发出的光，单位 cd。照度 E：接收点有多亮，单位 lx。</p><p>接收面颜色仅作明暗示意，不代表整面照度分布。</p></details>
+        <section><h3>光源与距离</h3>{POINT_FIELDS.map(f => <Parameter key={f.key} field={f} value={p[f.key]} start={start} finish={finish} change={v => change(f.key, v)} marked={marked(f.key)} toggle={() => toggle(f.key)}/>)}</section>
       </div><div className="gs-sidebar-footer"><button className="text-button" onClick={reset}><RotateCcw size={14}/>恢复默认</button><span>{saveFailed ? '本机保存不可用' : '已自动保存'}</span></div></aside><div className="gs-panel-resizer" {...layout.separator}/></>}
-      <main className="gs-visual"><div className="gs-toolbar"><div className="gs-toolbar-left">{!panelOpen && <button className="icon-button" aria-label="展开左侧参数" onClick={() => setPanelOpen(true)}><PanelLeftOpen size={17}/></button>}<span className="gfocus-view-title">点光源与接收面</span></div><div className="gs-toolbar-right"><button className="icon-button" aria-label="撤销参数" disabled={!history.past.length && !preview} onClick={() => { finish(); dispatch({ type: 'undo' }); }}><Undo2 size={16}/></button><button className="icon-button" aria-label="重做参数" disabled={!history.future.length} onClick={() => { finish(); dispatch({ type: 'redo' }); }}><Redo2 size={16}/></button>{!resultsOpen && <button className="gs-spot-toggle" onClick={() => setResultsOpen(true)}><ScanLine size={15}/>曲线</button>}</div></div>
+      <main className="gs-visual"><div className="gs-toolbar"><div className="gs-toolbar-left">{!panelOpen && <button className="icon-button" aria-label="展开左侧参数" onClick={() => setPanelOpen(true)}><PanelLeftOpen size={17}/></button>}<span className="gfocus-view-title">点光源与接收面</span></div><div className="gs-toolbar-right"><button className="icon-button" aria-label="撤销参数" disabled={!history.past.length && !preview} onClick={() => { finish(); dispatch({ type: 'undo' }); }}><Undo2 size={16}/></button><button className="icon-button" aria-label="重做参数" disabled={!history.future.length} onClick={() => { finish(); dispatch({ type: 'redo' }); }}><Redo2 size={16}/></button>{!resultsOpen && <button className="gs-spot-toggle" onClick={() => setResultsOpen(true)}><ScanLine size={15}/>结果</button>}</div></div>
         <div ref={plot} className="gs-plot"><svg ref={svg} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="可拖动接收面的二维点光源示意图"
           onPointerMove={event => { const d = drag.current; if (d?.id === event.pointerId) { const box = svg.current!.getBoundingClientRect(); const delta = (event.clientX - d.x) * width / box.width / d.scale; change('distanceM', Number(clamp(d.distance + delta, .2, 10).toFixed(2))); } }}
           onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}>
@@ -151,7 +147,27 @@ export default function PointSourceScene({ onDirectory, assistantOpen, onCloseAs
           {marked('distanceM') && <g className="point-annotation" data-testid="point-annotation-distanceM"><path d={`M${sx} ${cy + screenHalf + 62}H${rx} M${sx} ${cy + screenHalf + 57}v10 M${rx} ${cy + screenHalf + 57}v10`} className="gs-dimension"/><text x={Math.max(sx + 35, (sx + rx) / 2)} y={cy + screenHalf + 86} className="point-symbol" textAnchor="middle">r = {numberText(p.distanceM)} m</text></g>}
         </svg></div><div className="gs-visual-footer"><span>拖动接收面，改变距离</span><span>光线与颜色为示意</span></div>
       </main>
-      {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-sidebar gfocus-results point-results" style={{ width: layout.results.width }} aria-label="结果曲线"><div className="gs-sidebar-title"><h2><ScanLine size={16}/>结果曲线</h2><button className="icon-button" aria-label="收起结果曲线" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-sidebar-scroll"><DistanceCurve p={p}/><section className="point-comparison"><h3>距离加倍</h3><div><span>{numberText(p.distanceM * 2)} m</span><strong>{numberText(e / 4)} <small>lx</small></strong></div><p>光强不变，照度为原来的 ¼</p></section></div></aside></>}
+      {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-clean-results point-results" style={{ width: layout.results.width }} aria-label="实时结果"><div className="gs-sidebar-title"><h2>实时结果</h2><button className="icon-button" aria-label="收起实时结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-clean-results-body">
+        <div className="gs-hero-result-card">
+          <div className="gs-hero-result-head">
+            <QuantityLabel label="照度" symbol="E" active={marked('illuminance')} onClick={() => toggle('illuminance')}/>
+            <button type="button" className="sf-why-btn" title="查看点光源照度的计算公式与实时代入" aria-label="查看照度的计算公式" onClick={() => { finish(); setFormulaOpen(true); }}><Sigma size={12}/></button>
+          </div>
+          <strong className="gs-hero-result-value" data-testid="point-illuminance">{numberText(e)}<span>lx</span></strong>
+          <div className="gs-hero-sub"><span>接收面中心 · 垂直接收</span></div>
+        </div>
+        <DistanceCurve p={p}/>
+        <section className="gs-metrics-card point-comparison" aria-label="距离加倍对比">
+          <h3>距离加倍</h3>
+          <dl className="gs-metrics-list">
+            <div className="gs-tone-screen">
+              <dt><span>{numberText(p.distanceM * 2)} m 处照度</span></dt>
+              <dd>{numberText(e / 4)}<span>lx</span></dd>
+            </div>
+          </dl>
+          <p>光强不变，照度为原来的 ¼</p>
+        </section>
+      </div></aside></>}
     </div><div className="gs-model-strip"><span>理想点光源 · 中心垂直接收</span><span>距离平方反比</span></div>
     {formulaOpen && <SceneFormulaSheet state={pointState(p)} onClose={() => setFormulaOpen(false)}/>}
     {assistantOpen && <aside className="gs-drawer gs-assistant" aria-label="场景AI助手"><button className="gs-assistant-close icon-button" aria-label="关闭场景AI助手" onClick={onCloseAssistant}><X size={18}/></button><AssistantPanel sceneState={pointState(p)} editing={gesture.current || preview !== null} onApplyScene={applyAssistant} onRestoreScene={restoreAssistant}/></aside>}

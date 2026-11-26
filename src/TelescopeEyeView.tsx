@@ -5,7 +5,6 @@ import {telescopeOptics} from './telescopeModel';
 import {TELESCOPE_EYE_QUANTITIES as quantities,telescopeEyeCanMark} from './telescopeEyeQuantities';
 import SceneValue from './SceneValue';
 import SceneQuantityLabel from './SceneQuantityLabel';
-import MicroscopeDetails from './MicroscopeDetails';
 type Controls={selected:ReadonlySet<string>;toggle:(key:string)=>void;canMark:(key:string)=>boolean};
 const Context=createContext<Controls|null>(null);
 export const useTelescopeEye=()=>useContext(Context);
@@ -24,11 +23,7 @@ export function TelescopeEyeResults({state,result,onInspectFormula}:{state:Scene
  return <section className="gs-readouts os-microscope-readouts" aria-label="实时结果"><dl>
  {['pupilDiameter','pupilPosition','acceptedLight','visibleField'].map(key=>{const m=result.metrics.find(m=>m.key===key)!,q=quantities[key];return <div key={key} style={style(q.color)}><dt><TelescopeEyeLabel quantity={key} label={q.label}/></dt><dd data-testid={key==='pupilDiameter'?'telescope-primary':`telescope-metric-${key}`}><SceneValue value={m.value} unit={m.unit}/></dd>{onInspectFormula&&['pupilDiameter','pupilPosition'].includes(key)&&<button type="button" className="sf-why-btn" title={`查看${q.label}的计算公式与实时代入`} aria-label={`查看${q.label}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}</div>;})}
  <div style={style('#62748a')}><dt>出瞳类型</dt><dd>{o.pupilPosition===null?'位于无穷远':o.pupilPosition<0?'镜内虚出瞳':o.pupilPosition===0?'位于目镜处':'镜后实出瞳'}</dd></div>
- </dl><MicroscopeDetails id="telescope-eye-explanation" title="详细说明">
- <p>出瞳是从目镜后看到的通光孔径的像。眼瞳靠近并对准它，通常能接收到更多光；虚出瞳在镜内，眼睛仍留在目镜后。</p>
- <p>η 表示进入眼睛的光束比例，βᵥ 是模型内的水平通光角宽（限 ±3°）。按理想镜片计算，不代表实际视觉亮度。</p>
- {o.eyepieceLimits&&<p>当前目镜口径限制了通光范围。</p>}{result.warnings.map(w=><p key={w} className="os-warning">{w}</p>)}
- </MicroscopeDetails></section>;
+ </dl>{result.warnings.map(w=><p key={w} className="os-warning">{w}</p>)}</section>;
 }
 export function TelescopeEyeAnnotations({state}:{state:SceneState}){
  const c=useTelescopeEye(),p=state.parameters,o=telescopeOptics(p),eyeX=270+p.eyeDistance*3,eyeY=300-p.eyeOffset*12,px=270+(o.pupilPosition??0)*3;

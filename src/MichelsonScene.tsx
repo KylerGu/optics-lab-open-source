@@ -205,7 +205,6 @@ export default function MichelsonScene({ onDirectory, assistantOpen, onCloseAssi
           <div><dt>圆心条纹变化 <i className="gs-quantity-symbol">N</i><small>从初始镜位算起，1 表示一个亮暗周期</small></dt><dd data-testid="michelson-fringe-shift">{fmt(b.fringeShift)}</dd><button type="button" className="sf-why-btn" title="查看条纹移动数的计算公式与实时代入" aria-label="查看条纹移动数的计算公式" onClick={()=>openFormula('michelson-displacement')}><Sigma size={12}/></button></div>
           <div><dt>一个亮暗周期的移镜量<small>只移动一面镜子：λ / 2</small></dt><dd>{fmt(b.oneFringeMoveUm)} μm</dd></div>
         </dl></section></details>
-        <details className="michelson-details"><summary>模型条件</summary><p>单色光，两路等强、同偏振；两镜等效平行，玻璃光程已补偿。</p><p>观察屏在透镜后方一个焦距处；未考虑镜面倾斜。</p><p>移镜距离在装置中放大显示，读数与圆环使用真实数值。</p></details>
       </div></aside></>}
     </div><div className="gs-model-strip"><span>点击带下划线的中文名称，显示或隐藏对应标注</span><span>移镜示意放大 · 圆环按毫米标尺</span></div>
     {formulaOpen&&<SceneFormulaSheet state={michelsonState(p)} selectedFormulaId={activeFormulaId} onSelectFormulaId={setActiveFormulaId} onClose={()=>setFormulaOpen(false)}/>}

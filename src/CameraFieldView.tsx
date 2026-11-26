@@ -5,7 +5,6 @@ import {cameraOptics} from './cameraModel';
 import {CAMERA_FIELD_QUANTITIES} from './cameraFieldQuantities';
 import {CameraQuantityLabel,useCameraPresentation} from './CameraRayPresentation';
 import SceneValue,{displayNumber as numberText} from './SceneValue';
-import MicroscopeDetails from './MicroscopeDetails';
 import {quantityColor} from './scenePresentation';
 
 export function CameraFieldSwitch({onReset}:{onReset:()=>void}){
@@ -28,7 +27,6 @@ export function CameraFieldResults({state,onInspectFormula}:{state:SceneState;on
       {onInspectFormula&&<button type="button" className="sf-why-btn" title={`查看${q.label}的计算公式与实时代入`} aria-label={`查看${q.label}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}
     </div>;})}</dl>
     <p className="os-camera-field-status" data-testid="camera-focus-status">{focused?'已对焦 · 感光面形成倒像':'当前离焦 · 仅示意投影范围'}</p>
-    <MicroscopeDetails id="camera-field-conditions" title="计算条件"><p>绿框中的样品和背景对应感光面图像。两种视图分别缩放；已对焦时调节焦距或物距会跟随对焦，离焦时仅示意投影范围。</p></MicroscopeDetails>
   </section>;
 }
 

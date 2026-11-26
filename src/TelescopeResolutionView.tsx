@@ -4,7 +4,6 @@ import type {SceneState} from './sceneRuntime';
 import {telescopeOptics} from './telescopeModel';
 import SceneValue,{displayNumber} from './SceneValue';
 import SceneQuantityLabel from './SceneQuantityLabel';
-import MicroscopeDetails from './MicroscopeDetails';
 import {quantityColor} from './scenePresentation';
 
 type Selection={selected:ReadonlySet<string>;toggle:(key:string)=>void;canMark:(key:string)=>boolean};
@@ -28,10 +27,7 @@ export function TelescopeResolutionResults({state,onInspectFormula}:{state:Scene
   return <section className="gs-readouts os-microscope-readouts" aria-label="实时结果"><dl>
     {([['resolution','物镜角分辨率',r],['starSeparation','双星角间距',p.starSeparation]] as const).map(([key,label,value])=><div key={key} style={style(quantityColor(key,'telescope'))}><dt><TelescopeResolutionLabel quantity={key} label={label}/></dt><dd data-testid={key==='resolution'?'telescope-primary':'telescope-resolution-separation'}><SceneValue value={value} unit="角秒"/></dd>{onInspectFormula&&key==='resolution'&&<button type="button" className="sf-why-btn" title="查看物镜角分辨率的计算公式与实时代入" aria-label="查看物镜角分辨率的计算公式" onClick={()=>onInspectFormula('resolution')}><Sigma size={12}/></button>}</div>)}
     <div style={style(resolved?'#26836a':'#c16b37')}><dt>分辨状态</dt><dd data-testid="telescope-resolution-status">{!focused?'未对焦':resolved?'达到分辨条件':'未达到分辨条件'}</dd></div>
-  </dl><MicroscopeDetails id="telescope-resolution-explanation" title="详细说明">
-    <p>θᵣ = 1.22 λ / Dₒ（弧度），表示对焦后的理论分辨能力，越小越好；Δθ ≥ θᵣ 时达到瑞利判据，即两颗等亮星点刚好可分辨的标准。1° = 3600 角秒。</p>
-    <p>按理想圆形物镜计算，不含大气、像差和目镜遮挡。下方曲线表示双星中心连线上的亮度；光斑已提亮以显示暗环。</p>
-  </MicroscopeDetails></section>;
+  </dl></section>;
 }
 export function TelescopeResolutionAnnotations({state}:{state:SceneState}){
   const c=useTelescopeResolution(),p=state.parameters,r=telescopeOptics(p).resolution,extent=Math.max(r*4,p.starSeparation*.8),left=400-70*p.starSeparation/extent;
