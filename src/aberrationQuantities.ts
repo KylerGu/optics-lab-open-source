@@ -2,7 +2,7 @@ import {ABERRATION_COLORS,aberrationDimensions,aberrationFocal} from './aberrati
 import type {SceneResult} from './sceneRuntime';
 
 export const ABERRATION_SYMBOLS:Record<string,{base:string;sub?:string;color:string}>={
-  index:{base:'n',color:'#357fc6'},thickness:{base:'t',color:'#62748a'},effectiveFocal:{base:'F',color:'#7955ad'},
+  index:{base:'n',color:'#357fc6'},thickness:{base:'t',color:'#4338ca'},effectiveFocal:{base:'F',color:'#7955ad'},
   backFocal:{base:'BFL',color:'#147f96'},marginalFocus:{base:'L',sub:'m',color:'#b8792e'},
   longitudinalSA:{base:'Δz',sub:'SA',color:'#b14c72'},chromaticShift:{base:'Δz',sub:'RB',color:'#8b5b99'},rmsRadius:{base:'r',sub:'RMS',color:'#26836a'},
   backFocal450:{base:'BFL',sub:'450',color:ABERRATION_COLORS[450]},backFocal550:{base:'BFL',sub:'550',color:ABERRATION_COLORS[550]},backFocal650:{base:'BFL',sub:'650',color:ABERRATION_COLORS[650]},

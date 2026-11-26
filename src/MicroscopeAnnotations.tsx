@@ -17,7 +17,7 @@ export function MicroscopeQuantityLabel({quantity,label}:{quantity:string;label:
   const c=useContext(Context),content=<SceneQuantityLabel model="microscope" label={label} quantity={quantity}/>;
   if(!c||!canAnnotateMicroscope(c.state,c.result,quantity))return content;
   const controls=c.state.parameters.study===0?'microscope-ray-diagram':c.state.parameters.study===2?'microscope-field-diagram':'microscope-performance-diagram';
-  return <button type="button" className="os-quantity-toggle os-microscope-quantity-toggle" style={{color:MICROSCOPE_QUANTITIES[quantity].color}} aria-label={`查看${label.replace(/ [A-Za-z].*$/,'')}图示`} aria-controls={controls} aria-pressed={c.selected.has(quantity)} onClick={()=>c.toggle(quantity)}>{content}</button>;
+  return <button type="button" className="os-quantity-toggle os-microscope-quantity-toggle" aria-label={`查看${label.replace(/ [A-Za-z].*$/,'')}图示`} aria-controls={controls} aria-pressed={c.selected.has(quantity)} onClick={()=>c.toggle(quantity)}>{content}</button>;
 }
 export function MicroscopeDimension({quantity,a,b,value,unit='mm',outside=false,labelOffset}:{quantity:MicroscopeQuantity;a:[number,number];b:[number,number];value:number|null;unit?:string;outside?:boolean;labelOffset?:[number,number]}){
   const c=useContext(Context);

@@ -3,7 +3,7 @@ import type {SceneResult} from './sceneRuntime';
 export const REFRACTION_QUANTITIES={
   angle:{symbol:'θᵢ',color:'#c16b37'},n1:{symbol:'n₁',color:'#357fc6'},n2:{symbol:'n₂',color:'#147f96'},
   reflectedAngle:{symbol:'θᵣ',color:'#7955ad'},transmittedAngle:{symbol:'θₜ',color:'#26836a'},criticalAngle:{symbol:'θc',color:'#a67916'},R:{symbol:'R',color:'#a55b82'},T:{symbol:'T',color:'#2b91a3'},
-  n:{symbol:'n',color:'#357fc6'},outside:{symbol:'n₀',color:'#62748a'},apex:{symbol:'A',color:'#a67916'},r1:{symbol:'r₁',color:'#147f96'},r2:{symbol:'r₂',color:'#7955ad'},exitAngle:{symbol:'e',color:'#26836a'},deviation:{symbol:'δ',color:'#b14c72'},minimumDeviation:{symbol:'δₛ',color:'#667b94'},
+  n:{symbol:'n',color:'#357fc6'},outside:{symbol:'n₀',color:'#4338ca'},apex:{symbol:'A',color:'#a67916'},r1:{symbol:'r₁',color:'#147f96'},r2:{symbol:'r₂',color:'#7955ad'},exitAngle:{symbol:'e',color:'#26836a'},deviation:{symbol:'δ',color:'#b14c72'},minimumDeviation:{symbol:'δₛ',color:'#0e7490'},
 } as const;
 export type RefractionQuantity=Exclude<keyof typeof REFRACTION_QUANTITIES,'R'|'T'|'minimumDeviation'>;
 export const refractionSymbol=(key:keyof typeof REFRACTION_QUANTITIES,model:string)=>key==='angle'&&model==='prism'?'i':REFRACTION_QUANTITIES[key].symbol;

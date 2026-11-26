@@ -2,7 +2,7 @@ import type {SceneResult,SceneState} from './sceneRuntime';
 
 export const MICROSCOPE_QUANTITIES={
   f1:{symbol:'fₒ',color:'#357fc6'},f2:{symbol:'fₑ',color:'#8a5eac'},tubeF:{symbol:'fₜ',color:'#147f96'},
-  u:{symbol:'u',color:'#c16b37'},d:{symbol:'d',color:'#62748a'},h:{symbol:'h',color:'#a67916'},
+  u:{symbol:'u',color:'#c16b37'},d:{symbol:'d',color:'#4338ca'},h:{symbol:'h',color:'#a67916'},
   v1:{symbol:'v₁',color:'#198e98'},v:{symbol:'v₂',color:'#26836a'},focusOffset:{symbol:'Δu',color:'#bb526a'},
   fieldWidth:{symbol:'W',color:'#26836a'},fieldHeight:{symbol:'H',color:'#357fc6'},fieldDiagonal:{symbol:'L',color:'#8a5eac'},fieldDiameter:{symbol:'D',color:'#26836a'},
   separation:{symbol:'s',color:'#c16b37'},resolution:{symbol:'rₓᵧ',color:'#357fc6'},depth:{symbol:'DOF',color:'#26836a'},halfDepth:{symbol:'Δz',color:'#8a5eac'},defocus:{symbol:'z',color:'#c16b37'},

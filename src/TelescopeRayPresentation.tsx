@@ -32,16 +32,25 @@ export function TelescopeQuantityLabel({quantity,label}:{quantity:string;label:s
 }
 export function TelescopeRayResults({result,onInspectFormula}:{result:SceneResult;onInspectFormula?:(key:string)=>void}){
   const o=telescopeOptics(result.input.parameters),metric=(key:string)=>result.metrics.find(m=>m.key===key)!;
-  const row=(key:string,label:string)=>{const m=metric(key),clean=label.replace(/ [A-Za-zθ′].*$/,'');return <div key={key} style={{'--quantity-color':quantityColor(key,'telescope')} as CSSProperties}><dt><TelescopeQuantityLabel quantity={key} label={label}/></dt><dd data-testid={key==='angularM'?'telescope-primary':`telescope-metric-${key}`}><SceneValue value={key==='angularM'&&m.value!==null?Math.abs(m.value):m.value} unit={m.unit}/></dd>{onInspectFormula&&['angularM','centralAngle','afocalLength'].includes(key)&&<button type="button" className="sf-why-btn" title={`查看${clean}的计算公式与实时代入`} aria-label={`查看${clean}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}</div>;};
-  return <section className="gs-readouts os-microscope-readouts os-telescope-ray-results" aria-label="实时结果"><dl>
-    {row('angularM','目视放大倍数 M')}
-    {row('centralAngle','主光线出射角 θ′')}
-    {row('afocalLength','平行出射所需间距')}
-    {row('angularSpread','出射方向差')}
-    <div style={{'--quantity-color':'#8a5eac'} as CSSProperties}><dt>成像方向</dt><dd>{o.afocal?(o.M!<0?'倒像':'正像'):'—'}</dd></div>
-    <div style={{'--quantity-color':o.afocal?'#26836a':'#c16b37'} as CSSProperties}><dt>对焦状态</dt><dd data-testid="telescope-focus-status">{o.afocal?'已对焦':'未对焦'}</dd></div>
-  </dl>
-  {result.warnings.filter(w=>!w.startsWith('两镜间距偏离')).map(w=><p className="os-warning" key={w}>{w}</p>)}</section>;
+  const primary=metric('angularM');
+  const row=(key:string,label:string)=>{const m=metric(key),clean=label.replace(/ [A-Za-zθ′].*$/,'');return <div key={key} style={{'--quantity-color':quantityColor(key,'telescope')} as CSSProperties}><dt><TelescopeQuantityLabel quantity={key} label={label}/></dt><dd data-testid={`telescope-metric-${key}`}><SceneValue value={m.value} unit={m.unit}/></dd>{onInspectFormula&&['centralAngle','afocalLength'].includes(key)&&<button type="button" className="sf-why-btn" title={`查看${clean}的计算公式与实时代入`} aria-label={`查看${clean}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}</div>;};
+  return <section className="gs-readouts os-microscope-readouts os-telescope-ray-results" aria-label="实时结果">
+    <div className="gs-hero-result-card os-hero-card" style={{'--quantity-color':quantityColor('angularM','telescope')} as CSSProperties}>
+      <div className="gs-hero-result-head">
+        <TelescopeQuantityLabel quantity="angularM" label="目视放大倍数 M"/>
+        {onInspectFormula&&<button type="button" className="sf-why-btn" title="查看目视放大倍数的计算公式与实时代入" aria-label="查看目视放大倍数的计算公式" onClick={()=>onInspectFormula('angularM')}><Sigma size={12}/></button>}
+      </div>
+      <strong className="gs-hero-result-value" data-testid="telescope-primary"><SceneValue value={primary.value!==null?Math.abs(primary.value):null} unit={primary.unit}/></strong>
+    </div>
+    <dl>
+      {row('centralAngle','主光线出射角 θ′')}
+      {row('afocalLength','平行出射所需间距')}
+      {row('angularSpread','出射方向差')}
+      <div style={{'--quantity-color':'#7c3aed'} as CSSProperties}><dt>成像方向</dt><dd>{o.afocal?(o.M!<0?'倒像':'正像'):'—'}</dd></div>
+      <div style={{'--quantity-color':o.afocal?'#1f7a61':'#b45309'} as CSSProperties}><dt>对焦状态</dt><dd data-testid="telescope-focus-status">{o.afocal?'已对焦':'未对焦'}</dd></div>
+    </dl>
+    {result.warnings.filter(w=>!w.startsWith('两镜间距偏离')).map(w=><p className="os-warning" key={w}>{w}</p>)}
+  </section>;
 }
 
 export function TelescopeRayOptics({state,result,x,y,width,height}:{state:SceneState;result:SceneResult;x:(n:number)=>number;y:(n:number)=>number;width:number;height:number}){

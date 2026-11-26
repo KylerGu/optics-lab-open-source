@@ -7,7 +7,7 @@ export function MirrorQuantityLabel({label,quantity,selected,onToggle}:{label:st
   const content=<SceneQuantityLabel label={label} quantity={quantity} model="mirror"/>;
   if(!(quantity in MIRROR_QUANTITIES))return content;
   const key=quantity as MirrorQuantity;
-  return <button type="button" className="os-quantity-toggle" style={{color:MIRROR_QUANTITIES[key].color}} aria-label={`查看${label.replace(/ [A-Za-z].*$/,'')}图示`} aria-pressed={selected.has(key)} aria-controls="mirror-ray-diagram" onClick={()=>onToggle(key)}>{content}</button>;
+  return <button type="button" className="os-quantity-toggle" aria-label={`查看${label.replace(/ [A-Za-z].*$/,'')}图示`} aria-pressed={selected.has(key)} aria-controls="mirror-ray-diagram" onClick={()=>onToggle(key)}>{content}</button>;
 }
 export default function MirrorAnnotations({result,selected,x,y,width,height}:{result:SceneResult;selected:ReadonlySet<MirrorQuantity>;x:(n:number)=>number;y:(n:number)=>number;width:number;height:number}){
   const cx=(n:number)=>Math.max(40,Math.min(width-40,n)),cy=(n:number)=>Math.max(50,Math.min(height-45,n)),axis=cy(y(0));

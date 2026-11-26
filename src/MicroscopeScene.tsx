@@ -104,26 +104,35 @@ export function MicroscopeObservation({state,result,variant='panel'}:{state:Scen
   </div>;
 }
 
-// Eye observation uses one shared readout list so all quantities have equal weight.
+// Eye observation promotes primary magnification to a Hero card above crisp secondary rows.
 export function MicroscopeEyeResults({result,onInspectFormula}:{result:SceneResult;onInspectFormula?:(key:string)=>void}) {
   const metric=(key:string)=>result.metrics.find(m=>m.key===key);
   const angular=metric('angularM')?.value??null, magnification=angular??metric('m')?.value??null;
   const symbols:Record<string,string>={objectiveM:'mₒ',angularM:'M',m:'m',equivalentFocal:'F',matrixB:'B',matrixD:'D'};
-  const colors:Record<string,string>={objectiveM:'#a67916',angularM:'#8a5eac',fieldDiameter:'#357fc6',m:'#bb526a',equivalentFocal:'#62748a',matrixB:'#956b45',matrixD:'#647c40'};
+  const colors:Record<string,string>={objectiveM:'#b45309',angularM:'#7c3aed',fieldDiameter:'#2563eb',m:'#be185d',equivalentFocal:'#2563eb',matrixB:'#b45309',matrixD:'#0e7490'};
+  const primaryLabel=angular!==null?'目视放大倍数':'投影尺寸放大率';
+  const primarySymbol=angular===null?'|m|':'M';
+  const primaryValue=magnification===null?null:Math.abs(magnification);
   const row=(key:string)=>{
     const item=metric(key);if(!item)return null;
-    const label=key==='angularM'?(angular!==null?'目视放大倍数':'投影尺寸放大率'):item.label;
-    const symbol=key==='angularM'&&angular===null?'|m|':symbols[key];
-    const value=key==='angularM'?(magnification===null?null:Math.abs(magnification)):item.value;
+    const label=item.label;
+    const symbol=symbols[key];
     const cleanLabel=label.replace(/ [A-Za-z].*$/,'');
     return <div key={key} style={{'--quantity-color':colors[key]??quantityColor(key,'microscope')} as CSSProperties}>
       <dt>{symbol?<>{cleanLabel}<span className="gs-quantity-symbol">{symbol}</span></>:<MicroscopeQuantityLabel label={label} quantity={key}/>}</dt>
-      <dd data-testid={`scene-metric-${key}`}>{key==='v'&&value===null?'无穷远':<SceneValue value={value} unit={item.unit}/>}</dd>
-      {onInspectFormula&&['angularM','fieldDiameter','objectiveM'].includes(key)&&<button type="button" className="sf-why-btn" title={`查看${cleanLabel}的计算公式与实时代入`} aria-label={`查看${cleanLabel}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}
+      <dd data-testid={`scene-metric-${key}`}>{key==='v'&&item.value===null?'无穷远':<SceneValue value={item.value} unit={item.unit}/>}</dd>
+      {onInspectFormula&&['fieldDiameter','objectiveM'].includes(key)&&<button type="button" className="sf-why-btn" title={`查看${cleanLabel}的计算公式与实时代入`} aria-label={`查看${cleanLabel}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}
     </div>;
   };
   return <section className="gs-readouts os-microscope-readouts os-microscope-eye-results" aria-label="实时结果">
-    <dl>{['v1','v','objectiveM','angularM','fieldDiameter'].map(row)}</dl>
+    <div className="gs-hero-result-card os-hero-card" style={{'--quantity-color':colors.angularM} as CSSProperties}>
+      <div className="gs-hero-result-head">
+        <span>{primaryLabel}<span className="gs-quantity-symbol">{primarySymbol}</span></span>
+        {onInspectFormula&&<button type="button" className="sf-why-btn" title={`查看${primaryLabel}的计算公式与实时代入`} aria-label={`查看${primaryLabel}的计算公式`} onClick={()=>onInspectFormula('angularM')}><Sigma size={12}/></button>}
+      </div>
+      <strong className="gs-hero-result-value" data-testid="scene-metric-angularM"><SceneValue value={primaryValue} unit="倍"/></strong>
+    </div>
+    <dl>{['v1','v','objectiveM','fieldDiameter'].map(row)}</dl>
     <MicroscopeDetails id="eye-ray-calculations" title="详细计算结果"><dl>{['m','equivalentFocal','matrixB','matrixD'].map(row)}</dl>
       {metric('equivalentFocal')?.note&&<p>{metric('equivalentFocal')!.note}</p>}
     </MicroscopeDetails>
@@ -135,20 +144,27 @@ export function MicroscopeCameraResults({result,onInspectFormula}:{result:SceneR
   const p=result.input.parameters,metric=(key:string)=>result.metrics.find(m=>m.key===key);
   const magnification=metric('cameraM')?.value??null;
   const symbols:Record<string,string>={objectiveM:'mₒₜ',cameraM:'M',displayM:'Mₛ'};
-  const colors:Record<string,string>={objectiveM:'#a67916',cameraM:'#956b45',fieldWidth:'#198e98',displayM:'#62748a'};
+  const colors:Record<string,string>={objectiveM:'#b45309',cameraM:'#7c3aed',fieldWidth:'#0e7490',displayM:'#4338ca'};
+  const primaryValue=magnification!==null?Math.abs(magnification):null;
   const row=(key:string)=>{
     const item=key==='displayM'?{label:'屏幕尺寸倍率',value:magnification===null?null:Math.abs(magnification)*p.displayWidth/p.sensorW,unit:'倍'}:metric(key);
     if(!item)return null;
-    const value=key==='cameraM'&&item.value!==null?Math.abs(item.value):item.value;
     return <div key={key} style={{'--quantity-color':colors[key]??quantityColor(key,'microscope')} as CSSProperties}>
       <dt>{symbols[key]?<>{item.label}<span className="gs-quantity-symbol">{symbols[key]}</span></>:<MicroscopeQuantityLabel label={item.label} quantity={key}/>}</dt>
-      <dd data-testid={`scene-metric-${key}`}>{key==='v'&&value===null?'无穷远':<SceneValue value={value} unit={item.unit}/>}</dd>
-      {onInspectFormula&&['cameraM','fieldWidth','fieldHeight'].includes(key)&&<button type="button" className="sf-why-btn" title={`查看${item.label}的计算公式与实时代入`} aria-label={`查看${item.label}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}
-      {key==='cameraM'&&<p className="os-metric-note" data-testid="microscope-camera-magnification-relation">对焦时：{numberText(Math.abs(metric('objectiveM')?.value??0))} × 转接 {numberText(p.adapter)} = {numberText(value)} 倍</p>}
+      <dd data-testid={`scene-metric-${key}`}>{key==='v'&&item.value===null?'无穷远':<SceneValue value={item.value} unit={item.unit}/>}</dd>
+      {onInspectFormula&&['fieldWidth','fieldHeight'].includes(key)&&<button type="button" className="sf-why-btn" title={`查看${item.label}的计算公式与实时代入`} aria-label={`查看${item.label}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}
     </div>;
   };
   return <section className="gs-readouts os-microscope-readouts os-microscope-camera-results" aria-label="实时结果">
-    <dl>{['objectiveM','v','focusOffset','cameraM','fieldWidth','fieldHeight','fieldDiagonal','displayM'].map(row)}</dl>
+    <div className="gs-hero-result-card os-hero-card" style={{'--quantity-color':colors.cameraM} as CSSProperties}>
+      <div className="gs-hero-result-head">
+        <span>相机光学放大率<span className="gs-quantity-symbol">M</span></span>
+        {onInspectFormula&&<button type="button" className="sf-why-btn" title="查看相机光学放大率的计算公式与实时代入" aria-label="查看相机光学放大率的计算公式" onClick={()=>onInspectFormula('cameraM')}><Sigma size={12}/></button>}
+      </div>
+      <strong className="gs-hero-result-value" data-testid="scene-metric-cameraM"><SceneValue value={primaryValue} unit="倍"/></strong>
+      <div className="gs-hero-sub" data-testid="microscope-camera-magnification-relation"><span>对焦时：{numberText(Math.abs(metric('objectiveM')?.value??0))} × 转接 {numberText(p.adapter)} = {numberText(primaryValue)} 倍</span></div>
+    </div>
+    <dl>{['objectiveM','v','focusOffset','fieldWidth','fieldHeight','fieldDiagonal','displayM'].map(row)}</dl>
     {result.warnings.filter(w=>!w.includes('未对焦')).map(w=><p className="os-warning" key={w}>{w.includes('近轴近似')?'光线倾角较大，结果为近似值。':w}</p>)}
   </section>;
 }
@@ -157,12 +173,16 @@ export function MicroscopeFieldResults({result,onInspectFormula}:{result:SceneRe
   const p=result.input.parameters,camera=p.mode===1;
   const metric=(key:string)=>result.metrics.find(m=>m.key===key)?.value??null;
   const angular=metric('angularM'),magnification=camera?metric('cameraM'):angular??metric('m');
+  const title=camera?'相机光学放大倍数':angular!==null?'目视放大倍数':'投影尺寸放大率';
   return <section className="gs-readouts os-microscope-readouts os-microscope-field-results" aria-label="实时结果">
-    <dl><div style={{'--quantity-color':camera?'#956b45':'#8a5eac'} as CSSProperties}>
-      <dt>{camera?'相机光学放大倍数':angular!==null?'目视放大倍数':'投影尺寸放大率'}<span className="gs-quantity-symbol">{camera?'|M|':angular!==null?'M':'|m|'}</span></dt>
-      <dd data-testid="scene-metric-field-magnification"><SceneValue value={magnification===null?null:Math.abs(magnification)} unit="倍"/></dd>
-      {onInspectFormula&&<button type="button" className="sf-why-btn" title="查看放大倍数的计算公式与实时代入" aria-label="查看放大倍数的计算公式" onClick={()=>onInspectFormula(camera?'cameraM':'angularM')}><Sigma size={12}/></button>}
-    </div>{(camera?['fieldWidth','fieldHeight']:['fieldDiameter']).map(key=>{
+    <div className="gs-hero-result-card os-hero-card" style={{'--quantity-color':'#7c3aed'} as CSSProperties}>
+      <div className="gs-hero-result-head">
+        <span>{title}<span className="gs-quantity-symbol">{camera?'|M|':angular!==null?'M':'|m|'}</span></span>
+        {onInspectFormula&&<button type="button" className="sf-why-btn" title="查看放大倍数的计算公式与实时代入" aria-label="查看放大倍数的计算公式" onClick={()=>onInspectFormula(camera?'cameraM':'angularM')}><Sigma size={12}/></button>}
+      </div>
+      <strong className="gs-hero-result-value" data-testid="scene-metric-field-magnification"><SceneValue value={magnification===null?null:Math.abs(magnification)} unit="倍"/></strong>
+    </div>
+    <dl>{(camera?['fieldWidth','fieldHeight']:['fieldDiameter']).map(key=>{
       const item=result.metrics.find(m=>m.key===key);return item&&<div key={key} style={{'--quantity-color':quantityColor(key,'microscope')} as CSSProperties}>
         <dt><MicroscopeQuantityLabel label={item.label} quantity={key}/></dt><dd data-testid={`scene-metric-${key}`}><SceneValue value={item.value} unit={item.unit}/></dd>
         {onInspectFormula&&<button type="button" className="sf-why-btn" title={`查看${item.label}的计算公式与实时代入`} aria-label={`查看${item.label}的计算公式`} onClick={()=>onInspectFormula(key)}><Sigma size={12}/></button>}

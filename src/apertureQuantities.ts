@@ -2,7 +2,7 @@ import type {SceneResult} from './sceneRuntime';
 import {apertureGeometry} from './apertureModel';
 
 export const APERTURE_QUANTITIES={
-  f:{symbol:'f',color:'#357fc6'},u:{symbol:'u',color:'#c16b37'},lensD:{symbol:'Dₗ',color:'#a67916'},stopD:{symbol:'Dₛ',color:'#be5057'},z:{symbol:'zₛ',color:'#62748a'},h:{symbol:'h',color:'#ad4c87'},
+  f:{symbol:'f',color:'#357fc6'},u:{symbol:'u',color:'#c16b37'},lensD:{symbol:'Dₗ',color:'#a67916'},stopD:{symbol:'Dₛ',color:'#be5057'},z:{symbol:'zₛ',color:'#4338ca'},h:{symbol:'h',color:'#ad4c87'},
   v:{symbol:'v',color:'#26836a'},entrancePosition:{symbol:'zₚ',color:'#7955ad'},entranceDiameter:{symbol:'Dₚ',color:'#14878b'},exitPosition:{symbol:'zₚ′',color:'#535cb5'},exitDiameter:{symbol:'Dₚ′',color:'#b65f75'},acceptedWidth:{symbol:'W',color:'#728025'},throughput:{symbol:'η',color:'#38758c'},
 } as const;
 export type ApertureQuantity=Exclude<keyof typeof APERTURE_QUANTITIES,'throughput'>;

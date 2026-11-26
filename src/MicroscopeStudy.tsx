@@ -73,17 +73,29 @@ export function MicroscopeStudyDiagram({state,view,onView,onPreview,onStart,onCo
 export function MicroscopePerformanceResults({state,onInspectFormula}:{state:SceneState;result:SceneResult;onInspectFormula?:(key:string)=>void}) {
   const p=state.parameters,a=microscopePerformance(state),depth=p.study===3;
   if(!depth)return <section className="gs-readouts os-microscope-readouts os-microscope-resolution-results" aria-label="实时结果">
-    <dl>{[{key:'resolution',label:'横向分辨率',value:a.resolution,color:'#357fc6'},{key:'separation',label:'两点间距',value:p.separation,color:'#c16b37'}].map(item=><div key={item.key} style={{'--quantity-color':item.color} as CSSProperties}>
-      <dt><MicroscopeQuantityLabel label={item.label} quantity={item.key}/></dt><dd data-testid={item.key==='resolution'?'microscope-performance-primary':'scene-metric-separation'}><SceneValue value={item.value} unit="µm"/></dd>
-      {onInspectFormula&&item.key==='resolution'&&<button type="button" className="sf-why-btn" title="查看横向分辨率的计算公式与实时代入" aria-label="查看横向分辨率的计算公式" onClick={()=>onInspectFormula('resolution')}><Sigma size={12}/></button>}
-    </div>)}</dl>
-    <p>{p.separation>=a.resolution?'达到瑞利分辨判据':'未达到瑞利分辨判据'}</p>
+    <div className="gs-hero-result-card os-hero-card" style={{'--quantity-color':'#2563eb'} as CSSProperties}>
+      <div className="gs-hero-result-head">
+        <MicroscopeQuantityLabel label="横向分辨率" quantity="resolution"/>
+        {onInspectFormula&&<button type="button" className="sf-why-btn" title="查看横向分辨率的计算公式与实时代入" aria-label="查看横向分辨率的计算公式" onClick={()=>onInspectFormula('resolution')}><Sigma size={12}/></button>}
+      </div>
+      <strong className="gs-hero-result-value" data-testid="microscope-performance-primary"><SceneValue value={a.resolution} unit="µm"/></strong>
+      <div className="gs-hero-sub"><span>{p.separation>=a.resolution?'达到瑞利分辨判据':'未达到瑞利分辨判据'}</span></div>
+    </div>
+    <dl><div style={{'--quantity-color':'#c16b37'} as CSSProperties}>
+      <dt><MicroscopeQuantityLabel label="两点间距" quantity="separation"/></dt><dd data-testid="scene-metric-separation"><SceneValue value={p.separation} unit="µm"/></dd>
+    </div></dl>
   </section>;
   return <section className="gs-readouts os-microscope-readouts os-microscope-depth-results" aria-label="实时结果">
-    <dl>{[{key:'depth',label:'景深估计',value:a.depth,color:'#26836a'},{key:'halfDepth',label:'焦平面上下',value:a.depth/2,color:'#8a5eac'},{key:'defocus',label:'样品位置',value:microscopeFocusDistance(p)===null?null:p.defocus,color:'#c16b37'}].map(item=><div key={item.key} style={{'--quantity-color':item.color} as CSSProperties}>
-      <dt><MicroscopeQuantityLabel label={item.label} quantity={item.key}/></dt><dd data-testid={item.key==='depth'?'microscope-performance-primary':`scene-metric-${item.key}`}>{item.key==='halfDepth'&&'± '}<SceneValue value={item.value} unit="µm"/></dd>
-      {onInspectFormula&&item.key==='depth'&&<button type="button" className="sf-why-btn" title="查看景深估计的计算公式与实时代入" aria-label="查看景深估计的计算公式" onClick={()=>onInspectFormula('depth')}><Sigma size={12}/></button>}
-    </div>)}{[{key:'diffractionDepth',label:'衍射项',symbol:'d',value:a.diffraction,color:'#357fc6'},{key:'geometricDepth',label:'采样项',symbol:'s',value:a.geometric,color:'#a67916'}].map(item=><div key={item.key} style={{'--quantity-color':item.color} as CSSProperties}>
+    <div className="gs-hero-result-card os-hero-card" style={{'--quantity-color':'#1f7a61'} as CSSProperties}>
+      <div className="gs-hero-result-head">
+        <MicroscopeQuantityLabel label="景深估计" quantity="depth"/>
+        {onInspectFormula&&<button type="button" className="sf-why-btn" title="查看景深估计的计算公式与实时代入" aria-label="查看景深估计的计算公式" onClick={()=>onInspectFormula('depth')}><Sigma size={12}/></button>}
+      </div>
+      <strong className="gs-hero-result-value" data-testid="microscope-performance-primary"><SceneValue value={a.depth} unit="µm"/></strong>
+    </div>
+    <dl>{[{key:'halfDepth',label:'焦平面上下',value:a.depth/2,color:'#7c3aed'},{key:'defocus',label:'样品位置',value:microscopeFocusDistance(p)===null?null:p.defocus,color:'#c16b37'}].map(item=><div key={item.key} style={{'--quantity-color':item.color} as CSSProperties}>
+      <dt><MicroscopeQuantityLabel label={item.label} quantity={item.key}/></dt><dd data-testid={`scene-metric-${item.key}`}>{item.key==='halfDepth'&&'± '}<SceneValue value={item.value} unit="µm"/></dd>
+    </div>)}{[{key:'diffractionDepth',label:'衍射项',symbol:'d',value:a.diffraction,color:'#2563eb'},{key:'geometricDepth',label:'采样项',symbol:'s',value:a.geometric,color:'#b45309'}].map(item=><div key={item.key} style={{'--quantity-color':item.color} as CSSProperties}>
       <dt>{item.label}<span className="gs-quantity-symbol">DOF<sub>{item.symbol}</sub></span></dt><dd data-testid={`scene-metric-${item.key}`}><SceneValue value={item.value} unit="µm"/></dd>
     </div>)}</dl>
   </section>;
