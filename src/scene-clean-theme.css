@@ -73,7 +73,7 @@
 
 /* Left-aligned colored-dot group headings in parameter sidebars */
 .gaussian-scene.gaussian-scene:not(.gs-clean-gaussian)
-  .gs-sidebar:not(.gfocus-results):not(.fiber-results)
+  .gs-sidebar:not(.gfocus-results):not(.fiber-results):not(.os-result)
   .gs-sidebar-scroll > section > h3 {
   display: flex;
   align-items: center;
@@ -87,7 +87,7 @@
 }
 
 .gaussian-scene.gaussian-scene:not(.gs-clean-gaussian)
-  .gs-sidebar:not(.gfocus-results):not(.fiber-results)
+  .gs-sidebar:not(.gfocus-results):not(.fiber-results):not(.os-result)
   .gs-sidebar-scroll > section > h3::before {
   content: '';
   width: 6px;
@@ -98,13 +98,13 @@
 }
 
 .gaussian-scene.gaussian-scene:not(.gs-clean-gaussian)
-  .gs-sidebar:not(.gfocus-results):not(.fiber-results)
+  .gs-sidebar:not(.gfocus-results):not(.fiber-results):not(.os-result)
   .gs-sidebar-scroll > section:nth-of-type(even) > h3::before {
   background: #1f7a61;
 }
 
 .gaussian-scene.gaussian-scene:not(.gs-clean-gaussian)
-  .gs-sidebar:not(.gfocus-results):not(.fiber-results)
+  .gs-sidebar:not(.gfocus-results):not(.fiber-results):not(.os-result)
   .gs-sidebar-scroll > section.gs-readouts > h3::before {
   display: none;
 }
@@ -386,11 +386,15 @@
 /* Right result panel & readout hierarchy */
 .gaussian-scene.gaussian-scene .os-result {
   background: #ffffff;
-  padding: 16px 15px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #e2e9f2;
+  border-radius: 14px;
+  box-shadow: 0 2px 12px rgba(24, 49, 76, 0.04);
 }
 
-.gaussian-scene.gaussian-scene .os-result-resizer {
-  border-left: 1px solid #eef3f8;
+.gaussian-scene.gaussian-scene .os-result .os-result-scroll {
+  padding: 14px 15px 16px;
 }
 
 .gaussian-scene.gaussian-scene .gfocus-results .gs-primary-reading,
