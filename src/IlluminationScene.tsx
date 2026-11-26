@@ -152,7 +152,7 @@ export default function IlluminationScene({ onDirectory, assistantOpen, onCloseA
             {marker('illuminance', <text x={clamp(mx(p.observationXM) + 14, mapLeft + 72, mapLeft + side - 68)} y={clamp(my(p.observationYM) - 19, mapTop + 21, mapTop + side - 18)} textAnchor="middle" className="illumination-symbol illumination-observation-symbol">E = {numberText(b.observation.value)} lx</text>)}
             <rect x={mapLeft + side + 20} y={mapTop + 24} width={10} height={side - 48} fill={`url(#${uid}-color)`}/><text x={mapLeft + side + 35} y={mapTop + 29}>{colorMax}</text><text x={mapLeft + side + 35} y={mapTop + side - 23}>0</text><text x={mapLeft + side + 17} y={mapTop + side - 5}>lx</text>
           </svg></div>
-        </div><div className="gs-visual-footer"><span>拖动灯体、方向点或观察点</span><span>虚线为观察线</span></div>
+        </div>
       </main>
       {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-clean-results illumination-results" style={{ width: layout.results.width }} aria-label="照明结果"><div className="gs-sidebar-title"><h2>实时结果</h2><button className="icon-button" aria-label="收起照明结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-clean-results-body">
         <div className="gs-hero-result-card">

@@ -194,7 +194,8 @@ export default function GaussianExpanderScene({ onDirectory, onExplore, assistan
             {beam.intermediateWaist && visible(beam.middle.waistPositionMm) && <text className="gs-annotation-symbol" x={labelX(beam.middle.waistPositionMm)} y={height - 23} textAnchor="middle" style={{ fill: '#8a5eac' }}>中间束腰</text>}
             <GaussianExpanderAnnotations parameters={p} beam={beam} layers={annotations} width={width} height={height} margin={margin} x={x} y={y} clipId={`${uid}-clip`}/>
           </svg>
-        </div><div className="gs-visual-footer"><div className="gs-plot-controls"><button className="icon-button" aria-label="缩小传播图" disabled={zoom <= .25} onClick={() => adjustZoom(1 / 1.35)}><Minus size={16}/></button><span>{fmt(zoom, 2)}×</span><button className="icon-button" aria-label="放大传播图" disabled={zoom >= 16} onClick={() => adjustZoom(1.35)}><Plus size={16}/></button></div></div>
+          {Math.abs(zoom - 1) > 0.01 && <button type="button" className="gs-float-view-reset" aria-label="复位传播图视野" onClick={() => { setView(fitView(p)); setZoom(1); }}><RotateCcw size={13}/>复位 1×</button>}
+        </div>
       </main>
       {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-clean-results" style={{ width: layout.results.width }} aria-label="扩束结果"><div className="gs-sidebar-title"><h2>实时结果</h2><button className="icon-button" aria-label="收起扩束结果" onClick={() => setResultsOpen(false)}><X size={17}/></button></div><div className="gs-clean-results-body">
         <div className="gs-hero-result-card gs-tone-output">

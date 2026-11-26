@@ -349,11 +349,11 @@ export default function GaussianScene({ assistantOpen, onCloseAssistant, onExplo
               {!resultsOpen && <button className="icon-button" aria-label="展开实时结果" title="展开实时结果" onClick={() => setResultsOpen(true)}><PanelRightOpen size={15} /></button>}
             </div>
 
-            <div className="gs-clean-floating-zoom">
-              <button className="icon-button" aria-label="缩小传播图" disabled={zoom <= 1} onClick={() => changeZoom(zoom / 1.35)}><Minus size={15} /></button>
-              <span>{display(zoom, 2)}×</span>
-              <button className="icon-button" aria-label="放大传播图" disabled={zoom >= 16} onClick={() => changeZoom(zoom * 1.35)}><Plus size={15} /></button>
-            </div>
+            {(zoom > 1.001 || viewOffset > 0.001) && (
+              <button type="button" className="gs-float-view-reset" aria-label="复位传播图视野" onClick={() => { setZoom(1); setViewOffset(0); }}>
+                <RotateCcw size={13} />复位 1×
+              </button>
+            )}
 
             <svg ref={svg} width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img" aria-label="高斯光束传播图，束腰中心和观察平面可拖动" data-view-start-mm={startMm} data-view-span-mm={viewSpan} onPointerMove={onMove} onPointerUp={endDrag} onPointerCancel={endDrag} onLostPointerCapture={endDrag}
               onPointerDown={event => { if (event.button === 0 && zoom > 1) { drag.current = { pointerId: event.pointerId, field: 'pan', initialX: event.clientX, initialStart: viewOffset, offset: 0, spanMm: viewSpan, startMm }; event.currentTarget.setPointerCapture(event.pointerId); } }}>
