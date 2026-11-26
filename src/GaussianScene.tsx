@@ -1,6 +1,6 @@
 import SceneAssistantToggle from './SceneAssistantToggle';
 import { useCallback, useEffect, useId, useReducer, useRef, useState, type PointerEvent as ReactPointerEvent, type CSSProperties } from 'react';
-import { ChevronLeft, Copy, Maximize, Minus, PanelLeftClose, PanelLeftOpen, PanelRightOpen, Plus, Redo2, RotateCcw, Settings2, Sigma, Sparkles, Undo2, X } from 'lucide-react';
+import { ChevronLeft, Copy, Maximize, Minus, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Plus, Redo2, RotateCcw, Settings2, Sigma, Sparkles, Undo2, X } from 'lucide-react';
 import SceneAssistant from './SceneAssistant';
 import { FormulaSheet, type GaussianAnnotationKey } from './FormulaKnowledge';
 import type { FormulaId } from './formulaCatalog';
@@ -346,7 +346,7 @@ export default function GaussianScene({ assistantOpen, onCloseAssistant, onExplo
             <div className="gs-clean-floating-right">
               <button className="icon-button" aria-label="撤销场景调参" title="撤销 (Ctrl+Z)" disabled={!history.past.length} onClick={() => { finish(); dispatch({ type: 'undo' }); }}><Undo2 size={15} /></button>
               <button className="icon-button" aria-label="重做场景调参" title="重做 (Ctrl+Shift+Z)" disabled={!history.future.length} onClick={() => { finish(); dispatch({ type: 'redo' }); }}><Redo2 size={15} /></button>
-              {!resultsOpen && <button className="icon-button" aria-label="展开实时结果" title="展开实时结果" onClick={() => setResultsOpen(true)}><PanelRightOpen size={15} /></button>}
+              {!resultsOpen && <button className="icon-button gs-panel-toggle-right" aria-label="展开实时结果" title="展开实时结果" onClick={() => setResultsOpen(true)}><PanelRightOpen size={15} /></button>}
             </div>
 
             {(zoom > 1.001 || viewOffset > 0.001) && (
@@ -433,7 +433,7 @@ export default function GaussianScene({ assistantOpen, onCloseAssistant, onExplo
       {resultsOpen && <><div className="gs-panel-resizer" {...panelLayout.results.separator} /><aside className="gs-clean-results" style={{ width: panelLayout.results.width }} aria-label="高斯光束实时结果">
         <div className="gs-sidebar-title">
           <h2>实时结果</h2>
-          <button className="icon-button" aria-label="收起实时结果" onClick={() => setResultsOpen(false)}><X size={16} /></button>
+          <button className="icon-button" aria-label="收起实时结果" title="收起实时结果" onClick={() => setResultsOpen(false)}><PanelRightClose size={16} /></button>
         </div>
         <div className="gs-clean-results-body">
           <div className="gs-hero-result-card">
