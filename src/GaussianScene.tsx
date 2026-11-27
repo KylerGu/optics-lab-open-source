@@ -275,6 +275,10 @@ export default function GaussianScene({ assistantOpen, onCloseAssistant, onExplo
   };
   const openQuantityFormula = (id: FormulaId, annotation?: GaussianAnnotationKey) => {
     finish();
+    if (formulaId === id) {
+      onFormula(null);
+      return;
+    }
     onFormula(id);
     if (annotation) {
       setShownAnnotations(prev => (prev.has(annotation) ? prev : new Set(prev).add(annotation)));

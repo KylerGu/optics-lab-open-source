@@ -4,7 +4,7 @@ import { Sigma, ChevronLeft, Copy, Maximize, Minus, PanelLeftClose, PanelLeftOpe
 import { DEFAULT_MICHELSON, MICHELSON_DRAFT_KEY, MICHELSON_FIELDS, MICHELSON_SCENE_ID, parseMichelson, michelsonHistory, michelsonState, michelson, michelsonTarget, type MichelsonHistory, type MichelsonParameters } from './michelson';
 import AssistantPanel from './AssistantPanel';
 import { youngLightColor } from './youngDoubleSlit';
-import SceneFormulaSheet from './SceneFormulaSheet';
+import SceneFormulaSheet, { getEffectiveFormulaId } from './SceneFormulaSheet';
 import { useScenePanelWidth } from './useScenePanelWidth';
 import { type SceneState, sceneKey } from './sceneRuntime';
 import { MICHELSON_DEVICE_FIELDS, MICHELSON_DEVICE_NAMES, type MichelsonDevice, type MichelsonPath } from './MichelsonApparatus';
@@ -66,7 +66,7 @@ export default function MichelsonScene({ onDirectory, assistantOpen, onCloseAssi
   const p = preview ?? history.present, latest = useRef(p); latest.current = p;
   const pending = useRef<MichelsonParameters | null>(null), gesture = useRef(false), raf = useRef<number | null>(null);
   const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false), [activeFormulaId, setActiveFormulaId] = useState<string | null>(null);
-  const openFormula = (formulaId: string) => { finish(); setActiveFormulaId(formulaId); setFormulaOpen(true); };
+  const openFormula = (formulaId: string) => { finish(); if (formulaOpen && getEffectiveFormulaId(michelsonState(p), activeFormulaId) === formulaId) { setFormulaOpen(false); return; } setActiveFormulaId(formulaId); setFormulaOpen(true); };
   const [annotations, setAnnotations] = useState(readAnnotations);
   const [zoom, setZoom] = useState(1);
   const [device,setDevice]=useState<MichelsonDevice>('mirror2'),[apparatusView,setApparatusView]=useState<'perspective'|'top'>('perspective'),[path,setPath]=useState<MichelsonPath>('both');

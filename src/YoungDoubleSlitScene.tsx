@@ -3,7 +3,7 @@ import { useCallback, useEffect, useId, useReducer, useRef, useState, type CSSPr
 import { ChevronLeft, Maximize, Minus, PanelLeftClose, PanelLeftOpen, Plus, Redo2, RotateCcw, PanelRightClose, PanelRightOpen, Settings2, Sigma, Undo2, X } from 'lucide-react';
 import { DEFAULT_YOUNG, YOUNG_DRAFT_KEY, YOUNG_FIELDS, YOUNG_SCENE_ID, parseYoung, youngHistory, youngState, youngDoubleSlit, youngLightColor, type YoungHistory, type YoungParameters } from './youngDoubleSlit';
 import AssistantPanel from './AssistantPanel';
-import SceneFormulaSheet from './SceneFormulaSheet';
+import SceneFormulaSheet, { getEffectiveFormulaId } from './SceneFormulaSheet';
 import { useScenePanelWidth } from './useScenePanelWidth';
 import { formatSmartUnit } from './smartUnit';
 import { type SceneState, sceneKey } from './sceneRuntime';
@@ -142,8 +142,13 @@ export default function YoungDoubleSlitScene({ onDirectory, assistantOpen, onClo
   const preset = (value: number) => { finish(); dispatch({ type: 'commit', parameters: { ...latest.current, observationMm: value } }); showObservation(value); };
   const [activeFormulaId, setActiveFormulaId] = useState<string | null>(null);
   const [focusedQty, setFocusedQty] = useState<string | null>(null);
+  const effectiveFormulaId = getEffectiveFormulaId(youngState(p), activeFormulaId);
   const inspectFormula = (formulaId: string, qtyKey: string, ensureAnnotations?: Annotation[]) => {
     finish();
+    if (formulaOpen && effectiveFormulaId === formulaId) {
+      setFormulaOpen(false);
+      return;
+    }
     setActiveFormulaId(formulaId);
     setFocusedQty(qtyKey);
     setFormulaOpen(true);
@@ -199,8 +204,8 @@ export default function YoungDoubleSlitScene({ onDirectory, assistantOpen, onClo
         </div>
       </main>
       {resultsOpen && <><div className="gs-panel-resizer" {...layout.results.separator}/><aside className="gs-sidebar gfocus-results" style={{ width: layout.results.width }} aria-label="干涉结果"><div className="gs-sidebar-title"><h2>干涉结果</h2><button className="icon-button" aria-label="收起干涉结果" onClick={() => setResultsOpen(false)} title="收起实时结果"><PanelRightClose size={16}/></button></div><div className="gs-sidebar-scroll">
-        <section className="gs-readouts gfocus-main-readouts"><div className="gs-primary-reading gs-tone-output"><small>{label('spacing','条纹间距','Δy')}<button type="button" className={`sf-why-btn${formulaOpen && activeFormulaId === 'young-fringe-spacing' ? ' active' : ''}`} title="查看条纹间距的计算公式与实时代入" aria-label="查看条纹间距公式" onClick={() => inspectFormula('young-fringe-spacing', 's', ['spacing'])}><Sigma size={12}/></button></small><strong data-testid="young-spacing">{formatSmartUnit(b.spacingApproxMm,'mm').valueText}<span> {formatSmartUnit(b.spacingApproxMm,'mm').unit}</span></strong><span className="young-primary-note">近轴近似</span></div><div className="gs-primary-reading gs-tone-output"><small>观察点相对光强 <i className="gs-quantity-symbol">I / Iₘₐₓ</i><button type="button" className={`sf-why-btn${formulaOpen && activeFormulaId === 'young-intensity' ? ' active' : ''}`} title="查看相对光强的计算公式与实时代入" aria-label="查看相对光强公式" onClick={() => inspectFormula('young-intensity', 'J', ['observationMm'])}><Sigma size={12}/></button></small><strong data-testid="young-intensity">{fmt(b.observation.intensity)}</strong></div><p className="young-status" data-testid="young-status">{b.status}</p></section>
-        <section className="gs-readouts"><h3>同一观察点</h3><dl><div><dt>有向光程差 <i className="gs-quantity-symbol">δ</i><button type="button" className={`sf-why-btn${formulaOpen && activeFormulaId === 'young-path-difference' ? ' active' : ''}`} title="查看光程差的计算公式与实时代入" aria-label="查看光程差公式" onClick={() => inspectFormula('young-path-difference', 'delta', ['r1', 'r2', 'observationMm'])}><Sigma size={12}/></button></dt><dd data-testid="young-delta">{formatSmartUnit(b.observation.deltaUm,'μm').valueText} {formatSmartUnit(b.observation.deltaUm,'μm').unit}</dd></div><div><dt>光程差 / 波长</dt><dd data-testid="young-cycles">{fmt(b.observation.cycles)}</dd></div></dl><p className="young-primary-note">整数为亮纹 · 半整数为暗纹</p></section>
+        <section className="gs-readouts gfocus-main-readouts"><div className="gs-primary-reading gs-tone-output"><small>{label('spacing','条纹间距','Δy')}<button type="button" className={`sf-why-btn${formulaOpen && effectiveFormulaId === 'young-fringe-spacing' ? ' active' : ''}`} title="查看条纹间距的计算公式与实时代入" aria-label="查看条纹间距公式" onClick={() => inspectFormula('young-fringe-spacing', 's', ['spacing'])}><Sigma size={12}/></button></small><strong data-testid="young-spacing">{formatSmartUnit(b.spacingApproxMm,'mm').valueText}<span> {formatSmartUnit(b.spacingApproxMm,'mm').unit}</span></strong><span className="young-primary-note">近轴近似</span></div><div className="gs-primary-reading gs-tone-output"><small>观察点相对光强 <i className="gs-quantity-symbol">I / Iₘₐₓ</i><button type="button" className={`sf-why-btn${formulaOpen && effectiveFormulaId === 'young-intensity' ? ' active' : ''}`} title="查看相对光强的计算公式与实时代入" aria-label="查看相对光强公式" onClick={() => inspectFormula('young-intensity', 'J', ['observationMm'])}><Sigma size={12}/></button></small><strong data-testid="young-intensity">{fmt(b.observation.intensity)}</strong></div><p className="young-status" data-testid="young-status">{b.status}</p></section>
+        <section className="gs-readouts"><h3>同一观察点</h3><dl><div><dt>有向光程差 <i className="gs-quantity-symbol">δ</i><button type="button" className={`sf-why-btn${formulaOpen && effectiveFormulaId === 'young-path-difference' ? ' active' : ''}`} title="查看光程差的计算公式与实时代入" aria-label="查看光程差公式" onClick={() => inspectFormula('young-path-difference', 'delta', ['r1', 'r2', 'observationMm'])}><Sigma size={12}/></button></dt><dd data-testid="young-delta">{formatSmartUnit(b.observation.deltaUm,'μm').valueText} {formatSmartUnit(b.observation.deltaUm,'μm').unit}</dd></div><div><dt>光程差 / 波长</dt><dd data-testid="young-cycles">{fmt(b.observation.cycles)}</dd></div></dl><p className="young-primary-note">整数为亮纹 · 半整数为暗纹</p></section>
         <section className="gs-readouts"><h3>两条光程</h3><dl>{[{ key:'r1' as const, title:'上缝到观察点', symbol:'r₁', value:b.observation.r1 },{ key:'r2' as const, title:'下缝到观察点', symbol:'r₂', value:b.observation.r2 }].map(t => <div key={t.key}><dt>{label(t.key,t.title,t.symbol)}</dt><dd>{(t.value/1000).toFixed(7)} m</dd></div>)}</dl></section>
       </div></aside></>}
     </div><div className="gs-model-strip"><span>双缝局部放大 · 屏上位置按毫米标尺</span><span>δ = r₂ − r₁</span></div>

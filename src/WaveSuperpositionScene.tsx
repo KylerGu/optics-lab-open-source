@@ -3,7 +3,7 @@ import { useCallback, useEffect, useId, useReducer, useRef, useState, type CSSPr
 import { Sigma, ChevronLeft, Maximize, Minus, PanelLeftClose, PanelLeftOpen, Plus, Redo2, RotateCcw, PanelRightClose, PanelRightOpen, Settings2, Undo2, X } from 'lucide-react';
 import { DEFAULT_WAVE, WAVE_DRAFT_KEY, WAVE_FIELDS, WAVE_SCENE_ID, parseWave, waveHistory, waveState, waveSuperposition, type WaveHistory, type WaveParameters } from './waveSuperposition';
 import AssistantPanel from './AssistantPanel';
-import SceneFormulaSheet from './SceneFormulaSheet';
+import SceneFormulaSheet, { getEffectiveFormulaId } from './SceneFormulaSheet';
 import { useScenePanelWidth } from './useScenePanelWidth';
 import { type SceneState, sceneKey } from './sceneRuntime';
 import './gaussian-scene.css';
@@ -53,7 +53,7 @@ export default function WaveSuperpositionScene({ onDirectory, assistantOpen, onC
   const p = preview ?? history.present, latest = useRef(p); latest.current = p;
   const pending = useRef<WaveParameters | null>(null), gesture = useRef(false), raf = useRef<number | null>(null);
   const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false), [activeFormulaId, setActiveFormulaId] = useState<string | null>(null);
-  const openFormula = (formulaId: string) => { finish(); setActiveFormulaId(formulaId); setFormulaOpen(true); };
+  const openFormula = (formulaId: string) => { finish(); if (formulaOpen && getEffectiveFormulaId(waveState(p), activeFormulaId) === formulaId) { setFormulaOpen(false); return; } setActiveFormulaId(formulaId); setFormulaOpen(true); };
   const [annotations, setAnnotations] = useState(readAnnotations);
   const [view, setView] = useState({ start: 0, span: 2.4 }), [zoom, setZoom] = useState(1);
   const [notice, setNotice] = useState(''), [saveFailed, setSaveFailed] = useState(false);

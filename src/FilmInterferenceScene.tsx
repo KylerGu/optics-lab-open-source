@@ -6,7 +6,7 @@ import { draftKey, readScene, sceneKey, type SceneState } from './sceneRuntime';
 import { useScenePanelWidth } from './useScenePanelWidth';
 import FilmSection, { FILM_COLORS, FILM_MEANINGS } from './FilmSection';
 import FilmResults from './FilmResults';
-import SceneFormulaSheet from './SceneFormulaSheet';
+import SceneFormulaSheet, { getEffectiveFormulaId } from './SceneFormulaSheet';
 import AssistantPanel from './AssistantPanel';
 import './gaussian-scene.css';
 import './gaussian-focus.css';
@@ -23,7 +23,7 @@ export default function FilmInterferenceScene({onDirectory,assistantOpen,onClose
   const [history,dispatch]=useReducer(filmHistory,undefined,()=>({past:[],present:parseFilm(readScene(FILM_SCENE_ID).parameters),future:[]} as FilmHistory));
   const [preview,setPreview]=useState<FilmParameters|null>(null),p=preview??history.present,latest=useRef(p);latest.current=p;const pending=useRef<FilmParameters|null>(null),gesture=useRef(false);
   const root=useRef<HTMLElement>(null),workspace=useRef<HTMLDivElement>(null),[leftOpen,setLeftOpen]=useState(true),[rightOpen,setRightOpen]=useState(true),[formulaOpen,setFormulaOpen]=useState(false),[activeFormulaId,setActiveFormulaId]=useState<string|null>(null),[notice,setNotice]=useState(''),[saveFailed,setSaveFailed]=useState(false);
-  const openFormula=(formulaId:string)=>{finish();setActiveFormulaId(formulaId);setFormulaOpen(true);};
+  const openFormula=(formulaId:string)=>{finish();if(formulaOpen&&getEffectiveFormulaId(filmState(p),activeFormulaId)===formulaId){setFormulaOpen(false);return;}setActiveFormulaId(formulaId);setFormulaOpen(true);};
   const layout=useScenePanelWidth(workspace,rightOpen,leftOpen,{onLeftClose:()=>setLeftOpen(false),onRightClose:()=>setRightOpen(false),resultKey:'optics-film-result-width:v1',resultDefault:400,resultMin:300});
   const [annotations,setAnnotations]=useState<string[]>(()=>{try{const a=JSON.parse(localStorage.getItem(ANNOTATION_KEY)??'null');if(Array.isArray(a))return a.filter(k=>typeof k==='string'&&Object.keys(FILM_COLORS).includes(k));}catch{/* Preferences are optional. */}return DEFAULT_ANNOTATIONS;});
   const start=useCallback(()=>{gesture.current=true;},[]),change=useCallback((key:keyof FilmParameters,value:number)=>{const next={...latest.current,[key]:value};latest.current=next;pending.current=next;setPreview(next);},[]),finish=useCallback(()=>{if(!gesture.current)return;gesture.current=false;if(pending.current)dispatch({type:'commit',parameters:pending.current});pending.current=null;setPreview(null);},[]);

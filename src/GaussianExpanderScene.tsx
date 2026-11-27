@@ -57,7 +57,7 @@ export default function GaussianExpanderScene({ onDirectory, onExplore, assistan
   const latest = useRef(p); latest.current = p;
   const pending = useRef<ExpanderParameters | null>(null), gesture = useRef(false), raf = useRef<number | null>(null);
   const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false), [formulaTopic, setFormulaTopic] = useState<string>('magnification');
-  const openFormulaTopic = (topicId: string) => { finish(); setFormulaTopic(topicId); setFormulaOpen(true); };
+  const openFormulaTopic = (topicId: string) => { finish(); if (formulaOpen && formulaTopic === topicId) { setFormulaOpen(false); return; } setFormulaTopic(topicId); setFormulaOpen(true); };
   const [annotations, setAnnotations] = useState(readExpanderAnnotations);
   const annotated = (key: ExpanderAnnotation) => annotations.includes(key);
   const toggleAnnotation = (key: ExpanderAnnotation) => setAnnotations(layers => layers.includes(key) ? layers.filter(k => k !== key) : [...layers, key]);

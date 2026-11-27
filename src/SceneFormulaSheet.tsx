@@ -68,6 +68,12 @@ export function getSceneFormulaTopicIds(state: SceneState): string[] {
   return expandFormulaIdsWithSplits(getSceneFormulas(state).map(f => f.id));
 }
 
+export function getEffectiveFormulaId(state: SceneState, activeFormulaId: string | null): string | null {
+  const ids = getSceneFormulaTopicIds(state);
+  if (activeFormulaId && ids.includes(activeFormulaId)) return activeFormulaId;
+  return ids[0] ?? null;
+}
+
 export default function SceneFormulaSheet({
   state,
   result,

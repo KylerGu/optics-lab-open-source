@@ -6,7 +6,7 @@ import { youngLightColor } from './youngDoubleSlit';
 import { slitBuilderCopy } from './singleSlit';
 import type { SpatialExperiment } from './builderModel';
 import AssistantPanel from './AssistantPanel';
-import SceneFormulaSheet from './SceneFormulaSheet';
+import SceneFormulaSheet, { getEffectiveFormulaId } from './SceneFormulaSheet';
 import { useScenePanelWidth } from './useScenePanelWidth';
 import { formatSmartUnit } from './smartUnit';
 import { type SceneState, sceneKey } from './sceneRuntime';
@@ -59,7 +59,7 @@ export default function SingleSlitScene({ onDirectory, assistantOpen, onCloseAss
   const p = preview ?? history.present, latest = useRef(p); latest.current = p;
   const pending = useRef<SlitParameters | null>(null), gesture = useRef(false), raf = useRef<number | null>(null);
   const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false), [activeFormulaId, setActiveFormulaId] = useState<string | null>(null);
-  const openFormula = (formulaId: string) => { finish(); setActiveFormulaId(formulaId); setFormulaOpen(true); };
+  const openFormula = (formulaId: string) => { finish(); if (formulaOpen && getEffectiveFormulaId(slitState(p), activeFormulaId) === formulaId) { setFormulaOpen(false); return; } setActiveFormulaId(formulaId); setFormulaOpen(true); };
   const [annotations, setAnnotations] = useState(readAnnotations);
   const [view, setView] = useState({ center: 0, span: 40 }), [zoom, setZoom] = useState(1);
   const [notice, setNotice] = useState(''), [saveFailed, setSaveFailed] = useState(false), [resetVersion, setResetVersion] = useState(0);

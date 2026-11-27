@@ -73,7 +73,7 @@ export default function GaussianFocusScene({ onDirectory, onExplore, assistantOp
   const annotated = (key: FocusAnnotation) => annotations.includes(key);
   const toggleAnnotation = (key: FocusAnnotation) => setAnnotations(prev => prev.includes(key) ? prev.filter(k => k !== key) : [...prev, key]);
   useEffect(() => { try { localStorage.setItem(FOCUS_ANNOTATION_KEY, JSON.stringify(annotations)); } catch { /* Optional display preference. */ } }, [annotations]);
-  const openFormulaTopic = (topicId: string) => { finish(); setFormulaTopic(topicId); setFormulaOpen(true); };
+  const openFormulaTopic = (topicId: string) => { finish(); if (formulaOpen && formulaTopic === topicId) { setFormulaOpen(false); return; } setFormulaTopic(topicId); setFormulaOpen(true); };
   const [view, setView] = useState(() => fitView(initial)), [zoom, setZoom] = useState(1);
   const [notice, setNotice] = useState(''), [saveFailed, setSaveFailed] = useState(false);
   const root = useRef<HTMLElement>(null), workspace = useRef<HTMLDivElement>(null), plot = useRef<HTMLDivElement>(null), svg = useRef<SVGSVGElement>(null);

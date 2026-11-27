@@ -158,7 +158,7 @@ export default function IlluminationScene({ onDirectory, assistantOpen, onCloseA
         <div className="gs-hero-result-card">
           <div className="gs-hero-result-head">
             <Label label="观察点照度" symbol="E" active={marked('illuminance')} onClick={() => toggle('illuminance')}/>
-            <button type="button" className="sf-why-btn" title="查看定向光源照度的计算公式与实时代入" aria-label="查看照度的计算公式" onClick={() => { finish(); setFormulaOpen(true); }}><Sigma size={12}/></button>
+            <button type="button" className="sf-why-btn" title="查看定向光源照度的计算公式与实时代入" aria-label="查看照度的计算公式" onClick={() => { finish(); setFormulaOpen(open => !open); }}><Sigma size={12}/></button>
           </div>
           <strong className="gs-hero-result-value" data-testid="illumination-reading">{numberText(b.observation.value)}<span>lx</span></strong>
         </div>

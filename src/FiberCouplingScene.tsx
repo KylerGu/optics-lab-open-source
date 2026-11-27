@@ -4,7 +4,7 @@ import './quantity-colors.css';
 import { useEffect, useReducer, useRef, useState, type CSSProperties } from 'react';
 import { Sigma, ChevronLeft, Maximize, PanelLeftClose, PanelLeftOpen, Redo2, RotateCcw, PanelRightClose, PanelRightOpen, Settings2, Undo2, X } from 'lucide-react';
 import AssistantPanel from './AssistantPanel';
-import SceneFormulaSheet from './SceneFormulaSheet';
+import SceneFormulaSheet, { getEffectiveFormulaId } from './SceneFormulaSheet';
 import { useScenePanelWidth } from './useScenePanelWidth';
 import { formatSmartUnit } from './smartUnit';
 import { draftKey, numberText, readScene, sceneKey, SCENE_DEFINITIONS, type SceneState } from './sceneRuntime';
@@ -55,7 +55,7 @@ export default function FiberCouplingScene({ onDirectory, assistantOpen, onClose
   const latest = useRef(p); latest.current = p;
   const gesture = useRef(false), pending = useRef<CouplingParameters|null>(null);
   const [panelOpen, setPanelOpen] = useState(true), [resultsOpen, setResultsOpen] = useState(true), [formulaOpen, setFormulaOpen] = useState(false), [activeFormulaId, setActiveFormulaId] = useState<string | null>(null);
-  const openFormula = (formulaId: string) => { finish(); setActiveFormulaId(formulaId); setFormulaOpen(true); };
+  const openFormula = (formulaId: string) => { finish(); if (formulaOpen && getEffectiveFormulaId(couplingState(p), activeFormulaId) === formulaId) { setFormulaOpen(false); return; } setActiveFormulaId(formulaId); setFormulaOpen(true); };
   const [annotations, setAnnotations] = useState(readMarks), [saveFailed, setSaveFailed] = useState(false), [notice, setNotice] = useState('');
   const [resetCount,setResetCount]=useState(0);
   const root = useRef<HTMLElement>(null), workspace = useRef<HTMLDivElement>(null);
