@@ -28,6 +28,7 @@ import LensCatalog from './LensCatalog';
 import {readMyLenses,saveMyLens,deleteMyLens,type SavedLens} from './lensPresets';
 import { isPhysicalLens, physicalLensSurfaces as lensSurfaces, physicalLensSpan } from './physicalLensGeometry';
 import { alignmentAxes, alignedPose } from './spatialAlignment';
+import { computeRelativeGeometry, defaultRelativeReference, positionAtAxialDistance, positionAtRelativeDelta, relativeFocalPresets } from './spatialRelativePosition';
 import { BUILDER_ACTIVE_SAVED, readSavedSpatial as readSaved, type SavedSpatial as Saved } from './spatialStorage';
 import {BUILDER_TABS,rememberBuilderConversations,saveBuilderTabSnapshot,initialBuilderTabs,parseBuilderTabs,serializeBuilderTabs,openBuilderTab,closeBuilderTab,builderTabDirty,type BuilderTabs,type BuilderHistory} from './builderTabs';
 import {openResearchBuilderTab,unlinkResearchReferences,type ResearchBuilderCopy} from './researchBuilderLink';
@@ -147,7 +148,9 @@ export default function BuilderWorkspace({sceneCopy,onCopyConsumed,onScenes,rese
   const [assistantHost,setAssistantHost]=useState<HTMLDivElement|null>(null);
   const [guide,setGuide]=useState<ResearchVisualGuide|null>(null);
   const [scanOverlay,setScanOverlay]=useState<SpatialScanOverlay|null>(null);
-  const [selectedId,setSelectedId]=useState<string|null>(null),[category,setCategory]=useState('all'),[query,setQuery]=useState(''),[lensGroup,setLensGroup]=useState('all');
+  const [selectedId,setSelectedId]=useState<string|null>(null),[positionMode,setPositionMode]=useState<'relative'|'absolute'>('absolute'),[manualRefId,setManualRefId]=useState<string|null>(null),[category,setCategory]=useState('all'),[query,setQuery]=useState(''),[lensGroup,setLensGroup]=useState('all');
+  useEffect(()=>{setManualRefId(null);},[selectedId]);
+  useEffect(()=>{if(guide&&guide.action.elementId===selectedId&&['x','y','z'].includes(guide.action.field??''))setPositionMode('absolute');},[guide,selectedId]);
   const [myLenses,setMyLenses]=useState<SavedLens[]>(()=>{try{return readMyLenses();}catch{return [];}});
   const [replacingLens,setReplacingLens]=useState<string|null>(null),[lensRevision,setLensRevision]=useState(0);
   const [renderedTabs,setRenderedTabs]=useState<Record<string,boolean>>({});
@@ -193,6 +196,14 @@ export default function BuilderWorkspace({sceneCopy,onCopyConsumed,onScenes,rese
   const selected=experiment.elements.find(e=>e.id===selectedId)??null;
   const axes=useMemo(()=>alignmentAxes(experiment,selectedId),[experiment,selectedId]);
   const alignment=selected?alignedPose(experiment,selected.id,axes):null;
+  const otherElements=useMemo(()=>selected?experiment.elements.filter(e=>e.id!==selected.id):[],[experiment.elements,selected]);
+  const autoRef=useMemo(()=>selected?defaultRelativeReference(experiment,selected.id,axes):null,[experiment,selected,axes]);
+  const activeRefId=manualRefId&&otherElements.some(e=>e.id===manualRefId)?manualRefId:autoRef?.referenceId??null;
+  const activeRefElement=activeRefId?experiment.elements.find(e=>e.id===activeRefId)??null:null;
+  const relativeGeo=useMemo(()=>selected&&activeRefElement?computeRelativeGeometry(experiment,selected.id,activeRefElement.id,axes):null,[experiment,selected,activeRefElement,axes]);
+  const firstLaserWavelength=experiment.elements.find(e=>e.kind==='laser')?.wavelengthNm??587.56;
+  const focalPresets=useMemo(()=>selected&&activeRefElement&&relativeGeo?relativeFocalPresets(selected,activeRefElement,relativeGeo,firstLaserWavelength):[],[selected,activeRefElement,relativeGeo,firstLaserWavelength]);
+  const effectivePositionMode=otherElements.length>0?positionMode:'absolute';
   const commit=(input:SpatialExperiment)=>{
     try{const next=parseSpatial(input);latest.current=next;setHistory(current=>JSON.stringify(current.present)===JSON.stringify(next)?current:{past:[...current.past,current.present].slice(-60),present:next,future:[]});return true;}
     catch(error){setToast(error instanceof Error?error.message:'装置参数无效。');return false;}
@@ -421,7 +432,36 @@ export default function BuilderWorkspace({sceneCopy,onCopyConsumed,onScenes,rese
   const pendingClose=workspace.tabs.find(tab=>tab.id===closingTab);
   const spatialControls=selected?<>
     <div className="sb-alignment-tools"><button className="sb-align" disabled={!alignment||editing} onClick={alignSelected}><Focus size={15}/>一键对齐光轴</button><div><label><input type="checkbox" checked={axisHelp} onChange={event=>setAxisHelp(event.target.checked)}/>光轴基准线</label><label title="拖动到光轴 6 mm 内自动吸附，旋转到对齐方向 2° 内自动匹配"><input type="checkbox" checked={snapEnabled} onChange={event=>setSnapEnabled(event.target.checked)}/>拖动吸附</label></div></div>
-    <fieldset><legend>空间位置</legend><div className="sb-position-fields">{(['X · 前后','Y · 高度','Z · 左右'] as const).map((label,index)=><NumberInput key={selected.id+label} highlighted={guide?.action.elementId===selected.id&&guide.action.field===['x','y','z'][index]} label={label} value={selected.position[index]} unit="mm" min={-1000} max={1000} sliderMin={index===1?0:-500} sliderMax={index===1?500:800} step={1} onEditing={setEditing} onDrag={onSliderDrag} onChange={value=>{const position=[...selected.position] as [number,number,number];position[index]=value;return update(selected.id,{position});}}/>)}</div></fieldset>
+    <fieldset className="sb-position-fieldset">
+      <div className="sb-position-head">
+        <legend>空间位置</legend>
+        {otherElements.length>0&&<div className="sb-position-mode" role="group" aria-label="位置编辑模式">
+          <button type="button" className={effectivePositionMode==='absolute'?'active':''} aria-pressed={effectivePositionMode==='absolute'} onClick={()=>setPositionMode('absolute')}>绝对</button>
+          <button type="button" className={effectivePositionMode==='relative'?'active':''} aria-pressed={effectivePositionMode==='relative'} onClick={()=>setPositionMode('relative')}>相对</button>
+        </div>}
+      </div>
+      {effectivePositionMode==='relative'&&relativeGeo&&activeRefElement?<>
+        <label className="sb-rel-ref">
+          <span>参照</span>
+          <select aria-label="相对位置参照器件" value={activeRefElement.id} onChange={event=>setManualRefId(event.target.value)}>
+            {experiment.elements.map((el,idx)=>el.id===selected.id?null:<option key={el.id} value={el.id}>{`${String(idx+1).padStart(2,'0')} ${cleanElementDisplayName(el.name)}${el.id===autoRef?.referenceId&&autoRef.source==='axis'?'（上游）':''}`}</option>)}
+          </select>
+        </label>
+        <div className="sb-position-fields">
+          {(()=>{const roundedAxial=Math.round(relativeGeo.axialDistanceMm*10)/10,sMin=Math.max(relativeGeo.axialMinMm,Math.min(0,Math.floor(relativeGeo.axialDistanceMm/50)*50)),sMax=Math.min(relativeGeo.axialMaxMm,Math.max(sMin+1,400,Math.ceil(Math.max(0,relativeGeo.axialDistanceMm)/100)*100+200));return <NumberInput key={`${selected.id}:rel:${activeRefElement.id}`} label={relativeGeo.directionKind==='optical-axis'?'沿光轴间距':'相对距离'} value={Object.is(roundedAxial,-0)?0:roundedAxial} unit="mm" min={relativeGeo.axialMinMm} max={relativeGeo.axialMaxMm} sliderMin={sMin} sliderMax={sMax} step={1} onEditing={setEditing} onDrag={onSliderDrag} onChange={d=>update(selected.id,{position:positionAtAxialDistance(relativeGeo,activeRefElement.position,d)})}/>;})()}
+        </div>
+        {focalPresets.length>0&&<div className="sb-rel-presets" role="group" aria-label="光学焦距快捷间距">
+          {focalPresets.map(preset=><button key={preset.label} type="button" title={preset.title} className={Math.abs(relativeGeo.axialDistanceMm-preset.distanceMm)<0.15?'active':''} onClick={()=>update(selected.id,{position:positionAtAxialDistance(relativeGeo,activeRefElement.position,preset.distanceMm)})}>{preset.label}<span>{preset.distanceMm} mm</span></button>)}
+        </div>}
+        {relativeGeo.directionKind==='optical-axis'&&<p className={`sb-rel-status ${relativeGeo.coaxial?'is-coaxial':'is-offaxis'}`}>{relativeGeo.coaxial?'已与参照同轴':`偏心 ${formatCompact(relativeGeo.lateralOffsetMm,3)} mm · 直距 ${formatCompact(relativeGeo.directDistanceMm,4)} mm`}</p>}
+        <details className="sb-rel-deltas">
+          <summary>三维分量 ΔX / ΔY / ΔZ</summary>
+          <div className="sb-position-fields">
+            {(['ΔX · 前后','ΔY · 高度','ΔZ · 左右'] as const).map((label,index)=>{const minD=-1000-activeRefElement.position[index],maxD=1000-activeRefElement.position[index],val=Math.round(relativeGeo.delta[index]*10)/10;return <NumberInput key={`${selected.id}:delta:${activeRefElement.id}:${index}`} label={label} value={Object.is(val,-0)?0:val} unit="mm" min={minD} max={maxD} sliderMin={Math.max(minD,-600)} sliderMax={Math.min(maxD,600)} step={1} onEditing={setEditing} onDrag={onSliderDrag} onChange={value=>{const nextDelta=[...relativeGeo.delta] as [number,number,number];nextDelta[index]=value;return update(selected.id,{position:positionAtRelativeDelta(activeRefElement.position,nextDelta)});}}/>;})}
+          </div>
+        </details>
+      </>:<div className="sb-position-fields">{(['X · 前后','Y · 高度','Z · 左右'] as const).map((label,index)=><NumberInput key={selected.id+label} highlighted={guide?.action.elementId===selected.id&&guide.action.field===['x','y','z'][index]} label={label} value={selected.position[index]} unit="mm" min={-1000} max={1000} sliderMin={index===1?0:-500} sliderMax={index===1?500:800} step={1} onEditing={setEditing} onDrag={onSliderDrag} onChange={value=>{const position=[...selected.position] as [number,number,number];position[index]=value;return update(selected.id,{position});}}/>)}</div>}
+    </fieldset>
     <fieldset><legend>器件朝向</legend><div className="sb-angle-fields"><NumberInput key={selected.id+'yaw'} label="水平转角" value={selected.yawDeg} unit="°" min={-180} max={180} step={1} onEditing={setEditing} onDrag={onSliderDrag} onChange={yawDeg=>update(selected.id,{yawDeg})}/><NumberInput key={selected.id+'pitch'} label="俯仰角" value={selected.pitchDeg} unit="°" min={-90} max={90} step={1} onEditing={setEditing} onDrag={onSliderDrag} onChange={pitchDeg=>update(selected.id,{pitchDeg})}/></div>{(selected.kind.endsWith('prism')||['slit','amplitude-grating','plano-convex-cylinder-lens','plano-concave-cylinder-lens','cylindrical-lens','polarizer','half-wave-plate','quarter-wave-plate'].includes(selected.kind))&&<NumberInput key={selected.id+'roll'} label={selected.kind==='amplitude-grating'?'条纹方向角 φ':'轴向转角'} value={selected.rollDeg} unit="°" min={-180} max={180} step={.1} onEditing={setEditing} onDrag={onSliderDrag} onChange={rollDeg=>update(selected.id,{rollDeg})}/>}</fieldset>
   </>:null;
   return <main className={`spatial-builder ${rendered?'sb-rendered':''}`} aria-label="光路搭建">
@@ -466,7 +506,7 @@ export default function BuilderWorkspace({sceneCopy,onCopyConsumed,onScenes,rese
           </div>;})()}
         <div className="sb-stage-canvas-area">
         <div ref={viewport} className={`sb-viewport ${fullscreen?'sb-viewport-fullscreen':''} ${darkroom?'is-darkroom':''}`}>
-          <SpatialBench visible={visible} experiment={benchExperiment} selectedId={selectedId} rendered={rendered} result={result} view={view} reset={reset} tool={tool} showGrid={showGrid} showBeam={showBeam} darkroom={darkroom} axes={axes} showAxes={axisHelp&&!rendered&&!!selected} snapEnabled={snapEnabled} scanOverlay={scanOverlay} onClearScanOverlay={()=>setScanOverlay(null)} onSelect={setSelectedId} onEditing={setEditing} onTransform={update} onFocus={focus}/>
+          <SpatialBench visible={visible} experiment={benchExperiment} selectedId={selectedId} rendered={rendered} result={result} view={view} reset={reset} tool={tool} showGrid={showGrid} showBeam={showBeam} darkroom={darkroom} axes={axes} showAxes={axisHelp&&!rendered&&!!selected} snapEnabled={snapEnabled} relativePair={!rendered&&selected&&activeRefElement&&relativeGeo?{selectedId:selected.id,referenceId:activeRefElement.id,direction:relativeGeo.direction,directionKind:relativeGeo.directionKind}:null} scanOverlay={scanOverlay} onClearScanOverlay={()=>setScanOverlay(null)} onSelect={setSelectedId} onEditing={setEditing} onTransform={update} onFocus={focus}/>
           {run&&<div className="sb-canvas-status" aria-live="polite">{canvasStatus.visible&&<span className={`sb-compute-status ${simulation.status==='error'?'error':''}`}>{canvasStatus.visible}</span>}{canvasStatus.live==='光路已更新'&&<span className="sr-only">光路已更新</span>}</div>}
           {lightIssue&&<div className="sb-light-hint" role="status"><Sun size={14}/><span>{lightIssue}</span>{!showBeam?<button onClick={()=>setShowBeam(true)}>显示光线</button>:experiment.elements.filter(e=>e.kind==='laser').every(e=>e.powerMw===0)?<button onClick={()=>setSelectedId(experiment.elements.find(e=>e.kind==='laser')!.id)}>选择光源</button>:alignment?<button onClick={alignSelected}>对齐所选器件</button>:<button onClick={()=>setSelectedId(result?.screens.find(s=>s.hits===0)?.elementId??null)}>选择观察屏</button>}</div>}
           {!experiment.elements.length&&<div className="sb-empty"><div className="sb-empty-icon"><Focus size={37} strokeWidth={1}/></div><h1>从一束光开始</h1><div><button onClick={()=>add(CATALOG.find(item=>item.id==='laser-green')!)}><Plus size={14}/>添加光源</button><button onClick={()=>load('fold')}>体验立体折转<Move3D size={14}/></button></div></div>}

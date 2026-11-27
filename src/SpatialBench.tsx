@@ -35,6 +35,7 @@ interface Props {
   experiment:SpatialExperiment; selectedId:string|null; rendered:boolean; result:SpatialResult|null;
   view:SpatialView; reset:number; tool:'translate'|'rotate'; showGrid:boolean; showBeam:boolean; darkroom?:boolean;
   axes:OpticalAxis[];showAxes:boolean;snapEnabled:boolean;
+  relativePair?:{selectedId:string;referenceId:string;direction:[number,number,number];directionKind:'optical-axis'|'line-of-sight'|'reference-normal'}|null;
   scanOverlay?:SpatialScanOverlay|null;
   onClearScanOverlay?:()=>void;
   onSelect:(id:string|null)=>void; onEditing:(value:boolean)=>void;
@@ -43,7 +44,7 @@ interface Props {
 }
 interface State {
   scene:THREE.Scene; camera:THREE.PerspectiveCamera; renderer:THREE.WebGLRenderer;
-  orbit:OrbitControls; transform:TransformControls; devices:THREE.Group; supports:THREE.Group; rays:THREE.Group; guides:THREE.Group; ghosts:THREE.Group;
+  orbit:OrbitControls; transform:TransformControls; devices:THREE.Group; supports:THREE.Group; rays:THREE.Group; guides:THREE.Group; ghosts:THREE.Group; ruler:THREE.LineSegments;
   rig:THREE.Group;housing:THREE.Group;environment:THREE.Texture;focus:ReturnType<typeof installMicroscopeControls>;
   grid:ReturnType<typeof createInfiniteGrid>; floor:THREE.Mesh; resize:()=>void;
 }
@@ -286,6 +287,7 @@ export default function SpatialBench(props:Props){
   const directionWidget=useRef<SVGSVGElement>(null),axisLabels=useRef<HTMLDivElement>(null);
   const componentLabels=useRef<HTMLDivElement>(null),hoveredId=useRef<string|null>(null);
   const ghostBadges=useRef<HTMLDivElement>(null),ghostAnchors=useRef<{id:string;pos:THREE.Vector3}[]>([]);
+  const distanceBadge=useRef<HTMLSpanElement>(null);
   const scanScene=useMemo(()=>props.scanOverlay&&!props.rendered?buildScanGhostScene(props.scanOverlay.comparison,props.scanOverlay.activeValue,props.experiment):null,[props.scanOverlay,props.experiment,props.rendered]);
   const objects=props.experiment.elements.filter(e=>e.kind==='object');
   const previewObject=objects.find(e=>e.id===props.selectedId)??objects[0];
@@ -315,12 +317,17 @@ export default function SpatialBench(props:Props){
     const grid=createInfiniteGrid();scene.add(grid);
     // Upward-facing floor only: retain shadows above, leave underside views unobstructed.
     const floor=new THREE.Mesh(new THREE.PlaneGeometry(820,580).rotateX(-Math.PI/2),new THREE.MeshStandardMaterial({color:'#e5ebf2',roughness:.8,side:THREE.FrontSide}));floor.receiveShadow=true;scene.add(floor);
-    const devices=new THREE.Group(),supports=new THREE.Group(),rays=new THREE.Group(),guides=new THREE.Group(),ghosts=new THREE.Group(),rig=new THREE.Group(),housing=new THREE.Group();rig.add(devices,supports,rays,guides,ghosts);scene.add(rig,housing);
+    const devices=new THREE.Group(),supports=new THREE.Group(),rays=new THREE.Group(),guides=new THREE.Group(),ghosts=new THREE.Group(),rig=new THREE.Group(),housing=new THREE.Group();
+    const rulerGeometry=new THREE.BufferGeometry();
+    rulerGeometry.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(18),3));
+    const ruler=new THREE.LineSegments(rulerGeometry,new THREE.LineBasicMaterial({color:'#0284c7',transparent:true,opacity:.88,depthTest:false,toneMapped:false}));
+    ruler.name='relative-ruler';ruler.visible=false;ruler.renderOrder=5;ruler.frustumCulled=false;ruler.raycast=()=>{};
+    rig.add(devices,supports,rays,guides,ghosts,ruler);scene.add(rig,housing);
     const transform=new TransformControls(camera,renderer.domElement);transform.setSize(.8);transform.setTranslationSnap(1);transform.setRotationSnap(Math.PI/180);scene.add(transform.getHelper());
     const resize=()=>{const rect=container.getBoundingClientRect();renderer.setSize(Math.max(rect.width,1),Math.max(rect.height,1));camera.aspect=Math.max(rect.width,1)/Math.max(rect.height,1);camera.zoom=THREE.MathUtils.clamp(camera.aspect*.8,.6,1.65);camera.updateProjectionMatrix();rays.traverse(child=>{if(child instanceof Line2)child.material.resolution.set(Math.max(rect.width,1),Math.max(rect.height,1));});};
     const observer=new ResizeObserver(resize);observer.observe(container);resize();
     const focus=installMicroscopeControls(renderer.domElement,camera,housing,orbit,()=>latest.current);
-    state.current={scene,camera,renderer,orbit,transform,devices,supports,rays,guides,ghosts,rig,housing,grid,floor,resize,environment,focus};
+    state.current={scene,camera,renderer,orbit,transform,devices,supports,rays,guides,ghosts,ruler,rig,housing,grid,floor,resize,environment,focus};
     let cancelling=false,gizmoUsed=false;
     transform.addEventListener('dragging-changed',event=>{if(event.value)gizmoUsed=true;orbit.enabled=!event.value;latest.current.onEditing(!!event.value);});
     const pose=()=>{
@@ -368,6 +375,7 @@ export default function SpatialBench(props:Props){
     const cancel=()=>{cancelling=true;if(transform.dragging)transform.reset();transform.dragging=false;transform.axis=null;cancelling=false;latest.current.onEditing(false);orbit.enabled=true;};
     renderer.domElement.addEventListener('pointerdown',down,true);renderer.domElement.addEventListener('pointermove',move);renderer.domElement.addEventListener('pointerleave',leave);renderer.domElement.addEventListener('pointerup',up);renderer.domElement.addEventListener('pointercancel',cancel);
     const directions=[new THREE.Vector3(1,0,0),new THREE.Vector3(0,1,0),new THREE.Vector3(0,0,1)],projected=new THREE.Vector3(),inverseCamera=new THREE.Quaternion(),eye=new THREE.Vector3(),labelCenter=new THREE.Vector3(),labelTop=new THREE.Vector3();
+    const rulerRefPos=new THREE.Vector3(),rulerSelPos=new THREE.Vector3(),rulerDelta=new THREE.Vector3(),rulerDir=new THREE.Vector3(),rulerPerp=new THREE.Vector3(),rulerA=new THREE.Vector3(),rulerB=new THREE.Vector3(),rulerMid=new THREE.Vector3(),rulerAxis=new THREE.Vector3();
     const widgetAxes=Array.from(directionWidget.current?.querySelectorAll<SVGGElement>('g[data-axis]')??[]),labels=Array.from(axisLabels.current?.children??[]) as HTMLElement[];
     renderer.setAnimationLoop(()=>{
       if(latest.current.visible===false)return;
@@ -412,6 +420,40 @@ export default function SpatialBench(props:Props){
           badge.style.top=Math.max(92,Math.min(height-46,y))+'px';
         }
       }
+      const pair=latest.current.relativePair,dBadge=distanceBadge.current;
+      if(!latest.current.rendered&&pair){
+        const selObj=devices.children.find(c=>c.userData.elementId===pair.selectedId),refObj=devices.children.find(c=>c.userData.elementId===pair.referenceId);
+        if(selObj&&refObj){
+          rulerRefPos.copy(refObj.position);rulerSelPos.copy(selObj.position);rulerDelta.subVectors(rulerSelPos,rulerRefPos);
+          const directDist=rulerDelta.length();
+          if(directDist>=0.05){
+            rulerDir.copy(rulerDelta).divideScalar(directDist);
+            rulerPerp.set(0,-1,0);if(Math.abs(rulerDir.y)>0.85)rulerPerp.set(0,0,1);
+            rulerPerp.addScaledVector(rulerDir,-rulerPerp.dot(rulerDir));
+            if(rulerPerp.lengthSq()<1e-6)rulerPerp.set(0,0,1);else rulerPerp.normalize();
+            rulerA.copy(rulerRefPos).addScaledVector(rulerPerp,16);rulerB.copy(rulerSelPos).addScaledVector(rulerPerp,16);
+            const posAttr=ruler.geometry.getAttribute('position') as THREE.BufferAttribute,arr=posAttr.array as Float32Array;
+            arr[0]=rulerA.x;arr[1]=rulerA.y;arr[2]=rulerA.z;arr[3]=rulerB.x;arr[4]=rulerB.y;arr[5]=rulerB.z;
+            arr[6]=rulerRefPos.x+rulerPerp.x*5;arr[7]=rulerRefPos.y+rulerPerp.y*5;arr[8]=rulerRefPos.z+rulerPerp.z*5;
+            arr[9]=rulerA.x+rulerPerp.x*3;arr[10]=rulerA.y+rulerPerp.y*3;arr[11]=rulerA.z+rulerPerp.z*3;
+            arr[12]=rulerSelPos.x+rulerPerp.x*5;arr[13]=rulerSelPos.y+rulerPerp.y*5;arr[14]=rulerSelPos.z+rulerPerp.z*5;
+            arr[15]=rulerB.x+rulerPerp.x*3;arr[16]=rulerB.y+rulerPerp.y*3;arr[17]=rulerB.z+rulerPerp.z*3;
+            posAttr.needsUpdate=true;ruler.geometry.computeBoundingSphere();ruler.visible=true;
+            if(dBadge){
+              let text=`${directDist.toFixed(1)} mm`;
+              if(pair.directionKind==='optical-axis'){
+                rulerAxis.set(pair.direction[0],pair.direction[1],pair.direction[2]).normalize();
+                const axial=rulerDelta.dot(rulerAxis),lateral=Math.sqrt(Math.max(0,directDist*directDist-axial*axial));
+                text=lateral>0.1?`轴距 ${Math.abs(axial).toFixed(1)} mm`:`${Math.abs(axial).toFixed(1)} mm`;
+              }
+              rulerMid.copy(rulerA).lerp(rulerB,.5).project(camera);
+              const width=container.clientWidth,height=container.clientHeight,x=(rulerMid.x+1)*width/2,y=(1-rulerMid.y)*height/2;
+              if(rulerMid.z<-1||rulerMid.z>1||x<24||x>width-24||y<24||y>height-24)dBadge.style.visibility='hidden';
+              else{if(dBadge.textContent!==text)dBadge.textContent=text;dBadge.style.left=x+'px';dBadge.style.top=y+'px';dBadge.style.visibility='visible';}
+            }
+          }else{ruler.visible=false;if(dBadge)dBadge.style.visibility='hidden';}
+        }else{ruler.visible=false;if(dBadge)dBadge.style.visibility='hidden';}
+      }else{ruler.visible=false;if(dBadge)dBadge.style.visibility='hidden';}
       directions.forEach((direction,index)=>{
         projected.copy(direction).applyQuaternion(inverseCamera);const x=54+projected.x*33,y=49-projected.y*33,group=widgetAxes[index];
         const line=group?.querySelector('line'),text=group?.querySelector('text'),dot=group?.querySelector('circle');
@@ -456,6 +498,7 @@ export default function SpatialBench(props:Props){
     rimLight.intensity=darkroom?1.85:1.1;
     (s.floor.material as THREE.MeshStandardMaterial).color.set(darkroom?'#0f1623':'#dfe7ee');
     (s.grid.material as THREE.ShaderMaterial).uniforms.darkroom.value=darkroom?1:0;
+    (s.ruler.material as THREE.LineBasicMaterial).color.set(darkroom?'#38bdf8':'#0284c7');
     s.rig.position.set(0,0,0);s.rig.quaternion.identity();
     for(const element of props.experiment.elements){if(layout&&element.kind==='eye')continue;s.devices.add(createSpatialOptic(element,props.rendered));}
     if(layout){s.rig.position.copy(layout.position);s.rig.quaternion.copy(layout.rotation);s.housing.add(createMicroscopeHousing(layout));}
@@ -806,5 +849,5 @@ export default function SpatialBench(props:Props){
     if(props.view==='top')s.camera.up.set(0,0,-1);
     s.orbit.enableRotate=props.view==='perspective';s.orbit.update();
   },[props.view,props.reset,props.rendered,!!cutaway,!!telescope,!!cameraBody,ready]);
-  return <div className={`spatial-canvas ${props.rendered?'':'sb-principle-canvas'}`} ref={host} data-testid="spatial-bench" data-camera-housing={!!cameraBody}>{!props.rendered&&<><div className="sb-build-labels" ref={componentLabels} aria-label="光学元件定位">{props.experiment.elements.map((element,index)=>{const displayName=cleanElementDisplayName(element.name);return <button key={element.id} data-element={element.id} data-below={element.kind==='object'||element.kind==='eye'} className={element.id===props.selectedId?'selected':''} aria-label={`选择${displayName}`} aria-pressed={element.id===props.selectedId} onClick={()=>props.onSelect(element.id)}><span>{String(index+1).padStart(2,'0')}</span><strong>{displayName}</strong></button>;})}</div><div className="sb-ghost-badges" ref={ghostBadges} aria-hidden="true">{scanScene?.activeSample&&<span data-ghost-id="active" className={scanScene.activeSample.isBest?'is-best':'is-active'}>{scanScene.activeSample.badgeText}</span>}{scanScene?.bestSample&&<span data-ghost-id="best" className="is-best">{scanScene.bestSample.badgeText}</span>}</div>{scanScene&&<div className="sb-scan-ghost-pill" role="status"><span>👻 扫描分身 · {scanScene.elementName}</span>{scanScene.activeSample?<strong>{scanScene.activeSample.paramText}{scanScene.activeSample.metricText?` → ${scanScene.activeSample.metricText}`:''}</strong>:scanScene.bestSample?<em>★ 最优 {scanScene.bestSample.paramText}{scanScene.bestSample.metricText?` → ${scanScene.bestSample.metricText}`:''}</em>:<span>{scanScene.fieldLabel}（{props.scanOverlay?.comparison.rows.length??0} 点）</span>}{props.scanOverlay?.pinned&&props.onClearScanOverlay&&<button type="button" onClick={props.onClearScanOverlay}>关闭分身</button>}</div>}</>}{cutaway&&props.onFocus&&<MicroscopeFocusReadout layout={cutaway} onChange={distance=>props.onFocus?.('end',distance)}/>} {previewObject?.objectMode==='distant'?<SpatialDistantPreview object={previewObject} result={props.result?.imaging?.find(r=>r.objectId===previewObject.id)}/>:previewObject&&<SpatialObjectPreview observerKind={observerKind==='eye'||observerKind==='sensor'?observerKind:undefined} steady={!!cutaway} object={previewObject} image={props.result?.imaging?.find(r=>r.objectId===previewObject.id)?imageView(props.experiment,props.result.imaging.find(r=>r.objectId===previewObject.id)!,undefined,!!cutaway):null} warning={props.result?.imaging?.find(r=>r.objectId===previewObject.id)?.warnings[0]}/>}<div className="sb-coordinate-widget" hidden={!!cutaway} role="img" aria-label="世界坐标方向：红色 X 前后，绿色 Y 高度，蓝色 Z 左右；方向随视角转动" title="X · 前后　Y · 高度　Z · 左右"><span>坐标方向</span><svg ref={directionWidget} viewBox="0 0 108 98" aria-hidden="true">{(['X','Y','Z'] as const).map((axis,index)=><g key={axis} data-axis={axis} className={'sb-axis-'+axis.toLowerCase()}><line x1="54" y1="49" x2={index===0?87:54} y2={index===1?16:49}/><circle r="3" cx="54" cy="49" visibility="hidden"/><text x={index===0?98:54} y={index===1?5:49}>{axis}</text></g>)}</svg></div><div ref={axisLabels} className="sb-gizmo-labels" aria-hidden="true"><span className="sb-axis-x">X</span><span className="sb-axis-y">Y</span><span className="sb-axis-z">Z</span></div>{failed&&<div className="sb-webgl-error">浏览器无法显示三维画面，请开启硬件加速。装置仍可编辑和保存。</div>}</div>;
+  return <div className={`spatial-canvas ${props.rendered?'':'sb-principle-canvas'}`} ref={host} data-testid="spatial-bench" data-camera-housing={!!cameraBody}>{!props.rendered&&<><div className="sb-build-labels" ref={componentLabels} aria-label="光学元件定位">{props.experiment.elements.map((element,index)=>{const displayName=cleanElementDisplayName(element.name);return <button key={element.id} data-element={element.id} data-below={element.kind==='object'||element.kind==='eye'} className={element.id===props.selectedId?'selected':''} aria-label={`选择${displayName}`} aria-pressed={element.id===props.selectedId} onClick={()=>props.onSelect(element.id)}><span>{String(index+1).padStart(2,'0')}</span><strong>{displayName}</strong></button>;})}</div><div className="sb-ghost-badges" ref={ghostBadges} aria-hidden="true">{scanScene?.activeSample&&<span data-ghost-id="active" className={scanScene.activeSample.isBest?'is-best':'is-active'}>{scanScene.activeSample.badgeText}</span>}{scanScene?.bestSample&&<span data-ghost-id="best" className="is-best">{scanScene.bestSample.badgeText}</span>}</div><span ref={distanceBadge} className="sb-distance-badge" aria-hidden="true"/>{scanScene&&<div className="sb-scan-ghost-pill" role="status"><span>👻 扫描分身 · {scanScene.elementName}</span>{scanScene.activeSample?<strong>{scanScene.activeSample.paramText}{scanScene.activeSample.metricText?` → ${scanScene.activeSample.metricText}`:''}</strong>:scanScene.bestSample?<em>★ 最优 {scanScene.bestSample.paramText}{scanScene.bestSample.metricText?` → ${scanScene.bestSample.metricText}`:''}</em>:<span>{scanScene.fieldLabel}（{props.scanOverlay?.comparison.rows.length??0} 点）</span>}{props.scanOverlay?.pinned&&props.onClearScanOverlay&&<button type="button" onClick={props.onClearScanOverlay}>关闭分身</button>}</div>}</>}{cutaway&&props.onFocus&&<MicroscopeFocusReadout layout={cutaway} onChange={distance=>props.onFocus?.('end',distance)}/>} {previewObject?.objectMode==='distant'?<SpatialDistantPreview object={previewObject} result={props.result?.imaging?.find(r=>r.objectId===previewObject.id)}/>:previewObject&&<SpatialObjectPreview observerKind={observerKind==='eye'||observerKind==='sensor'?observerKind:undefined} steady={!!cutaway} object={previewObject} image={props.result?.imaging?.find(r=>r.objectId===previewObject.id)?imageView(props.experiment,props.result.imaging.find(r=>r.objectId===previewObject.id)!,undefined,!!cutaway):null} warning={props.result?.imaging?.find(r=>r.objectId===previewObject.id)?.warnings[0]}/>}<div className="sb-coordinate-widget" hidden={!!cutaway} role="img" aria-label="世界坐标方向：红色 X 前后，绿色 Y 高度，蓝色 Z 左右；方向随视角转动" title="X · 前后　Y · 高度　Z · 左右"><span>坐标方向</span><svg ref={directionWidget} viewBox="0 0 108 98" aria-hidden="true">{(['X','Y','Z'] as const).map((axis,index)=><g key={axis} data-axis={axis} className={'sb-axis-'+axis.toLowerCase()}><line x1="54" y1="49" x2={index===0?87:54} y2={index===1?16:49}/><circle r="3" cx="54" cy="49" visibility="hidden"/><text x={index===0?98:54} y={index===1?5:49}>{axis}</text></g>)}</svg></div><div ref={axisLabels} className="sb-gizmo-labels" aria-hidden="true"><span className="sb-axis-x">X</span><span className="sb-axis-y">Y</span><span className="sb-axis-z">Z</span></div>{failed&&<div className="sb-webgl-error">浏览器无法显示三维画面，请开启硬件加速。装置仍可编辑和保存。</div>}</div>;
 }
