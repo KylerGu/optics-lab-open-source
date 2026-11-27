@@ -7,7 +7,7 @@ import CircularObservation from './CircularObservation';
 import { circularBuilderCopy } from './circularDiffraction';
 import type { SpatialExperiment } from './builderModel';
 import AssistantPanel from './AssistantPanel';
-import SceneFormulaSheet from './SceneFormulaSheet';
+import SceneFormulaSheet, { getEffectiveFormulaId } from './SceneFormulaSheet';
 import { useScenePanelWidth } from './useScenePanelWidth';
 import { formatSmartUnit } from './smartUnit';
 import { type SceneState, sceneKey } from './sceneRuntime';
@@ -61,7 +61,7 @@ export default function CircularDiffractionScene({ onDirectory, assistantOpen, o
   const pending = useRef<CircularParameters | null>(null), gesture = useRef(false), raf = useRef<number | null>(null);
   const [compact,setCompact]=useState(()=>window.innerWidth<1000);
   const [panelOpen, setPanelOpen] = useState(()=>window.innerWidth>=1000), [resultsOpen, setResultsOpen] = useState(()=>window.innerWidth>=1280), [formulaOpen, setFormulaOpen] = useState(false), [activeFormulaId, setActiveFormulaId] = useState<string | null>(null);
-  const openFormula = (formulaId: string) => { finish(); setActiveFormulaId(formulaId); setFormulaOpen(true); };
+  const openFormula = (formulaId: string) => { finish(); if (formulaOpen && getEffectiveFormulaId(circularState(p), activeFormulaId) === formulaId) { setFormulaOpen(false); return; } setActiveFormulaId(formulaId); setFormulaOpen(true); };
   const [annotations, setAnnotations] = useState(readAnnotations);
   useEffect(()=>{
     const left=matchMedia('(max-width:999px)'),right=matchMedia('(max-width:1279px)');

@@ -28,7 +28,7 @@ import AssistantPanel from './AssistantPanel';
 import SceneDiagram, { SceneCurve, initialSceneView, type SceneView } from './SceneDiagram';
 import SceneImagePreview from './SceneImagePreview';
 import type {AberrationQuantity} from './aberrationQuantities';
-import SceneFormulaSheet, { getSceneFormulaTopicIds } from './SceneFormulaSheet';
+import SceneFormulaSheet, { getEffectiveFormulaId, getSceneFormulaTopicIds } from './SceneFormulaSheet';
 import { quantityToFormulaId } from './sceneLiveFormula';
 import SceneQuantityLabel from './SceneQuantityLabel';
 import OpticalSystemResults from './OpticalSystemResults';
@@ -145,7 +145,15 @@ export default function OpticsScene({sceneId,assistantOpen,onCloseAssistant,onDi
     setFocusedFormulaQty(quantityKey);
   };
   const inspectQuantityFormula=(quantityKey:string)=>{
-    syncFormulaFocus(quantityKey);
+    const ids=getSceneFormulaTopicIds(state);
+    const matched=quantityToFormulaId(sceneId,quantityKey,ids);
+    const currentId=getEffectiveFormulaId(state,activeFormulaId);
+    if(formulasOpen&&(!matched||currentId===matched)){
+      setFormulasOpen(false);
+      return;
+    }
+    if(matched)setActiveFormulaId(matched);
+    setFocusedFormulaQty(quantityKey);
     setFormulasOpen(true);
     if(answerSelection&&!answerSelection.selected.has(quantityKey as never)){
       const canToggle=(definition.model==='lens'&&quantityKey in THIN_LENS_SYMBOLS)
