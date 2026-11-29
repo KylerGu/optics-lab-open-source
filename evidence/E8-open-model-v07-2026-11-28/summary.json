@@ -1,9 +1,9 @@
 {
   "experiment": "E8-open-model-v07-2026-11-28",
   "date": "2026-11-28",
-  "code_version": "v0.7.0 (b5b907f)",
+  "code_version": "main (b5b907f, post-v0.7.0); DashScope thinking_budget adapter merged in 9b2998e",
   "model": "qwen3.8-27b",
-  "model_type": "开源权重模型（27B）",
+  "model_type": "开源权重模型（27B，Apache-2.0）",
   "provider": "阿里云百炼 OpenAI 兼容接口",
   "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
   "parameters": {
