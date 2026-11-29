@@ -1,0 +1,88 @@
+name: 问题反馈
+description: 报告计算结果异常、界面错误、助手无响应等问题
+title: "[问题] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！为了尽快复现问题，请尽量填写完整。
+        **提交前请去掉截图、日志和配置中的 API 密钥及个人信息。**
+  - type: dropdown
+    id: environment
+    attributes:
+      label: 使用环境
+      options:
+        - 在线演示站
+        - 本地开发模式（npm run dev）
+        - 本地构建或 Docker 部署
+        - 其他
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: 版本或提交号
+      description: 例如 v0.7.0，或 git log 中的提交号；在线演示站可留空
+  - type: dropdown
+    id: area
+    attributes:
+      label: 涉及功能
+      options:
+        - 仿真场景与场景助手
+        - 公式库与公式速查
+        - 三维光路搭建
+        - 实验探究
+        - 模型设置与接口
+        - 保存与导出
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: scenario
+    attributes:
+      label: 使用场景
+      description: 你当时想完成什么任务？例如“比较显微镜不同数值孔径下的分辨间距”
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      placeholder: |
+        1. 打开……
+        2. 设置……
+        3. 点击或提问……
+    validations:
+      required: true
+  - type: textarea
+    id: parameters
+    attributes:
+      label: 输入参数
+      description: 相关的场景参数、器件参数或提问原文；也可以附上导出的装置文件或 CSV/JSON 数据
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+      description: 如果是数值问题，请写出你依据的公式或参考值
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 页面显示、报错信息或计算读数；可附截图
+    validations:
+      required: true
+  - type: textarea
+    id: model
+    attributes:
+      label: 模型与运行环境
+      description: 使用助手时，请写明模型服务商与模型名称；以及浏览器和操作系统
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: 隐私确认
+      options:
+        - label: 我已去掉截图、日志和配置中的 API 密钥及个人信息
+          required: true

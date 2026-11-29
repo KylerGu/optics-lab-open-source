@@ -1,0 +1,49 @@
+name: 新增光学场景或模型
+description: 建议新增或改进一个光学场景、计算模型或教学预设
+title: "[场景] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        平台的每个光学场景都需要明确输入参数、单位、适用条件和可复算案例，定量结果由程序计算而不是由模型生成。
+        请尽量按以下内容填写；资料请注明出处，不要粘贴受版权保护的教材原文或图片。
+  - type: textarea
+    id: physics
+    attributes:
+      label: 物理问题与教学用途
+      description: 这个场景要回答什么问题？适合哪门课程或哪个实验的预习？
+    validations:
+      required: true
+  - type: textarea
+    id: inputs
+    attributes:
+      label: 输入参数与单位
+      description: 列出参数名称、单位和合理的取值范围
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: 适用条件与不适用情形
+      description: 例如近轴近似、理想薄透镜、单色光；超出这些条件时应如何提示
+    validations:
+      required: true
+  - type: textarea
+    id: cases
+    attributes:
+      label: 可复算案例
+      description: 至少给出一组输入与期望输出，并说明依据的公式或公开资料
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: 参考资料
+      description: 教材章节、论文或厂商公开数据表的名称与链接，并注明其许可或使用条件
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: 参与意愿
+      options:
+        - label: 我愿意按 CONTRIBUTING.md 的约定提交实现与测试
