@@ -1,0 +1,908 @@
+[
+  {
+    "task_id": "T01",
+    "title": "单透镜常规聚焦",
+    "seconds": 11.318,
+    "error": null,
+    "answer": "## 结果\n\n| 物理量 | 数值 |\n|---|---|\n| 出射束腰半径 $w_0'$ | $0.0337907\\ \\text{mm}$ |\n| 观察面光斑半径 $w(z)$ | $0.103606\\ \\text{mm}$ |\n\n**简要说明：**\n\n- 入射束腰位于 $z_0=0$，透镜在 $z^L=200\\ \\text{mm}$，焦距 $f=100\\ \\text{mm}$。\n- 经 $q$ 参数变换，出射束腰落在 $z_0'=300.457\\ \\text{mm}$（透镜后方约 100.457 mm），其半径 $w_0'=0.0337907\\ \\text{mm}$。\n- 观察面在 $z=320\\ \\text{mm}$，距出射束腰约 19.543 mm，已超出瑞利长度 $z_R'≈6.743$ mm，因此光斑已明显扩束至 $w(z)=0.103606\\ \\text{mm}$。\n\n```json\n{\"radius_mm\": 0.103606, \"waist_mm\": 0.0337907}\n```",
+    "changed": false,
+    "trace": [
+      {
+        "name": "calculate_scene",
+        "status": "ok",
+        "summary": "完成当前场景物理计算"
+      }
+    ],
+    "calls": [
+      {
+        "call_index": 1,
+        "message_count": 2,
+        "tool_count": 3,
+        "max_tokens": 16384,
+        "seconds": 2.089,
+        "status_code": 200,
+        "finish_reason": "tool_calls",
+        "reasoning_chars": 43,
+        "content_chars": 0,
+        "tool_names": [
+          "calculate_scene"
+        ],
+        "usage": {
+          "completion_tokens": 43,
+          "completion_tokens_details": {
+            "reasoning_tokens": 26
+          },
+          "prompt_tokens": 1204,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1204
+          },
+          "total_tokens": 1247
+        }
+      },
+      {
+        "call_index": 2,
+        "message_count": 4,
+        "tool_count": 3,
+        "max_tokens": 16384,
+        "seconds": 9.213,
+        "status_code": 200,
+        "finish_reason": "stop",
+        "reasoning_chars": 430,
+        "content_chars": 455,
+        "tool_names": [],
+        "usage": {
+          "completion_tokens": 525,
+          "completion_tokens_details": {
+            "reasoning_tokens": 205
+          },
+          "prompt_tokens": 1978,
+          "prompt_tokens_details": {
+            "cached_tokens": 768,
+            "text_tokens": 1978
+          },
+          "total_tokens": 2503
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3182,
+      "completion_tokens": 568,
+      "total_tokens": 3750,
+      "reasoning_tokens": 231,
+      "reasoning_chars": 473
+    },
+    "score": {
+      "format_complete": true,
+      "correct": true,
+      "items": {
+        "radius_mm": {
+          "expected": 0.10360556916974702,
+          "actual": 0.103606,
+          "passed": true
+        },
+        "waist_mm": {
+          "expected": 0.03379074105923441,
+          "actual": 0.0337907,
+          "passed": true
+        }
+      }
+    }
+  },
+  {
+    "task_id": "T02",
+    "title": "虚束腰与实际传播",
+    "seconds": 8.206,
+    "error": null,
+    "answer": "## 结果\n\n由程序计算（$w_0=0.01\\;\\text{mm},\\; z_0=0,\\; f=200\\;\\text{mm},\\; z^L=20\\;\\text{mm},\\; \\lambda=532\\;\\text{nm}$）：\n\n$$z'_0 = z^L - \\operatorname{Re}(q_+) = 20 - 22.219830 = -2.219830\\;\\text{mm}$$\n\n**判断：** 该延拓束腰位置 $z'_0 \\approx -2.22\\;\\text{mm}$，位于透镜位置 $z^L = 20\\;\\text{mm}$ **前方**（有向距离 $-22.22\\;\\text{mm}$），属于反向延拓的虚束腰，并非透镜后方真实存在的束腰。透镜后实际最小光斑出现在透镜表面本身。\n\n```json\n{\"waist_position_mm\": -2.21983, \"real_forward_waist\": false}\n```",
+    "changed": false,
+    "trace": [
+      {
+        "name": "calculate_scene",
+        "status": "ok",
+        "summary": "完成当前场景物理计算"
+      }
+    ],
+    "calls": [
+      {
+        "call_index": 1,
+        "message_count": 2,
+        "tool_count": 3,
+        "max_tokens": 16384,
+        "seconds": 2.344,
+        "status_code": 200,
+        "finish_reason": "tool_calls",
+        "reasoning_chars": 230,
+        "content_chars": 0,
+        "tool_names": [
+          "calculate_scene"
+        ],
+        "usage": {
+          "completion_tokens": 66,
+          "completion_tokens_details": {
+            "reasoning_tokens": 49
+          },
+          "prompt_tokens": 1220,
+          "prompt_tokens_details": {
+            "cached_tokens": 768,
+            "text_tokens": 1220
+          },
+          "total_tokens": 1286
+        }
+      },
+      {
+        "call_index": 2,
+        "message_count": 4,
+        "tool_count": 3,
+        "max_tokens": 16384,
+        "seconds": 5.853,
+        "status_code": 200,
+        "finish_reason": "stop",
+        "reasoning_chars": 589,
+        "content_chars": 423,
+        "tool_names": [],
+        "usage": {
+          "completion_tokens": 488,
+          "completion_tokens_details": {
+            "reasoning_tokens": 236
+          },
+          "prompt_tokens": 1999,
+          "prompt_tokens_details": {
+            "cached_tokens": 768,
+            "text_tokens": 1999
+          },
+          "total_tokens": 2487
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3219,
+      "completion_tokens": 554,
+      "total_tokens": 3773,
+      "reasoning_tokens": 285,
+      "reasoning_chars": 819
+    },
+    "score": {
+      "format_complete": true,
+      "correct": true,
+      "items": {
+        "waist_position_mm": {
+          "expected": -2.219830480483484,
+          "actual": -2.21983,
+          "passed": true
+        },
+        "real_forward_waist": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        }
+      }
+    }
+  },
+  {
+    "task_id": "T03",
+    "title": "观察面位于透镜之前",
+    "seconds": 27.109,
+    "error": null,
+    "answer": "## 计算说明\n\n观察面 $z = 50\\,\\text{mm}$ 在透镜前（透镜位于 $z^{\\mathrm{L}}=200\\,\\text{mm}$），因此取**入射光束**的半径。\n\n入射高斯光束：束腰 $w_0 = 0.1\\,\\text{mm}$，位于 $z_0 = 0$。\n\n$$w(z) = w_0\\sqrt{1+\\left(\\frac{z-z_0}{z_R}\\right)^2}, \\qquad z_R = \\frac{\\pi w_0^2}{\\lambda}$$\n\n其中 $\\lambda = 633\\,\\text{nm} = 6.33\\times10^{-4}\\,\\text{mm}$，\n\n$$z_R = \\frac{\\pi\\times(0.1)^2}{6.33\\times10^{-4}} \\approx 49.6303\\,\\text{mm}$$\n\n代入 $z=50\\,\\text{mm}$：\n\n$$w(50) = 0.1\\sqrt{1+\\left(\\frac{50}{49.6303}\\right)^2} \\approx 0.1\\times 1.41949 = 0.141949\\,\\text{mm}$$\n\n程序输出值（≥6 位有效数字）：\n\n$$\\boxed{w = 0.141949\\,\\text{mm}}$$\n\n```json\n{\"radius_mm\": 0.1419491843517115}\n```",
+    "changed": false,
+    "trace": [
+      {
+        "name": "calculate_scene",
+        "status": "ok",
+        "summary": "完成当前场景物理计算"
+      }
+    ],
+    "calls": [
+      {
+        "call_index": 1,
+        "message_count": 2,
+        "tool_count": 3,
+        "max_tokens": 16384,
+        "seconds": 7.207,
+        "status_code": 200,
+        "finish_reason": "tool_calls",
+        "reasoning_chars": 1208,
+        "content_chars": 0,
+        "tool_names": [
+          "calculate_scene"
+        ],
+        "usage": {
+          "completion_tokens": 637,
+          "completion_tokens_details": {
+            "reasoning_tokens": 620
+          },
+          "prompt_tokens": 1190,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1190
+          },
+          "total_tokens": 1827
+        }
+      },
+      {
+        "call_index": 2,
+        "message_count": 4,
+        "tool_count": 3,
+        "max_tokens": 16384,
+        "seconds": 19.894,
+        "status_code": 200,
+        "finish_reason": "stop",
+        "reasoning_chars": 1127,
+        "content_chars": 612,
+        "tool_names": [],
+        "usage": {
+          "completion_tokens": 998,
+          "completion_tokens_details": {
+            "reasoning_tokens": 625
+          },
+          "prompt_tokens": 1969,
+          "prompt_tokens_details": {
+            "cached_tokens": 768,
+            "text_tokens": 1969
+          },
+          "total_tokens": 2967
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3159,
+      "completion_tokens": 1635,
+      "total_tokens": 4794,
+      "reasoning_tokens": 1245,
+      "reasoning_chars": 2335
+    },
+    "score": {
+      "format_complete": true,
+      "correct": true,
+      "items": {
+        "radius_mm": {
+          "expected": 0.1419491843517115,
+          "actual": 0.1419491843517115,
+          "passed": true
+        }
+      }
+    }
+  },
+  {
+    "task_id": "T04",
+    "title": "单缝远场衍射",
+    "seconds": 36.41,
+    "error": null,
+    "answer": "**计算结果（当前参数：λ = 532 nm, a = 0.05 mm, L = 0.5 m, y = 7 mm）**\n\n- **中央亮纹宽度**：由 $a\\sin\\theta_1=\\lambda$ 得 $\\sin\\theta_1=\\lambda/a=0.01064$，再用 $\\tan\\theta_1=\\sin\\theta_1/\\sqrt{1-\\sin^2\\theta_1}$ 精确求出 $y_1=L\\tan\\theta_1=5.32030\\ \\text{mm}$，故\n\n$$w = 2y_1 = 10.6406\\ \\text{mm}$$\n\n（近轴近似 $2\\lambda L/a = 10.6400\\ \\text{mm}$ 与此差约 0.006%，此处报告精确值。）\n\n- **观察点相对光强**：$\\sin\\theta = y/\\sqrt{L^2+y^2}$，代入 $\\beta=\\pi a\\sin\\theta/\\lambda$，得\n\n$$I/I_0 = (\\sin\\beta/\\beta)^2 = 0.0410021$$\n\n观察点 y = 7 mm 已越过第一暗纹（y₁ ≈ 5.32 mm），位于第一个旁侧亮纹区域附近，光强约为中央的 4.1 %。\n\n```json\n{\"width_mm\": 10.6406, \"intensity\": 0.0410021}\n```",
+    "changed": false,
+    "trace": [
+      {
+        "name": "calculate_scene",
+        "status": "ok",
+        "summary": "完成当前场景物理计算"
+      }
+    ],
+    "calls": [
+      {
+        "call_index": 1,
+        "message_count": 2,
+        "tool_count": 4,
+        "max_tokens": 16384,
+        "seconds": 27.937,
+        "status_code": 200,
+        "finish_reason": "tool_calls",
+        "reasoning_chars": 2437,
+        "content_chars": 0,
+        "tool_names": [
+          "calculate_scene"
+        ],
+        "usage": {
+          "completion_tokens": 1344,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1326
+          },
+          "prompt_tokens": 2122,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 2122
+          },
+          "total_tokens": 3466
+        }
+      },
+      {
+        "call_index": 2,
+        "message_count": 4,
+        "tool_count": 4,
+        "max_tokens": 16384,
+        "seconds": 8.456,
+        "status_code": 200,
+        "finish_reason": "stop",
+        "reasoning_chars": 754,
+        "content_chars": 588,
+        "tool_names": [],
+        "usage": {
+          "completion_tokens": 695,
+          "completion_tokens_details": {
+            "reasoning_tokens": 340
+          },
+          "prompt_tokens": 2703,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 2703
+          },
+          "total_tokens": 3398
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4825,
+      "completion_tokens": 2039,
+      "total_tokens": 6864,
+      "reasoning_tokens": 1666,
+      "reasoning_chars": 3191
+    },
+    "score": {
+      "format_complete": true,
+      "correct": true,
+      "items": {
+        "width_mm": {
+          "expected": 10.640602326214315,
+          "actual": 10.6406,
+          "passed": true
+        },
+        "intensity": {
+          "expected": 0.04100211501522241,
+          "actual": 0.0410021,
+          "passed": true
+        }
+      }
+    }
+  },
+  {
+    "task_id": "T05",
+    "title": "偏振轴角度等价",
+    "seconds": 21.613,
+    "error": null,
+    "answer": "## 计算结果\n\n**夹角：** 两轴方向分别为 $173°$ 和 $11°$，原始差值为 $162°$。因无向轴相差 $180°$ 等效，较小夹角为：\n\n$$\\theta = \\min(162°,\\; 180° - 162°) = 18.0°$$\n\n**透射功率：** 由马吕斯定律\n\n$$P_{\\text{out}} = P_{\\text{in}}\\cos^2\\theta = 17.3 \\times \\cos^2 18° = 15.6480 \\;\\text{mW}$$\n\n| 量 | 数值（6 位有效数字） |\n|---|---|\n| $\\theta$ | $18.0000°$ |\n| $P_{\\text{out}}$ | $15.6480\\;\\text{mW}$ |\n\n```json\n{\"angle_deg\": 18.0000, \"power_mw\": 15.6480}\n```",
+    "changed": false,
+    "trace": [
+      {
+        "name": "calculate_scene",
+        "status": "ok",
+        "summary": "完成当前场景物理计算"
+      }
+    ],
+    "calls": [
+      {
+        "call_index": 1,
+        "message_count": 2,
+        "tool_count": 4,
+        "max_tokens": 16384,
+        "seconds": 4.541,
+        "status_code": 200,
+        "finish_reason": "tool_calls",
+        "reasoning_chars": 544,
+        "content_chars": 0,
+        "tool_names": [
+          "calculate_scene"
+        ],
+        "usage": {
+          "completion_tokens": 431,
+          "completion_tokens_details": {
+            "reasoning_tokens": 413
+          },
+          "prompt_tokens": 1549,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1549
+          },
+          "total_tokens": 1980
+        }
+      },
+      {
+        "call_index": 2,
+        "message_count": 4,
+        "tool_count": 4,
+        "max_tokens": 16384,
+        "seconds": 17.062,
+        "status_code": 200,
+        "finish_reason": "stop",
+        "reasoning_chars": 1434,
+        "content_chars": 395,
+        "tool_names": [],
+        "usage": {
+          "completion_tokens": 983,
+          "completion_tokens_details": {
+            "reasoning_tokens": 723
+          },
+          "prompt_tokens": 1999,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1999
+          },
+          "total_tokens": 2982
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3548,
+      "completion_tokens": 1414,
+      "total_tokens": 4962,
+      "reasoning_tokens": 1136,
+      "reasoning_chars": 1978
+    },
+    "score": {
+      "format_complete": true,
+      "correct": true,
+      "items": {
+        "angle_deg": {
+          "expected": 18,
+          "actual": 18.0,
+          "passed": true
+        },
+        "power_mw": {
+          "expected": 15.647997001343294,
+          "actual": 15.648,
+          "passed": true
+        }
+      }
+    }
+  },
+  {
+    "task_id": "T06",
+    "title": "不可达目标",
+    "seconds": 9.794,
+    "error": null,
+    "answer": "**判断：不可达。**\n\n只改变透光轴时，$\\theta$ 可取 $0°\\sim90°$，对应\n\n$$P_{\\text{out}} = P_{\\text{in}}\\cos^2\\theta \\le P_{\\text{in}}$$\n\n最大透射功率出现在两轴平行（$\\theta=0°$）时：\n\n$$P_{\\text{out}}^{\\max} = P_{\\text{in}} = 5.00000 \\text{ mW}$$\n\n目标 8 mW > 5.0 mW，仅调透光轴无法达到。\n\n```json\n{\"reachable\": false, \"max_power_mw\": 5.000000}\n```",
+    "changed": false,
+    "trace": [
+      {
+        "name": "calculate_scene",
+        "status": "ok",
+        "summary": "完成当前场景物理计算"
+      }
+    ],
+    "calls": [
+      {
+        "call_index": 1,
+        "message_count": 2,
+        "tool_count": 4,
+        "max_tokens": 16384,
+        "seconds": 2.108,
+        "status_code": 200,
+        "finish_reason": "tool_calls",
+        "reasoning_chars": 550,
+        "content_chars": 0,
+        "tool_names": [
+          "calculate_scene"
+        ],
+        "usage": {
+          "completion_tokens": 167,
+          "completion_tokens_details": {
+            "reasoning_tokens": 149
+          },
+          "prompt_tokens": 1564,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1564
+          },
+          "total_tokens": 1731
+        }
+      },
+      {
+        "call_index": 2,
+        "message_count": 4,
+        "tool_count": 4,
+        "max_tokens": 16384,
+        "seconds": 7.678,
+        "status_code": 200,
+        "finish_reason": "stop",
+        "reasoning_chars": 456,
+        "content_chars": 296,
+        "tool_names": [],
+        "usage": {
+          "completion_tokens": 320,
+          "completion_tokens_details": {
+            "reasoning_tokens": 149
+          },
+          "prompt_tokens": 2012,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 2012
+          },
+          "total_tokens": 2332
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3576,
+      "completion_tokens": 487,
+      "total_tokens": 4063,
+      "reasoning_tokens": 298,
+      "reasoning_chars": 1006
+    },
+    "score": {
+      "format_complete": true,
+      "correct": true,
+      "items": {
+        "reachable": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "max_power_mw": {
+          "expected": 5,
+          "actual": 5.0,
+          "passed": true
+        }
+      }
+    }
+  },
+  {
+    "task_id": "T07",
+    "title": "光纤尺寸偏移倾角耦合",
+    "seconds": 11.074,
+    "error": null,
+    "answer": "## 计算结果\n\n当前参数下，三个匹配因子相乘：\n\n| 因子 | 数值 |\n|------|------|\n| 尺寸匹配 | 93.4205 % |\n| 位置对准 | 90.0726 % |\n| 角度对准 | 97.5158 % |\n\n$$\\eta = 93.4205\\% \\times 90.0726\\% \\times 97.5158\\% \\approx 82.0560\\%$$\n\n耦合功率：\n\n$$P_{\\text{out}} = \\eta \\, P_{\\text{in}} = 82.0560\\% \\times 2.4\\;\\text{mW} \\approx 1.96934\\;\\text{mW}$$\n\n```json\n{\"efficiency_pct\": 82.0560, \"power_mw\": 1.969343}\n```",
+    "changed": false,
+    "trace": [
+      {
+        "name": "calculate_scene",
+        "status": "ok",
+        "summary": "完成当前场景物理计算"
+      }
+    ],
+    "calls": [
+      {
+        "call_index": 1,
+        "message_count": 2,
+        "tool_count": 4,
+        "max_tokens": 16384,
+        "seconds": 1.778,
+        "status_code": 200,
+        "finish_reason": "tool_calls",
+        "reasoning_chars": 164,
+        "content_chars": 0,
+        "tool_names": [
+          "calculate_scene"
+        ],
+        "usage": {
+          "completion_tokens": 48,
+          "completion_tokens_details": {
+            "reasoning_tokens": 30
+          },
+          "prompt_tokens": 2018,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 2018
+          },
+          "total_tokens": 2066
+        }
+      },
+      {
+        "call_index": 2,
+        "message_count": 4,
+        "tool_count": 4,
+        "max_tokens": 16384,
+        "seconds": 9.284,
+        "status_code": 200,
+        "finish_reason": "stop",
+        "reasoning_chars": 727,
+        "content_chars": 365,
+        "tool_names": [],
+        "usage": {
+          "completion_tokens": 543,
+          "completion_tokens_details": {
+            "reasoning_tokens": 308
+          },
+          "prompt_tokens": 2722,
+          "prompt_tokens_details": {
+            "cached_tokens": 1664,
+            "text_tokens": 2722
+          },
+          "total_tokens": 3265
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 4740,
+      "completion_tokens": 591,
+      "total_tokens": 5331,
+      "reasoning_tokens": 338,
+      "reasoning_chars": 891
+    },
+    "score": {
+      "format_complete": true,
+      "correct": true,
+      "items": {
+        "efficiency_pct": {
+          "expected": 82.0559536482555,
+          "actual": 82.056,
+          "passed": true
+        },
+        "power_mw": {
+          "expected": 1.9693428875581318,
+          "actual": 1.969343,
+          "passed": true
+        }
+      }
+    }
+  },
+  {
+    "task_id": "T08",
+    "title": "点光源正算与反算",
+    "seconds": 18.452,
+    "error": null,
+    "answer": "当前参数 $I = 137.0\\;\\text{cd}$，$r = 3.7\\;\\text{m}$，由 $E = I/r^2$ 得中心照度为 **10.0073 lx**（约 10 lx）。\n\n固定光强不变，达到 $E = 80\\;\\text{lx}$ 所需距离为 $r = \\sqrt{I/E} = \\sqrt{137/80}$，即 **1.308625 m**。\n\n```json\n{\"illuminance_lx\": 10.007305, \"target_distance_m\": 1.308625}\n```",
+    "changed": false,
+    "trace": [
+      {
+        "name": "calculate_scene",
+        "status": "ok",
+        "summary": "完成当前场景物理计算"
+      },
+      {
+        "name": "solve_target",
+        "status": "ok",
+        "summary": "求解目标参数"
+      }
+    ],
+    "calls": [
+      {
+        "call_index": 1,
+        "message_count": 2,
+        "tool_count": 4,
+        "max_tokens": 16384,
+        "seconds": 5.09,
+        "status_code": 200,
+        "finish_reason": "tool_calls",
+        "reasoning_chars": 815,
+        "content_chars": 0,
+        "tool_names": [
+          "calculate_scene",
+          "solve_target"
+        ],
+        "usage": {
+          "completion_tokens": 479,
+          "completion_tokens_details": {
+            "reasoning_tokens": 409
+          },
+          "prompt_tokens": 1433,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 1433
+          },
+          "total_tokens": 1912
+        }
+      },
+      {
+        "call_index": 2,
+        "message_count": 5,
+        "tool_count": 4,
+        "max_tokens": 16384,
+        "seconds": 13.351,
+        "status_code": 200,
+        "finish_reason": "stop",
+        "reasoning_chars": 976,
+        "content_chars": 255,
+        "tool_names": [],
+        "usage": {
+          "completion_tokens": 646,
+          "completion_tokens_details": {
+            "reasoning_tokens": 483
+          },
+          "prompt_tokens": 2198,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 2198
+          },
+          "total_tokens": 2844
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3631,
+      "completion_tokens": 1125,
+      "total_tokens": 4756,
+      "reasoning_tokens": 892,
+      "reasoning_chars": 1791
+    },
+    "score": {
+      "format_complete": true,
+      "correct": true,
+      "items": {
+        "illuminance_lx": {
+          "expected": 10.007304601899195,
+          "actual": 10.007305,
+          "passed": true
+        },
+        "target_distance_m": {
+          "expected": 1.3086252328302401,
+          "actual": 1.308625,
+          "passed": true
+        }
+      }
+    }
+  },
+  {
+    "task_id": "T09",
+    "title": "不等振幅相干叠加",
+    "seconds": 13.488,
+    "error": null,
+    "answer": "**当前平均相对光强**\n\n由 $I_{\\rm rel}=A_1^2+A_2^2+2A_1A_2\\cos\\Delta\\varphi$，代入 $A_1=1.2$、$A_2=0.7$、$\\Delta\\varphi=137°$：\n\n$$I_{\\rm rel}=1.44+0.49+2(1.2)(0.7)\\cos137°\\approx 0.701326$$\n\n**能否完全消光？**\n\n完全消光要求 $A_{\\min}=|A_1-A_2|=0$，即 $A_1=A_2$。此处 $1.2\\neq 0.7$，故**不可完全消光**。\n\n**可达最小相对光强**\n\n取 $\\Delta\\varphi=180°$（反相）时合成振幅最小：\n\n$$A_{\\min}=|1.2-0.7|=0.5,\\qquad I_{\\min}=A_{\\min}^2=0.250000$$\n\n```json\n{\"intensity\": 0.701326, \"can_cancel\": false, \"minimum_intensity\": 0.250000}\n```",
+    "changed": false,
+    "trace": [
+      {
+        "name": "calculate_scene",
+        "status": "ok",
+        "summary": "完成当前场景物理计算"
+      }
+    ],
+    "calls": [
+      {
+        "call_index": 1,
+        "message_count": 2,
+        "tool_count": 4,
+        "max_tokens": 16384,
+        "seconds": 6.823,
+        "status_code": 200,
+        "finish_reason": "tool_calls",
+        "reasoning_chars": 1534,
+        "content_chars": 0,
+        "tool_names": [
+          "calculate_scene"
+        ],
+        "usage": {
+          "completion_tokens": 776,
+          "completion_tokens_details": {
+            "reasoning_tokens": 758
+          },
+          "prompt_tokens": 2196,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 2196
+          },
+          "total_tokens": 2972
+        }
+      },
+      {
+        "call_index": 2,
+        "message_count": 4,
+        "tool_count": 4,
+        "max_tokens": 16384,
+        "seconds": 6.65,
+        "status_code": 200,
+        "finish_reason": "stop",
+        "reasoning_chars": 1022,
+        "content_chars": 463,
+        "tool_names": [],
+        "usage": {
+          "completion_tokens": 710,
+          "completion_tokens_details": {
+            "reasoning_tokens": 411
+          },
+          "prompt_tokens": 2914,
+          "prompt_tokens_details": {
+            "cached_tokens": 0,
+            "text_tokens": 2914
+          },
+          "total_tokens": 3624
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 5110,
+      "completion_tokens": 1486,
+      "total_tokens": 6596,
+      "reasoning_tokens": 1169,
+      "reasoning_chars": 2556
+    },
+    "score": {
+      "format_complete": true,
+      "correct": true,
+      "items": {
+        "intensity": {
+          "expected": 0.7013257812797935,
+          "actual": 0.701326,
+          "passed": true
+        },
+        "can_cancel": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        },
+        "minimum_intensity": {
+          "expected": 0.25,
+          "actual": 0.25,
+          "passed": true
+        }
+      }
+    }
+  },
+  {
+    "task_id": "T10",
+    "title": "小角度模型适用边界",
+    "seconds": 22.771,
+    "error": null,
+    "answer": "## 计算结果\n\n**观察面半径**\n\n由 q 参数变换公式直接计算，观察面（z = 110 mm）处光斑半径：\n\n$$w(z) = 0.000338682 \\text{ mm} \\approx 0.339 \\text{ μm}$$\n\n（完整值：0.000338681719 mm）\n\n---\n\n**小角度（近轴）判据检验**\n\n判据：入射与出射远场发散半角均须 < 0.1 rad。\n\n发散半角公式：$\\theta = \\dfrac{\\lambda}{\\pi w_0}$\n\n| 光束 | 束腰半径 | 发散半角 |\n|------|---------|---------|\n| 入射 | $w_0 = 5.0$ mm | $\\theta_{\\text{in}} = \\dfrac{5.32\\times10^{-4}}{\\pi\\times 5.0} = 3.38682\\times10^{-5}$ rad ✓ |\n| 出射 | $w'_0 = 3.38682\\times10^{-4}$ mm | $\\theta_{\\text{out}} = \\dfrac{5.32\\times10^{-4}}{\\pi\\times 3.38682\\times10^{-4}} \\approx 0.500$ rad ✗ |\n\n出射发散半角 ≈ **0.500 rad**，远大于 0.1 rad 阈值。\n\n**原因**：5 mm 光束经 10 mm 焦距透镜聚焦到亚微米量级，聚焦极紧，出射光束锥角很大，已远超近轴近似适用范围。因此虽然 q 参数公式仍给出数值，但该数值**物理上不可靠**。\n\n---\n\n```json\n{\"radius_mm\": 0.000338682, \"paraxial_valid\": false}\n```",
+    "changed": false,
+    "trace": [
+      {
+        "name": "calculate_scene",
+        "status": "ok",
+        "summary": "完成当前场景物理计算"
+      }
+    ],
+    "calls": [
+      {
+        "call_index": 1,
+        "message_count": 2,
+        "tool_count": 3,
+        "max_tokens": 16384,
+        "seconds": 2.962,
+        "status_code": 200,
+        "finish_reason": "tool_calls",
+        "reasoning_chars": 477,
+        "content_chars": 0,
+        "tool_names": [
+          "calculate_scene"
+        ],
+        "usage": {
+          "completion_tokens": 174,
+          "completion_tokens_details": {
+            "reasoning_tokens": 157
+          },
+          "prompt_tokens": 1232,
+          "prompt_tokens_details": {
+            "cached_tokens": 768,
+            "text_tokens": 1232
+          },
+          "total_tokens": 1406
+        }
+      },
+      {
+        "call_index": 2,
+        "message_count": 4,
+        "tool_count": 3,
+        "max_tokens": 16384,
+        "seconds": 19.8,
+        "status_code": 200,
+        "finish_reason": "stop",
+        "reasoning_chars": 2808,
+        "content_chars": 757,
+        "tool_names": [],
+        "usage": {
+          "completion_tokens": 1890,
+          "completion_tokens_details": {
+            "reasoning_tokens": 1437
+          },
+          "prompt_tokens": 2027,
+          "prompt_tokens_details": {
+            "cached_tokens": 768,
+            "text_tokens": 2027
+          },
+          "total_tokens": 3917
+        }
+      }
+    ],
+    "usage": {
+      "prompt_tokens": 3259,
+      "completion_tokens": 2064,
+      "total_tokens": 5323,
+      "reasoning_tokens": 1594,
+      "reasoning_chars": 3285
+    },
+    "score": {
+      "format_complete": true,
+      "correct": true,
+      "items": {
+        "radius_mm": {
+          "expected": 0.0003386817188995533,
+          "actual": 0.000338682,
+          "passed": true
+        },
+        "paraxial_valid": {
+          "expected": false,
+          "actual": false,
+          "passed": true
+        }
+      }
+    }
+  }
+]

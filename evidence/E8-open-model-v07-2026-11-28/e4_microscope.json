@@ -1,0 +1,138 @@
+{
+  "task": "E4-microscope-reuse",
+  "passed": true,
+  "seconds": 52.246,
+  "error": null,
+  "calls": [
+    {
+      "call_index": 1,
+      "message_count": 2,
+      "tool_count": 6,
+      "max_tokens": 16384,
+      "seconds": 10.255,
+      "status_code": 200,
+      "finish_reason": "tool_calls",
+      "reasoning_chars": 560,
+      "content_chars": 0,
+      "tool_names": [
+        "read_research"
+      ],
+      "usage": {
+        "completion_tokens": 324,
+        "completion_tokens_details": {
+          "reasoning_tokens": 294
+        },
+        "prompt_tokens": 3142,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 3142
+        },
+        "total_tokens": 3466
+      }
+    },
+    {
+      "call_index": 2,
+      "message_count": 4,
+      "tool_count": 6,
+      "max_tokens": 16384,
+      "seconds": 8.92,
+      "status_code": 200,
+      "finish_reason": "tool_calls",
+      "reasoning_chars": 477,
+      "content_chars": 0,
+      "tool_names": [
+        "run_model_experiment",
+        "run_model_experiment"
+      ],
+      "usage": {
+        "completion_tokens": 416,
+        "completion_tokens_details": {
+          "reasoning_tokens": 182
+        },
+        "prompt_tokens": 10252,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 10252
+        },
+        "total_tokens": 10668
+      }
+    },
+    {
+      "call_index": 3,
+      "message_count": 7,
+      "tool_count": 6,
+      "max_tokens": 16384,
+      "seconds": 33.049,
+      "status_code": 200,
+      "finish_reason": "stop",
+      "reasoning_chars": 2035,
+      "content_chars": 773,
+      "tool_names": [],
+      "usage": {
+        "completion_tokens": 1532,
+        "completion_tokens_details": {
+          "reasoning_tokens": 969
+        },
+        "prompt_tokens": 15821,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "text_tokens": 15821
+        },
+        "total_tokens": 17353
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 29215,
+    "completion_tokens": 2272,
+    "total_tokens": 31487,
+    "reasoning_tokens": 1445,
+    "reasoning_chars": 3072
+  },
+  "trace": [
+    {
+      "name": "read_research",
+      "status": "ok",
+      "summary": "读取探究装置与计算范围"
+    },
+    {
+      "name": "run_model_experiment",
+      "status": "ok",
+      "summary": "完成模型实验：显微镜成像"
+    },
+    {
+      "name": "run_model_experiment",
+      "status": "ok",
+      "summary": "完成模型实验：显微镜成像"
+    }
+  ],
+  "answer": "## 仿真结果（λ = 550 nm，n = 1，仅衍射判据）\n\n### 横向分辨率（瑞利判据）\n\n| NA | 最小可分辨间距 d_min (µm) |\n|:--:|:--:|\n| 0.2 | 1.678 |\n| 0.4 | 0.839 |\n| 0.6 | 0.559 |\n| 0.8 | 0.419 |\n\n分辨率按 $d_{\\min} = \\dfrac{0.61\\,\\lambda}{NA}$ 计算，与 NA 成**反比**。\n\n### 景深（仅衍射判据）\n\n| NA | 景深 (µm) | 焦平面上下各 (µm) |\n|:--:|:--:|:--:|\n| 0.2 | 13.75 | ±6.88 |\n| 0.4 | 3.44 | ±1.72 |\n| 0.6 | 1.53 | ±0.76 |\n| 0.8 | 0.86 | ±0.43 |\n\n景深与 NA 的平方成**反比**（∝ 1/NA²）。\n\n### 变化关系总结\n\n| NA 增大 | 横向分辨率 | 景深 |\n|:--:|:--:|:--:|\n| 0.2 → 0.8（×4） | 间距缩小 4 倍（1.68 → 0.42 µm） | 缩小 16 倍（13.75 → 0.86 µm） |\n\n- **分辨率**：NA 越大，物镜收集大角度光线的能力越强，艾里斑越小，能分辨的间距越小——改善与 NA 成正比。\n- **景深**：NA 越大，离焦时艾里斑展宽越快，清晰层越薄——恶化与 NA² 成正比。\n\n两者是一对矛盾：追求更高分辨率（大 NA）必然牺牲景深。这也是为什么高倍油浸物镜（NA ≈ 1.4）看到的\"清晰层\"非常薄，需要逐层调焦（即光学切片/共聚焦显微镜要解决的核心问题）。\n\n> 以上为理想模型仿真值（等强非相干点源、理想圆孔径），不含真实像差与照明条件，非实测数据。",
+  "verification": {
+    "total_points_checked": 10,
+    "matches_scene_calculator": 10,
+    "found_resolution_na": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "found_depth_na": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "expected_resolution": {
+      "0.2": 1.6775,
+      "0.4": 0.83875,
+      "0.6": 0.5591666666666667,
+      "0.8": 0.419375
+    },
+    "expected_depth": {
+      "0.2": 13.749999999999998,
+      "0.4": 3.4374999999999996,
+      "0.6": 1.527777777777778,
+      "0.8": 0.8593749999999999
+    }
+  }
+}

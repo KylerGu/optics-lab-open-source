@@ -166,6 +166,25 @@ class ThinkingTests(unittest.TestCase):
                 self.assertEqual(captured[0].reasoning_effort, 'high')
                 self.assertEqual(get_settings().reasoning_effort, 'low')
 
+    def test_dashscope_qwen3_applies_thinking_budget_and_output_allowance(self):
+        _, captured_q3 = self.execute(
+            [answer('理论说明。')],
+            settings=Settings('key', 'qwen3.8-27b', 'https://dashscope.aliyuncs.com/compatible-mode/v1'),
+        )
+        p_q3, _ = captured_q3[0]
+        self.assertEqual(p_q3['thinking_budget'], 4096)
+        self.assertEqual(p_q3['max_tokens'], 16384)
+        self.assertNotIn('thinking', p_q3)
+        self.assertNotIn('reasoning_effort', p_q3)
+
+        _, captured_q25 = self.execute(
+            [answer('理论说明。')],
+            settings=Settings('key', 'qwen2.5-72b-instruct', 'https://dashscope.aliyuncs.com/compatible-mode/v1'),
+        )
+        p_q25, _ = captured_q25[0]
+        self.assertNotIn('thinking_budget', p_q25)
+        self.assertEqual(p_q25['max_tokens'], 3500)
+
 
 if __name__ == '__main__':
     unittest.main()

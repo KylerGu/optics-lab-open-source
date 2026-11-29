@@ -66,6 +66,19 @@ class Settings:
         return self.base_url.rstrip('/') in {'https://api.deepseek.com', 'https://api.deepseek.com/v1'}
 
     @property
+    def uses_dashscope(self):
+        return (urlsplit(self.base_url).hostname or '').lower() in {
+            'dashscope.aliyuncs.com',
+            'dashscope-intl.aliyuncs.com',
+        }
+
+    @property
+    def dashscope_thinking_budget(self):
+        if self.uses_dashscope and self.model.strip().lower().startswith(('qwen3', 'qwen4')):
+            return 4096
+        return None
+
+    @property
     def thinking_enabled(self):
         return self.uses_deepseek and self.reasoning_effort in {'low', 'high', 'max'}
 
@@ -74,7 +87,11 @@ class Settings:
         # Reasoning and the visible response share the generation allowance.
         if self.thinking_enabled and self.reasoning_effort == 'max':
             return 131072
-        return 32768 if self.thinking_enabled else 3500
+        if self.thinking_enabled:
+            return 32768
+        if self.dashscope_thinking_budget is not None:
+            return 16384
+        return 3500
 
     @property
     def provider_timeout(self):

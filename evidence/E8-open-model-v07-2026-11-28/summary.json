@@ -1,0 +1,204 @@
+{
+  "experiment": "E8-open-model-v07-2026-11-28",
+  "date": "2026-11-28",
+  "code_version": "v0.7.0 (b5b907f)",
+  "model": "qwen3.8-27b",
+  "model_type": "开源权重模型（27B）",
+  "provider": "阿里云百炼 OpenAI 兼容接口",
+  "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+  "parameters": {
+    "stream": true,
+    "thinking_budget": 4096,
+    "max_tokens_floor": 16384,
+    "notes": "默认不设预算时，5 次调用累计生成约 7.3 万字思考推理并在第 5 次连接断开（403 s）；启用 thinking_budget=4096 后稳定跑通全部 E8 任务。"
+  },
+  "e3_dual_beam": {
+    "runs": 3,
+    "passed": 3,
+    "mean_seconds": 222.713,
+    "median_seconds": 204.707,
+    "total_tokens_sum": 440372,
+    "reasoning_tokens_sum": 36754,
+    "details": [
+      {
+        "run": 1,
+        "passed": true,
+        "seconds": 204.707,
+        "calls": 9,
+        "hits_all_201_cases": "5/5",
+        "power_readings_passed": "10/10",
+        "threshold_judgments_passed": "5/5",
+        "has_5pt_comparison": true,
+        "prompt_tokens": 136265,
+        "completion_tokens": 15110,
+        "reasoning_tokens": 11309,
+        "total_tokens": 151375
+      },
+      {
+        "run": 2,
+        "passed": true,
+        "seconds": 272.473,
+        "calls": 8,
+        "hits_all_201_cases": "5/5",
+        "power_readings_passed": "10/10",
+        "threshold_judgments_passed": "5/5",
+        "has_5pt_comparison": true,
+        "prompt_tokens": 146822,
+        "completion_tokens": 17694,
+        "reasoning_tokens": 14565,
+        "total_tokens": 164516
+      },
+      {
+        "run": 3,
+        "passed": true,
+        "seconds": 190.959,
+        "calls": 9,
+        "hits_all_201_cases": "5/5",
+        "power_readings_passed": "10/10",
+        "threshold_judgments_passed": "5/5",
+        "has_5pt_comparison": true,
+        "prompt_tokens": 110151,
+        "completion_tokens": 14330,
+        "reasoning_tokens": 10880,
+        "total_tokens": 124481
+      }
+    ]
+  },
+  "e4_microscope": {
+    "passed": true,
+    "seconds": 52.246,
+    "calls": 3,
+    "points_matched": "10/10",
+    "na_values": [
+      0.2,
+      0.4,
+      0.6,
+      0.8
+    ],
+    "prompt_tokens": 29215,
+    "completion_tokens": 2272,
+    "reasoning_tokens": 1445,
+    "total_tokens": 31487
+  },
+  "e2_scene_10tasks": {
+    "tasks": 10,
+    "passed": 10,
+    "mean_seconds": 18.023,
+    "median_seconds": 15.97,
+    "total_calls": 20,
+    "total_tokens_sum": 50212,
+    "reasoning_tokens_sum": 8854,
+    "details": [
+      {
+        "task_id": "T01",
+        "title": "单透镜常规聚焦",
+        "correct": true,
+        "seconds": 11.318,
+        "calls": 2,
+        "prompt_tokens": 3182,
+        "completion_tokens": 568,
+        "reasoning_tokens": 231,
+        "total_tokens": 3750
+      },
+      {
+        "task_id": "T02",
+        "title": "虚束腰与实际传播",
+        "correct": true,
+        "seconds": 8.206,
+        "calls": 2,
+        "prompt_tokens": 3219,
+        "completion_tokens": 554,
+        "reasoning_tokens": 285,
+        "total_tokens": 3773
+      },
+      {
+        "task_id": "T03",
+        "title": "观察面位于透镜之前",
+        "correct": true,
+        "seconds": 27.109,
+        "calls": 2,
+        "prompt_tokens": 3159,
+        "completion_tokens": 1635,
+        "reasoning_tokens": 1245,
+        "total_tokens": 4794
+      },
+      {
+        "task_id": "T04",
+        "title": "单缝远场衍射",
+        "correct": true,
+        "seconds": 36.41,
+        "calls": 2,
+        "prompt_tokens": 4825,
+        "completion_tokens": 2039,
+        "reasoning_tokens": 1666,
+        "total_tokens": 6864
+      },
+      {
+        "task_id": "T05",
+        "title": "偏振轴角度等价",
+        "correct": true,
+        "seconds": 21.613,
+        "calls": 2,
+        "prompt_tokens": 3548,
+        "completion_tokens": 1414,
+        "reasoning_tokens": 1136,
+        "total_tokens": 4962
+      },
+      {
+        "task_id": "T06",
+        "title": "不可达目标",
+        "correct": true,
+        "seconds": 9.794,
+        "calls": 2,
+        "prompt_tokens": 3576,
+        "completion_tokens": 487,
+        "reasoning_tokens": 298,
+        "total_tokens": 4063
+      },
+      {
+        "task_id": "T07",
+        "title": "光纤尺寸偏移倾角耦合",
+        "correct": true,
+        "seconds": 11.074,
+        "calls": 2,
+        "prompt_tokens": 4740,
+        "completion_tokens": 591,
+        "reasoning_tokens": 338,
+        "total_tokens": 5331
+      },
+      {
+        "task_id": "T08",
+        "title": "点光源正算与反算",
+        "correct": true,
+        "seconds": 18.452,
+        "calls": 2,
+        "prompt_tokens": 3631,
+        "completion_tokens": 1125,
+        "reasoning_tokens": 892,
+        "total_tokens": 4756
+      },
+      {
+        "task_id": "T09",
+        "title": "不等振幅相干叠加",
+        "correct": true,
+        "seconds": 13.488,
+        "calls": 2,
+        "prompt_tokens": 5110,
+        "completion_tokens": 1486,
+        "reasoning_tokens": 1169,
+        "total_tokens": 6596
+      },
+      {
+        "task_id": "T10",
+        "title": "小角度模型适用边界",
+        "correct": true,
+        "seconds": 22.771,
+        "calls": 2,
+        "prompt_tokens": 3259,
+        "completion_tokens": 2064,
+        "reasoning_tokens": 1594,
+        "total_tokens": 5323
+      }
+    ]
+  }
+}

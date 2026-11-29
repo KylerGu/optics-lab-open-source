@@ -1,6 +1,6 @@
 # 光学智研（optics-lab）验证与评测原始记录
 
-本目录收录《技术报告》第五部分及附录 B2 所引用的 E1—E7 原始核对记录、日志与补充案例（S1），供评审与社区复核。
+本目录收录《技术报告》第五部分及附录 B2 所引用的 E1—E8 原始核对记录、日志与补充案例（S1），供评审与社区复核。
 
 ## 证据索引
 
@@ -13,6 +13,7 @@
 | E5 | 2026-10-18 | 前后台联动专项检查 | `E5-linkage-checks-2026-10-18/`（`frontend-checks.log`、`backend-checks.log`、`verification.json`） | 附录 B2 |
 | E6 | 2026-10-19 | 基准运行包构建与健康核查 | `E6-package-checks-2026-10-19/`（构建与检查日志、`summary.json`、`numeric-summary.json`） | 附录 B2 |
 | E7 | 2026-11-25（复测 11 月 15—19 日记录） | 按需规则裁剪与全量自动化回归 | `E7-slimming-regression-2026-11-25/`（`prompt-slimming.txt`、`frontend-tests.log`、`backend-tests.log`、`ENV.txt`） | 五、4 |
+| E8 | 2026-11-28 | 开源权重模型 v0.7.0 端到端实测（qwen3.8-27b：E3×3、E4、E2×10） | `E8-open-model-v07-2026-11-28/`（`summary.md`、`summary.json`、`e3_run1..3.json`、`e4_microscope.json`、`e2_platform_10tasks.json`） | 五、5 / 五、6 / 附录 B2 |
 | S1 | 2026-10 | 平行光缩束三维光路案例（补充） | `S1-beam-reduction/`（`搭建共享对话记录.txt`、`验证记录_九个位置.txt`、截图） | 四、1 |
 
 ## 说明
