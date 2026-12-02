@@ -12,7 +12,7 @@ from pydantic import Field, model_validator
 from .models import StrictModel
 from .spherical_lenses import default_radii
 from .profile_lenses import PHYSICAL_KINDS, CYLINDER_KINDS, physical_lens_hit as lens_hit, validate_physical_lens as validate_lens, within_clear_aperture
-from .spatial_components import (basis, diffraction_profile, index_at, interface, polarize,
+from .spatial_components import (basis, diffraction_profile, index_at, interface, laser_hit, polarize,
                                  prism_hit, slit_passes, source_modes, transport, waveplate, stokes, polarization_split)
 
 from .amplitude_grating import grating_count, grating_mount_radius, grating_orders, grating_passes, grating_profile
@@ -298,6 +298,13 @@ def trace(experiment: SpatialExperiment, revision: int = 0):
                 continue
             if nearest is None or distance < nearest[0]:
                 nearest = distance, e, hit, n, local
+        for e in sources:
+            if e.id == previous:
+                continue
+            intersection = laser_hit(e, origin, d)
+            if intersection and (nearest is None or intersection[0] < nearest[0]):
+                distance, hit, n = intersection
+                nearest = distance, e, hit, n, sub(hit, e.position)
         end = nearest[2] if nearest else add(origin, mul(d, 450))
         distance = nearest[0] if nearest else 450
         propagated_q = q + distance if q is not None else None
@@ -312,6 +319,8 @@ def trace(experiment: SpatialExperiment, revision: int = 0):
         if not nearest:
             continue
         _, e, hit, n, local = nearest
+        if e.kind == "laser":
+            continue
         if chief:
             chief_hits.add(e.id)
             if propagated_q is not None and e.kind not in {"screen", "power-meter"}:
@@ -495,6 +504,12 @@ def trace(experiment: SpatialExperiment, revision: int = 0):
             radius=max(30,e.diameterMm/2+10) if e.kind=="aperture" else max(30,e.slitHeightMm/2+10) if e.kind=="slit" else e.diameterMm/2
             local=sub(add(hit,mul(d,distance)),e.position)
             if distance>1e-5 and dot(local,local)<=radius**2+1e-7 and (nearest is None or distance<nearest[0]): nearest=(distance,e)
+        for s_el in sources:
+            if s_el.id == source.id:
+                continue
+            inter = laser_hit(s_el, hit, d)
+            if inter and (nearest is None or inter[0] < nearest[0]):
+                nearest = (inter[0], s_el)
         # Require an unmodified source->slit chief segment, and no downstream element before the screen.
         direct=any(s['chief'] and s['sourceId']==source.id and s['hitId']==slit.id and math.sqrt(dot(sub(s['start'],source.position),sub(s['start'],source.position)))<1e-6 for s in segments)
         clear=nearest and not any(e.id not in {slit.id,nearest[1].id} and 0<dot(sub(e.position,source.position),d)<dot(sub(nearest[1].position,source.position),d) for e in targets)

@@ -165,11 +165,70 @@ class SpatialOpticsTests(unittest.TestCase):
         self.assertTrue(result["warnings"])
 
     def test_reflection_loop_has_finite_limit(self):
-        result = trace(experiment(element("laser", "source", [50,60,0]),
-                                  element("mirror", "right", [100,60,0]),
-                                  element("mirror", "left", [0,60,0])))
+        result = trace(experiment(element("laser", "source", [-20,60,12], yawDeg=-2, beamRadiusMm=1),
+                                  element("mirror", "left", [0,60,-80], diameterMm=180),
+                                  element("mirror", "right", [100,60,-80], diameterMm=180)))
         self.assertLessEqual(len(result["segments"]), 9*32)
         self.assertTrue(any("32" in w for w in result["warnings"]))
+
+    def test_michelson_return_rays_stop_at_laser_front_without_warnings(self):
+        common = [
+            element("laser", "source", [0,60,0]),
+            element("splitter", "bs", [100,60,0], yawDeg=-45, transmission=.5),
+            element("mirror", "m1", [200,60,0]),
+            element("mirror", "m2", [100,60,100], yawDeg=90),
+            element("screen", "out", [100,60,-100], yawDeg=90),
+        ]
+        clean = trace(experiment(*common))
+        self.assertEqual(clean["warnings"], [])
+        hits = [s for s in clean["segments"] if s["hitId"] == "source"]
+        self.assertEqual(len(hits), 18)
+        for seg in hits:
+            self.assertAlmostEqual(seg["end"][0], 0, places=6)
+        self.assertFalse(any(s["end"][0] < -1e-5 for s in clean["segments"]))
+
+        with_rear = trace(experiment(*common, element("screen", "rear", [-60,60,0])))
+        rear = next(s for s in with_rear["screens"] if s["elementId"] == "rear")
+        self.assertEqual(rear["hits"], 0)
+
+    def test_laser_housing_blocks_side_rear_and_wide_retro_beams(self):
+        side = trace(experiment(
+            element("laser", "target", [0,60,0]),
+            element("laser", "side", [-20,60,50], yawDeg=-90, rayCount=1),
+        ))
+        side_hit = [s for s in side["segments"] if s["sourceId"] == "side" and s["hitId"] == "target"]
+        self.assertEqual(len(side_hit), 1)
+        for got, exp in zip(side_hit[0]["end"], [-20, 60, 11]):
+            self.assertAlmostEqual(got, exp, places=6)
+
+        back = trace(experiment(
+            element("laser", "target", [0,60,0]),
+            element("laser", "back", [-100,60,0], yawDeg=0, rayCount=1),
+        ))
+        back_hit = [s for s in back["segments"] if s["sourceId"] == "back" and s["hitId"] == "target"]
+        self.assertEqual(len(back_hit), 1)
+        for got, exp in zip(back_hit[0]["end"], [-40, 60, 0]):
+            self.assertAlmostEqual(got, exp, places=6)
+
+        wide = trace(experiment(
+            element("laser", "wide", [0,60,0], beamRadiusMm=16, rayCount=9),
+            element("mirror", "m", [100,60,0], diameterMm=40),
+            element("screen", "rear", [-60,60,0], diameterMm=80),
+        ))
+        self.assertEqual(wide["screens"][0]["hits"], 0)
+        wide_hits = [s for s in wide["segments"] if s["hitId"] == "wide"]
+        self.assertEqual(len(wide_hits), 9)
+        for seg in wide_hits:
+            self.assertAlmostEqual(seg["end"][0], 0, places=6)
+
+    def test_side_by_side_diverging_lasers_do_not_clip_each_other(self):
+        result = trace(experiment(
+            element("laser", "low", [0,60,-5], divergenceMrad=50, rayCount=9),
+            element("laser", "high", [0,60,5], divergenceMrad=50, rayCount=9),
+            element("screen", "screen", [100,60,0], diameterMm=100),
+        ))
+        self.assertEqual(result["screens"][0]["hits"], 18)
+        self.assertFalse(any(s["hitId"] in {"low", "high"} for s in result["segments"]))
 
     def test_api_preserves_revision_and_rejects_invalid_data(self):
         client=TestClient(app)

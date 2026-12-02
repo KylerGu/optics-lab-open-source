@@ -203,3 +203,54 @@ def diffraction_profile(slit,screen,source,origin,d):
     return {"slitId":slit.id,"screenId":screen.id,"sourceId":source.id,"center":center,"axis":u,"distanceMm":distance,
             "firstMinimumMm":minimum,"centralMaximumWidthMm":2*minimum,"points":points,
             "model":"单狭缝远场归一化强度；与几何采样功率分开"}
+
+
+LASER_HOUSING_RADIUS_MM = 11.0
+LASER_HOUSING_LENGTH_MM = 40.0
+
+
+def laser_hit(e, origin, d):
+    """Entering ray intersection with a laser's opaque closed-cylinder housing."""
+    n, _, _ = basis(e)
+    r = max(LASER_HOUSING_RADIUS_MM, e.beamRadiusMm)
+    rel = sub(origin, e.position)
+    o_a = dot(rel, n)
+    d_a = dot(d, n)
+    rel_t = sub(rel, mul(n, o_a))
+    d_t = sub(d, mul(n, d_a))
+    best = None
+
+    def record(t, hit, outward):
+        nonlocal best
+        if 1e-5 < t <= 2000 and dot(d, outward) < 0 and (best is None or t < best[0]):
+            best = (t, hit, outward)
+
+    # Front cap at a = 0 (emission plane), outward normal +n.
+    if d_a < -1e-10:
+        t = -o_a / d_a
+        t_vec = add(rel_t, mul(d_t, t))
+        if dot(t_vec, t_vec) <= r * r + 1e-7:
+            record(t, add(origin, mul(d, t)), n)
+
+    # Back cap at a = -LASER_HOUSING_LENGTH_MM, outward normal -n.
+    if d_a > 1e-10:
+        t = (-LASER_HOUSING_LENGTH_MM - o_a) / d_a
+        t_vec = add(rel_t, mul(d_t, t))
+        if dot(t_vec, t_vec) <= r * r + 1e-7:
+            record(t, add(origin, mul(d, t)), mul(n, -1))
+
+    # Cylindrical side wall (entering root only).
+    a_coef = dot(d_t, d_t)
+    if a_coef > 1e-12:
+        b_coef = 2 * dot(rel_t, d_t)
+        c_coef = dot(rel_t, rel_t) - r * r
+        disc = b_coef * b_coef - 4 * a_coef * c_coef
+        if disc > 0:
+            t = (-b_coef - math.sqrt(disc)) / (2 * a_coef)
+            a_hit = o_a + t * d_a
+            if -LASER_HOUSING_LENGTH_MM - 1e-7 <= a_hit <= 1e-7:
+                hit = add(origin, mul(d, t))
+                outward = unit(add(rel_t, mul(d_t, t)))
+                record(t, hit, outward)
+
+    return best
