@@ -94,4 +94,9 @@ test('copied chief beams each make one mirror round trip and reunite at the dete
   close(hits.reduce((s:number,q:{powerMw:number})=>s+q.powerMw,0),5/9); // One chief sample among nine equal-power rays.
   close(evidence.screens.find((s:{elementId:string})=>s.elementId==='michelson-screen').sampledPowerMw,5); // Powers add without coherent interference in the builder.
   for(const mirror of ['mirror1','mirror2']){const position=copy.elements.find(e=>e.id==='michelson-'+mirror)!.position;assert.ok(chief.some((s:{start:number[];hitId:string})=>s.start.every((v,i)=>Math.abs(v-position[i])<1e-5)&&s.hitId==='michelson-'+(mirror==='mirror1'?'compensator':'splitter')),'Return missing at '+mirror);}
+  const sourcePos=copy.elements.find(e=>e.id==='michelson-source')!.position;
+  const sourceHits=chief.filter((s:{hitId:string|null})=>s.hitId==='michelson-source');
+  assert.equal(sourceHits.length,2);
+  for(const seg of sourceHits)assert.ok(seg.end.every((v:number,i:number)=>Math.abs(v-sourcePos[i])<1e-5));
+  assert.ok(!evidence.segments.some((s:{end:number[]})=>s.end[0]<sourcePos[0]-1e-5));
 });
